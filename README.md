@@ -54,6 +54,13 @@ Settings falls back to env.
   `NEXT_PUBLIC_MEDIA_URL` re-upload old photos from the dashboard so the
   files exist at the new base (legacy `res.cloudinary.com` is still allowed
   in `next.config.mjs` until that migration is done).
+- One-time Cloudinary -> ImageKit migration: save the ImageKit keys in
+  Dashboard -> Settings first, then run `npm run migrate:media -- --dry-run`
+  to list what would move, and `npm run migrate:media` to copy every asset
+  under `all-in-one-dream-place/` into ImageKit with the same folder and
+  filename. Already-copied files are skipped and nothing is deleted from
+  Cloudinary. When it reports complete, point `NEXT_PUBLIC_MEDIA_URL` at the
+  ImageKit endpoint and redeploy — every stored path keeps working.
 
 ## Enquiry email (Web3Forms)
 
