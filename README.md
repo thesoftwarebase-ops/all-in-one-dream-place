@@ -54,9 +54,7 @@ Settings falls back to env.
   `NEXT_PUBLIC_MEDIA_URL` at it. Components don't change.
 - Switching providers: stored paths are relative, so after changing the
   URL endpoint (Settings) or `NEXT_PUBLIC_MEDIA_URL`, re-upload old photos
-  from the dashboard so the files exist at the new base (legacy
-  `res.cloudinary.com` is still allowed in `next.config.mjs` until that
-  migration is done).
+  from the dashboard so the files exist at the new base.
 - One-time Cloudinary -> ImageKit migration: save the ImageKit keys in
   Dashboard -> Settings first, then run `npm run migrate:media -- --dry-run`
   to list what would move, and `npm run migrate:media` to copy every asset
