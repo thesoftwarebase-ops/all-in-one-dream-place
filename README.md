@@ -23,10 +23,9 @@ Everything (home, services page, detail page + sitemap entry, work grid, footer)
 ## Media (fullstack)
 
 Delivery (what visitors see): all media paths live in `data/site.js`.
-URLs are built by `lib/media.js` from `NEXT_PUBLIC_MEDIA_URL`.
-
-- ImageKit now: `NEXT_PUBLIC_MEDIA_URL=https://ik.imagekit.io/YOUR_IMAGEKIT_ID`
-- Self-hosted later: `NEXT_PUBLIC_MEDIA_URL=https://media.yourdomain.com`
+URLs are built by `lib/media.js` from the ImageKit endpoint baked in as
+`DEFAULT_MEDIA_BASE` — deploys need no env var. `NEXT_PUBLIC_MEDIA_URL`
+overrides it (staging account or self-hosted media later).
 
 Keep the folder `all-in-one-dream-place/videos/...` and `all-in-one-dream-place/images/...` identical in both places.
 
@@ -59,8 +58,9 @@ Settings falls back to env.
   to list what would move, and `npm run migrate:media` to copy every asset
   under `all-in-one-dream-place/` into ImageKit with the same folder and
   filename. Already-copied files are skipped and nothing is deleted from
-  Cloudinary. When it reports complete, point `NEXT_PUBLIC_MEDIA_URL` at the
-  ImageKit endpoint and redeploy — every stored path keeps working.
+  Cloudinary. When it reports complete, redeploy — the delivery base already
+  defaults to the project's ImageKit endpoint (only set
+  `NEXT_PUBLIC_MEDIA_URL` if you migrated to a different ImageKit account).
 
 ## Enquiry email (Web3Forms)
 

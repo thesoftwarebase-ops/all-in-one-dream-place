@@ -84,6 +84,13 @@ function envLocal(key) {
   ok("mediaVideoPoster ignores local videos", media.mediaVideoPoster("/videos/a.mp4") === "");
   ok("relative paths get the ImageKit base prefix", media.mediaImage("all-in-one-dream-place/x.webp").includes("ik.imagekit.io"));
 
+  delete process.env.NEXT_PUBLIC_MEDIA_URL;
+  ok(
+    "defaults to the project ImageKit endpoint with no env var",
+    media.mediaImage("all-in-one-dream-place/x.webp") === "https://ik.imagekit.io/thesoftwarebase/all-in-one-dream-place/x.webp"
+  );
+  process.env.NEXT_PUBLIC_MEDIA_URL = "https://ik.imagekit.io/testid";
+
   // ---- delete flow against a mocked API -----------------------------------
   const realFetch = globalThis.fetch;
   const calls = [];
