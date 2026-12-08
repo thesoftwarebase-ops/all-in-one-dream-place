@@ -11,6 +11,7 @@ import HeroManager from "./HeroManager";
 import ServicesManager from "./ServicesManager";
 import AboutManager from "./AboutManager";
 import EmailManager from "./EmailManager";
+import SettingsManager from "./SettingsManager";
 import {
   BrandManager,
   FeaturedManager,
@@ -430,6 +431,8 @@ export default function DashboardPanel() {
           <ServicesManager />
         ) : tab === "about" ? (
           <AboutManager />
+        ) : tab === "settings" ? (
+          <SettingsManager />
         ) : (
           <form onSubmit={saveAccount} className="max-w-md rounded-2xl border border-gold/50 bg-white p-6">
             <p className="font-tagline text-3xl font-bold text-plum">{t.accountTitle}</p>

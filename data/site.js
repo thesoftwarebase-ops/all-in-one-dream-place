@@ -217,8 +217,8 @@ export const site = {
     title: "Dashboard",
     uploading: "Uploading…",
     working: "Working…",
-    tabs: { enquiries: "Enquiries", email: "Email", hero: "Hero Slides", services: "Services", clients: "Clients", account: "Account", about: "About Us" },
-    tabOrder: ["enquiries", "email", "home", "services", "clients", "about", "account"],
+    tabs: { enquiries: "Enquiries", email: "Email", hero: "Hero Slides", services: "Services", clients: "Clients", account: "Account", about: "About Us", settings: "Settings" },
+    tabOrder: ["enquiries", "email", "home", "services", "clients", "about", "settings", "account"],
     homeLabel: "Home",
     homeTabs: {
       hero: "Hero Slides",
@@ -345,6 +345,33 @@ export const site = {
       note: "Off hides both the menu link and the /clients page.",
       save: "Save changes",
       saved: "Clients settings saved."
+    },
+    settingsMgr: {
+      title: "ImageKit settings",
+      intro: "Connect the ImageKit media library that stores your website photos. Copy the URL endpoint and API keys from ImageKit → Developer options → API keys, paste them here and Save.",
+      source: {
+        dashboard: "Using keys saved here",
+        env: "Using keys from the server environment",
+        none: "No ImageKit keys configured yet"
+      },
+      urlLabel: "URL endpoint",
+      urlPlaceholder: "https://ik.imagekit.io/your_imagekit_id",
+      publicLabel: "Public key",
+      publicPlaceholder: "public_...",
+      privateLabel: "Private key",
+      privateNote: "Stored on the server and never shown here in full.",
+      keepEmpty: "Leave a key empty to keep the value already saved. Forget saved keys any time to fall back to the server environment.",
+      save: "Save settings",
+      saved: "ImageKit settings saved.",
+      remove: "Forget saved keys",
+      removeConfirm: "Forget the keys saved here and fall back to the server environment?",
+      removed: "Saved keys cleared — using the server environment.",
+      errors: {
+        urlInvalid: "URL endpoint must look like https://ik.imagekit.io/your_imagekit_id",
+        keyInvalid: "That does not look like an ImageKit API key.",
+        keysRequired: "Enter the URL endpoint and both keys before saving.",
+        saveFailed: "Could not save ImageKit settings."
+      }
     },
     addSlide: "Add slide",
     saveSlides: "Save slides",

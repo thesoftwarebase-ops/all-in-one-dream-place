@@ -18,7 +18,7 @@ export async function POST(request) {
   } catch {}
 
   try {
-    const signed = signUpload({ folder: body.folder });
+    const signed = await signUpload({ folder: body.folder });
     return Response.json({ ok: true, ...signed });
   } catch (e) {
     return Response.json({ ok: false, error: e.message || "Signing failed" }, { status: 500 });

@@ -34,27 +34,43 @@ function envLocal(key) {
 }
 
 (async () => {
+  // Force the env fallback path: an empty URI makes getDb() throw
+  // immediately, so unit tests never read real dashboard settings.
+  process.env.MONGODB_URI = "";
   process.env.IMAGEKIT_PUBLIC_KEY = "test_public_key";
   process.env.IMAGEKIT_PRIVATE_KEY = "test_private_key";
   process.env.IMAGEKIT_URL_ENDPOINT = "https://ik.imagekit.io/testid";
   process.env.NEXT_PUBLIC_MEDIA_URL = "https://ik.imagekit.io/testid";
 
+  const realError = console.error;
+  console.error = (...args) => {
+    if (!String(args[0] || "").includes("media settings read fallback")) realError(...args);
+  };
+
   const media = await import(pathToFileURL(path.join(ROOT, "lib/media.js")));
   const ik = await import(pathToFileURL(path.join(ROOT, "lib/imagekit.js")));
 
   // ---- config + signing ----------------------------------------------------
-  const cfg = ik.getImageKitConfig();
+  const cfg = await ik.getImageKitConfig();
   ok("config reads public/private/endpoint", cfg.publicKey === "test_public_key" && cfg.privateKey === "test_private_key" && cfg.urlEndpoint === "https://ik.imagekit.io/testid");
 
-  const signed = ik.signUpload({ folder: "all-in-one-dream-place/services" });
+  const storedCfg = ik.resolveImageKitConfig(
+    { publicKey: "db_pub", privateKey: "db_priv", urlEndpoint: "https://ik.imagekit.io/db/" },
+    {}
+  );
+  ok("saved settings beat the env fallback", storedCfg.publicKey === "db_pub" && storedCfg.privateKey === "db_priv" && storedCfg.urlEndpoint === "https://ik.imagekit.io/db");
+  const envCfg = ik.resolveImageKitConfig({}, { IMAGEKIT_PUBLIC_KEY: "e_pub", IMAGEKIT_PRIVATE_KEY: "e_priv", IMAGEKIT_URL_ENDPOINT: "https://ik.imagekit.io/env" });
+  ok("env is used when nothing is saved", envCfg.publicKey === "e_pub" && envCfg.privateKey === "e_priv");
+
+  const signed = await ik.signUpload({ folder: "all-in-one-dream-place/services" });
   const wantSig = crypto.createHmac("sha1", "test_private_key").update(signed.token + signed.expire).digest("hex");
   ok("signature = HMAC-SHA1(token+expire, privateKey)", signed.signature === wantSig);
   const ttl = signed.expire - Math.floor(Date.now() / 1000);
   ok("expire is ~10 minutes out", ttl > 590 && ttl <= 600, "ttl=" + ttl);
   ok("sign response has uploadUrl + publicKey + folder", signed.uploadUrl === "https://upload.imagekit.io/api/v1/files/upload" && signed.publicKey === "test_public_key" && signed.folder === "all-in-one-dream-place/services");
-  ok("folder defaults inside root", ik.signUpload({}).folder === "all-in-one-dream-place/uploads");
+  ok("folder defaults inside root", (await ik.signUpload({})).folder === "all-in-one-dream-place/uploads");
   let threw = false;
-  try { ik.signUpload({ folder: "other-app/x" }); } catch { threw = true; }
+  try { await ik.signUpload({ folder: "other-app/x" }); } catch { threw = true; }
   ok("folder outside root rejected", threw);
   threw = false;
   try { ik.cleanFolder("all-in-one-dream-place-evil/x"); } catch { threw = true; }
@@ -97,6 +113,7 @@ function envLocal(key) {
 
   // ---- API routes (requires dev server) -----------------------------------
   globalThis.fetch = realFetch;
+  console.error = realError;
   const uploadToken = envLocal("UPLOAD_TOKEN");
   const adminToken = envLocal("ADMIN_TOKEN");
   const { SignJWT } = await import("jose");
@@ -157,6 +174,26 @@ function envLocal(key) {
 
     const bad = await fetch(BASE + "/api/admin/media", { method: "POST", body: new FormData() });
     ok("admin upload rejects anonymous", bad.status === 401);
+
+    // ---- Dashboard -> Settings (ImageKit credentials) --------------------
+    const anon = await fetch(BASE + "/api/admin/settings");
+    ok("settings route rejects anonymous", anon.status === 401);
+
+    const get = await fetch(BASE + "/api/admin/settings", { headers: { Authorization: "Bearer " + jwt } });
+    const getData = await get.json().catch(() => ({}));
+    ok(
+      "settings route returns masked summary only",
+      get.ok && getData.ok && typeof getData.source === "string" && !("privateKey" in getData) && !("publicKey" in getData),
+      JSON.stringify(getData)
+    );
+
+    const put = await fetch(BASE + "/api/admin/settings", {
+      method: "PUT",
+      headers: { Authorization: "Bearer " + jwt, "Content-Type": "application/json" },
+      body: JSON.stringify({ urlEndpoint: "not-a-url", publicKey: "", privateKey: "" })
+    });
+    const putData = await put.json().catch(() => ({}));
+    ok("settings route validates URL endpoint before saving", put.status === 400 && /must look like/i.test(putData.error || ""), JSON.stringify(putData));
   } catch (e) {
     console.log("[media] SKIP API-route tests — server unreachable at " + BASE + " (" + e.message + ")");
   }

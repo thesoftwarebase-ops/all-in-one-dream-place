@@ -57,7 +57,7 @@ export async function POST(request) {
     return NextResponse.json({ ok: false, error: ERR.notImage }, { status: 400 });
   }
   try {
-    const { privateKey } = getImageKitConfig();
+    const { privateKey } = await getImageKitConfig();
     const out = new FormData();
     out.append("file", payload, "photo.webp");
     out.append("fileName", "photo.webp");

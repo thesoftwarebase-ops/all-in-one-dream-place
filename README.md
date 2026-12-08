@@ -30,9 +30,14 @@ URLs are built by `lib/media.js` from `NEXT_PUBLIC_MEDIA_URL`.
 
 Keep the folder `all-in-one-dream-place/videos/...` and `all-in-one-dream-place/images/...` identical in both places.
 
-Management (uploads/deletes): `lib/imagekit.js` is server-only and uses
-`IMAGEKIT_PUBLIC_KEY` / `IMAGEKIT_PRIVATE_KEY` / `IMAGEKIT_URL_ENDPOINT`
-from env (never `NEXT_PUBLIC_` on the private key, never committed - `.env.local` is gitignored).
+Management (uploads/deletes): `lib/imagekit.js` is server-only. It reads the
+ImageKit credentials from **Dashboard -> Settings** (stored in MongoDB) and
+falls back to `IMAGEKIT_PUBLIC_KEY` / `IMAGEKIT_PRIVATE_KEY` /
+`IMAGEKIT_URL_ENDPOINT` in env (never `NEXT_PUBLIC_` on the private key,
+never committed - `.env.local` is gitignored). The dashboard panel is the
+place to rotate keys; env keeps a fresh deploy working before anyone logs in.
+The private key is masked in the admin API; clearing the saved keys in
+Settings falls back to env.
 
 - `POST /api/media/sign` with `{ folder }` returns ImageKit client-side
   upload auth (`publicKey`, `token`, `expire`, `signature`, `uploadUrl`);
