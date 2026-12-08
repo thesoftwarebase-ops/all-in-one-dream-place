@@ -16,7 +16,7 @@
     "jose": "^6.2.12",
     "lenis": "^1.3.26",
     "mongodb": "^6.20.0",
-    "next": "^16.4.2",
+    "next": "16.5.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "sonner": "^2.0.8"
@@ -24,5 +24,6 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.12",
     "tailwindcss": "^4.1.12"
-  }
+  },
+  "packageManager": "pnpm@11.0.8+sha512.4c4097e1dd2d42372c4e7fa5a791ff28fc75a484c7ac192e64b1df0fdef17594ba982f9b4fed9adfb3c757846f565b799b2763fb3733d1de1bcb82cf46684912"
 }
