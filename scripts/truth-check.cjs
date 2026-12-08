@@ -79,7 +79,8 @@ const PASS_THROUGH = new Set([
   "components\\ui\\SectionHeading.jsx",
   "components\\ui\\ServiceIcon.jsx",
   "components\\ui\\SmoothScroll.jsx",
-  "components\\ui\\SocialIcons.jsx"
+  "components\\ui\\SocialIcons.jsx",
+  "components\\MediaBaseProvider.jsx"
 ]);
 for (const f of srcFiles) {
   const rel = path.relative(ROOT, f);
