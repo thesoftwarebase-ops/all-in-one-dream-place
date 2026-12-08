@@ -5,6 +5,7 @@ import Reveal from "@/components/ui/Reveal";
 import CtaBand from "@/components/ui/CtaBand";
 import { InstagramIcon } from "@/components/ui/SocialIcons";
 import { mediaImage } from "@/lib/media";
+import { getMediaBase } from "@/lib/media-base";
 import { getContent } from "@/lib/content";
 import { site, getWaNumber } from "@/data/site";
 
@@ -18,6 +19,7 @@ export const revalidate = 60;
 
 export default async function AboutPage() {
   const a = await getContent("about");
+  const base = await getMediaBase();
   const waHref = `https://wa.me/${getWaNumber()}?text=${encodeURIComponent(site.whatsappGreeting)}`;
   return (
     <>
@@ -31,7 +33,7 @@ export default async function AboutPage() {
                 <div aria-hidden="true" className="absolute -inset-3 rounded-[2rem] border border-gold/50" />
                 <div className="relative overflow-hidden rounded-[2rem] border-2 border-gold bg-teal-deep shadow-[0_30px_70px_-28px_rgba(11,59,60,0.55)]">
                   <Image
-                    src={mediaImage(a.ownerImage || site.about.ownerImage)}
+                    src={mediaImage(a.ownerImage || site.about.ownerImage, base)}
                     alt={`${site.name} — ${a.ownerRole}`}
                     width={600}
                     height={800}

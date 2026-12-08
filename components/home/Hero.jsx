@@ -5,10 +5,12 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/data/site";
 import { mediaImage } from "@/lib/media";
+import { useMediaBase } from "@/components/MediaBaseProvider";
 
 // Full-bleed crossfading carousel. Motion is opacity + slow drift only
 // (GPU-composited). Autoplay pauses on hover, touch and hidden tabs.
 export default function Hero({ slides }) {
+  const base = useMediaBase();
   const list = slides?.length ? slides : site.hero.slides;
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -86,7 +88,7 @@ export default function Hero({ slides }) {
             }`}
           >
             <Image
-              src={mediaImage(s.src)}
+              src={mediaImage(s.src, base)}
               alt=""
               fill
               priority={i === 0}

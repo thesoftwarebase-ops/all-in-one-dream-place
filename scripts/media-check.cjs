@@ -77,17 +77,18 @@ function envLocal(key) {
   ok("lookalike prefix rejected", threw);
 
   // ---- delivery URLs -------------------------------------------------------
-  ok("mediaImage joins ImageKit base", media.mediaImage("all-in-one-dream-place/services/a.webp") === "https://ik.imagekit.io/testid/all-in-one-dream-place/services/a.webp");
+  ok("mediaImage joins the env base", media.mediaImage("all-in-one-dream-place/services/a.webp") === "https://ik.imagekit.io/testid/all-in-one-dream-place/services/a.webp");
+  ok("explicit Settings base wins over env", media.mediaImage("all-in-one-dream-place/x.webp", "https://ik.imagekit.io/settingsbase") === "https://ik.imagekit.io/settingsbase/all-in-one-dream-place/x.webp");
   ok("mediaImage leaves local /paths", media.mediaImage("/random.jpg") === "/random.jpg");
-  ok("mediaVideo joins ImageKit base", media.mediaVideo("all-in-one-dream-place/videos/a.mp4") === "https://ik.imagekit.io/testid/all-in-one-dream-place/videos/a.mp4");
-  ok("mediaVideoPoster appends ik-thumbnail.jpg", media.mediaVideoPoster("all-in-one-dream-place/videos/a.mp4") === "https://ik.imagekit.io/testid/all-in-one-dream-place/videos/a.mp4/ik-thumbnail.jpg");
-  ok("mediaVideoPoster ignores local videos", media.mediaVideoPoster("/videos/a.mp4") === "");
+  ok("mediaVideo joins ImageKit base", media.mediaVideo("all-in-one-dream-place/videos/a.mp4", "https://ik.imagekit.io/settingsbase") === "https://ik.imagekit.io/settingsbase/all-in-one-dream-place/videos/a.mp4");
+  ok("mediaVideoPoster appends ik-thumbnail.jpg", media.mediaVideoPoster("all-in-one-dream-place/videos/a.mp4", 1, "https://ik.imagekit.io/settingsbase") === "https://ik.imagekit.io/settingsbase/all-in-one-dream-place/videos/a.mp4/ik-thumbnail.jpg");
+  ok("mediaVideoPoster ignores local videos", media.mediaVideoPoster("/videos/a.mp4", 1, "https://ik.imagekit.io/settingsbase") === "");
   ok("relative paths get the ImageKit base prefix", media.mediaImage("all-in-one-dream-place/x.webp").includes("ik.imagekit.io"));
 
   delete process.env.NEXT_PUBLIC_MEDIA_URL;
   ok(
-    "defaults to the project ImageKit endpoint with no env var",
-    media.mediaImage("all-in-one-dream-place/x.webp") === "https://ik.imagekit.io/thesoftwarebase/all-in-one-dream-place/x.webp"
+    "no base + no env falls back to a local path",
+    media.mediaImage("all-in-one-dream-place/x.webp") === "/all-in-one-dream-place/x.webp"
   );
   process.env.NEXT_PUBLIC_MEDIA_URL = "https://ik.imagekit.io/testid";
 
@@ -124,6 +125,25 @@ function envLocal(key) {
   const uploadToken = envLocal("UPLOAD_TOKEN");
   const adminToken = envLocal("ADMIN_TOKEN");
   const { SignJWT } = await import("jose");
+
+  // The dev server may sign with keys saved in Dashboard -> Settings or
+  // with IMAGEKIT_* env — read the active pair so checks stay truthful.
+  let stored = {};
+  try {
+    const { MongoClient } = require("mongodb");
+    const client = new MongoClient(envLocal("MONGODB_URI"), { serverSelectionTimeoutMS: 8000 });
+    await client.connect();
+    stored =
+      (await client
+        .db(envLocal("MONGODB_DB") || undefined)
+        .collection("site_content")
+        .findOne({ _id: "media" })) || {};
+    await client.close();
+  } catch {}
+  const configuredPrivate = String(stored.privateKey || process.env.IMAGEKIT_PRIVATE_KEY || "");
+  const configuredPublic = String(stored.publicKey || process.env.IMAGEKIT_PUBLIC_KEY || "");
+  const usingSavedKeys = Boolean(stored.privateKey);
+
   const jwt = adminToken
     ? await new SignJWT({ admin: true })
         .setProtectedHeader({ alg: "HS256" })
@@ -139,8 +159,8 @@ function envLocal(key) {
       body: JSON.stringify({ folder: "all-in-one-dream-place/services" })
     });
     const d = await t.json();
-    const sig2 = crypto.createHmac("sha1", "test_private_key").update(d.token + d.expire).digest("hex");
-    ok("POST /api/media/sign returns valid ImageKit auth", t.ok && d.ok && d.signature === sig2 && d.publicKey === "test_public_key" && d.uploadUrl);
+    const sig2 = crypto.createHmac("sha1", configuredPrivate).update(d.token + d.expire).digest("hex");
+    ok("POST /api/media/sign returns valid ImageKit auth", t.ok && d.ok && d.signature === sig2 && d.publicKey === configuredPublic && d.uploadUrl);
 
     const t2 = await fetch(BASE + "/api/media/sign", {
       method: "POST",
@@ -158,18 +178,22 @@ function envLocal(key) {
     ok("sign endpoint enforces folder root", t3.status === 500 && /must stay inside/i.test(d3.error));
 
     // 1x1 transparent PNG -> admin upload (WebP conversion + ImageKit forward)
-    const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64");
-    const form = new FormData();
-    form.append("file", new Blob([png], { type: "image/png" }), "tiny.png");
-    form.append("folder", "all-in-one-dream-place/services");
-    const up = await fetch(BASE + "/api/admin/media", {
-      method: "POST",
-      headers: { Authorization: "Bearer " + jwt },
-      body: form
-    });
-    const upBody = await up.json();
-    // Dummy private key -> ImageKit rejects the call, which proves we reached it.
-    ok("admin upload reaches live ImageKit (auth rejected with dummy key)", up.status === 500 && /authenticat|private key|unauthor/i.test(upBody.error || ""), JSON.stringify(upBody));
+    if (usingSavedKeys) {
+      console.log("[media] SKIP admin upload live test — real ImageKit keys are configured (avoids creating a test file)");
+    } else {
+      const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64");
+      const form = new FormData();
+      form.append("file", new Blob([png], { type: "image/png" }), "tiny.png");
+      form.append("folder", "all-in-one-dream-place/services");
+      const up = await fetch(BASE + "/api/admin/media", {
+        method: "POST",
+        headers: { Authorization: "Bearer " + jwt },
+        body: form
+      });
+      const upBody = await up.json();
+      // Dummy private key -> ImageKit rejects the call, which proves we reached it.
+      ok("admin upload reaches live ImageKit (auth rejected with dummy key)", up.status === 500 && /authenticat|private key|unauthor/i.test(upBody.error || ""), JSON.stringify(upBody));
+    }
 
     const dn = await fetch(BASE + "/api/admin/media", {
       method: "DELETE",
@@ -177,7 +201,12 @@ function envLocal(key) {
       body: JSON.stringify({ publicId: "all-in-one-dream-place/services/none.webp" })
     });
     const dnBody = await dn.json();
-    ok("admin delete reaches live ImageKit (auth rejected with dummy key)", dn.status === 400 && /authenticat|private key|unauthor/i.test(dnBody.error || ""), JSON.stringify(dnBody));
+    if (usingSavedKeys) {
+      // Real keys: the file does not exist, so delete is an idempotent no-op.
+      ok("admin delete of a missing asset is idempotent", dn.status === 200 && dnBody.ok === true, JSON.stringify(dnBody));
+    } else {
+      ok("admin delete reaches live ImageKit (auth rejected with dummy key)", dn.status === 400 && /authenticat|private key|unauthor/i.test(dnBody.error || ""), JSON.stringify(dnBody));
+    }
 
     const bad = await fetch(BASE + "/api/admin/media", { method: "POST", body: new FormData() });
     ok("admin upload rejects anonymous", bad.status === 401);
@@ -201,6 +230,15 @@ function envLocal(key) {
     });
     const putData = await put.json().catch(() => ({}));
     ok("settings route validates URL endpoint before saving", put.status === 400 && /must look like/i.test(putData.error || ""), JSON.stringify(putData));
+
+    // ---- Delivery base endpoint (Settings-driven) ------------------------
+    const mb = await fetch(BASE + "/api/media-base");
+    const mbD = await mb.json().catch(() => ({}));
+    ok(
+      "media-base endpoint serves the Settings URL endpoint",
+      mb.ok && mbD.ok && /^https:\/\/[^\s]+$/.test(mbD.urlEndpoint || "") && !String(mbD.urlEndpoint).endsWith("/"),
+      JSON.stringify(mbD)
+    );
   } catch (e) {
     console.log("[media] SKIP API-route tests — server unreachable at " + BASE + " (" + e.message + ")");
   }

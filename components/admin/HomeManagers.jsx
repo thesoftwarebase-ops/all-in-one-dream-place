@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { showBusy, hideBusy } from "@/lib/busy";
 import { site } from "@/data/site";
 import { mediaImage } from "@/lib/media";
+import { useMediaBase } from "@/components/MediaBaseProvider";
 import { authHeaders } from "./upload";
 
 const inputCls =
@@ -350,6 +351,7 @@ export function StepsManager() {
 }
 
 export function WorkNote({ onGoServices }) {
+  const base = useMediaBase();
   const m = site.dashboard.homeMgr;
   const [shots, setShots] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -425,7 +427,7 @@ export function WorkNote({ onGoServices }) {
             <li key={`${w.slug}-${i}`} className="group relative overflow-hidden rounded-xl border border-gold/40 bg-sand/40">
               {w.src ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={mediaImage(w.src)} alt="" aria-hidden="true" loading="lazy" className="aspect-square h-auto w-full object-cover" />
+                <img src={mediaImage(w.src, base)} alt="" aria-hidden="true" loading="lazy" className="aspect-square h-auto w-full object-cover" />
               ) : null}
               <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-2 pt-6">
                 <span className="block truncate text-[13px] font-bold text-ivory">{w.caption || w.service}</span>

@@ -2,13 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { site, serviceHref } from "@/data/site";
 import { mediaImage } from "@/lib/media";
+import { getMediaBase } from "@/lib/media-base";
 import ServiceIcon from "./ServiceIcon";
 
 // Shared service card. The whole card is one link to the detail page.
 // Used by the home featured grid and the /services page. `href`
 // optionally overrides the target (the /clients page sends its cards
 // to /clients/[slug] instead).
-export default function ServiceCard({ service: s, index = 0, href }) {
+export default async function ServiceCard({ service: s, index = 0, href }) {
+  const base = await getMediaBase();
   const cardHref = href || serviceHref(s.slug);
   return (
     <Link
@@ -18,7 +20,7 @@ export default function ServiceCard({ service: s, index = 0, href }) {
     >
       <span className="relative block aspect-[4/5] overflow-hidden border-b border-gold/40 bg-sand/50">
         <Image
-          src={mediaImage(s.image)}
+          src={mediaImage(s.image, base)}
           alt=""
           aria-hidden="true"
           fill

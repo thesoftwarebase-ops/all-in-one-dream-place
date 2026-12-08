@@ -5,9 +5,11 @@ import { toast } from "sonner";
 import { showBusy, hideBusy } from "@/lib/busy";
 import { site } from "@/data/site";
 import { mediaImage } from "@/lib/media";
+import { useMediaBase } from "@/components/MediaBaseProvider";
 import { uploadImage, adminToken, authHeaders } from "./upload";
 
 export default function HeroManager() {
+  const base = useMediaBase();
   const m = site.dashboard.heroMgr;
   const [slides, setSlides] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -88,7 +90,7 @@ export default function HeroManager() {
             <span className="relative block aspect-[16/10] overflow-hidden bg-sand/50">
               {s.src ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={mediaImage(s.src)} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
+                <img src={mediaImage(s.src, base)} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
               ) : null}
               <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/50 to-transparent" />
               <span aria-hidden="true" className="absolute left-3 top-3 rounded-full bg-black/50 px-2.5 py-1 font-tagline text-lg font-bold leading-none text-ivory backdrop-blur-sm">

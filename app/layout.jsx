@@ -9,9 +9,11 @@ import "./globals.css";
 import SiteLoader from "@/components/ui/SiteLoader";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import BusyOverlay from "@/components/ui/BusyOverlay";
+import MediaBaseProvider from "@/components/MediaBaseProvider";
 import { Suspense } from "react";
 import { Toaster } from "sonner";
 import { site } from "@/data/site";
+import { getMediaBase } from "@/lib/media-base";
 
 export const metadata = {
   metadataBase: new URL(site.url),
@@ -62,36 +64,40 @@ const faqJsonLd = {
   }))
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
   // Escape < so admin-managed copy can never break out of the JSON-LD blocks.
   const safe = (obj) => JSON.stringify(obj).replace(/</g, "\\u003c");
+  // Delivery base comes from Dashboard -> Settings; refreshed client-side.
+  const mediaBase = await getMediaBase();
   return (
     <html lang={site.lang}>
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safe(jsonLd) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safe(faqJsonLd) }} />
-        <a
-          href={`#${site.anchors.main}`}
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-gold focus:px-5 focus:py-2 focus:text-ink"
-        >
-          {site.a11y.skip}
-        </a>
-        <Suspense fallback={null}>
-          <SiteLoader />
-          <SmoothScroll />
-        </Suspense>
-        <Toaster
-          position="bottom-center"
-          toastOptions={{
-            style: {
-              background: "#FBF7EC",
-              color: "#16302F",
-              border: "1px solid #D4A73C",
-              borderRadius: "14px"
-            }
-          }}
-        />
-        {children}
+        <MediaBaseProvider initial={mediaBase}>
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safe(jsonLd) }} />
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safe(faqJsonLd) }} />
+          <a
+            href={`#${site.anchors.main}`}
+            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-gold focus:px-5 focus:py-2 focus:text-ink"
+          >
+            {site.a11y.skip}
+          </a>
+          <Suspense fallback={null}>
+            <SiteLoader />
+            <SmoothScroll />
+          </Suspense>
+          <Toaster
+            position="bottom-center"
+            toastOptions={{
+              style: {
+                background: "#FBF7EC",
+                color: "#16302F",
+                border: "1px solid #D4A73C",
+                borderRadius: "14px"
+              }
+            }}
+          />
+          {children}
+        </MediaBaseProvider>
       </body>
     </html>
   );

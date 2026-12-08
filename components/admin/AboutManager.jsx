@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { showBusy, hideBusy } from "@/lib/busy";
 import { site } from "@/data/site";
 import { mediaImage } from "@/lib/media";
+import { useMediaBase } from "@/components/MediaBaseProvider";
 import { uploadImage, adminToken, authHeaders } from "./upload";
 
 const inputCls =
@@ -13,6 +14,7 @@ const miniBtn =
   "rounded-full border border-gold/60 px-4 py-2 text-sm font-bold text-ink transition-all hover:-translate-y-0.5 hover:border-gold disabled:opacity-60";
 
 export default function AboutManager() {
+  const base = useMediaBase();
   const m = site.dashboard.aboutMgr;
   const [value, setValue] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -85,7 +87,7 @@ export default function AboutManager() {
         {value.ownerImage ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={mediaImage(value.ownerImage)}
+            src={mediaImage(value.ownerImage, base)}
             alt=""
             aria-hidden="true"
             className="h-28 w-24 shrink-0 rounded-2xl border border-gold/50 object-cover object-top"

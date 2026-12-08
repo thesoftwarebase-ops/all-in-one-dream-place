@@ -66,6 +66,7 @@ export default function SettingsManager() {
       apply(data);
       setPublicKey("");
       setPrivateKey("");
+      window.dispatchEvent(new CustomEvent("media-base-changed", { detail: data.urlEndpoint || "" }));
       toast.success(t.saved);
     } catch (err) {
       toast.error(err.message);
@@ -86,6 +87,7 @@ export default function SettingsManager() {
       apply(data);
       setPublicKey("");
       setPrivateKey("");
+      window.dispatchEvent(new CustomEvent("media-base-changed", { detail: data.urlEndpoint || "" }));
       toast.success(t.removed);
     } catch (err) {
       toast.error(err.message);

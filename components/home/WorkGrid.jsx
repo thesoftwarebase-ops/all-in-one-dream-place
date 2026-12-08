@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { site, services as seedServices, serviceHref } from "@/data/site";
 import { mediaImage } from "@/lib/media";
+import { getMediaBase } from "@/lib/media-base";
 import Reveal from "../ui/Reveal";
 import SectionHeading from "../ui/SectionHeading";
 
@@ -18,7 +19,8 @@ function workTiles(all) {
   return tiles;
 }
 
-export default function WorkGrid({ services = seedServices }) {
+export default async function WorkGrid({ services = seedServices }) {
+  const base = await getMediaBase();
   const t = site.sections.work;
   const tiles = workTiles(services);
   return (
@@ -37,7 +39,7 @@ export default function WorkGrid({ services = seedServices }) {
                 >
                   <span className="relative block aspect-[4/5] overflow-hidden">
                     <Image
-                      src={mediaImage(w.src)}
+                      src={mediaImage(w.src, base)}
                       alt=""
                       aria-hidden="true"
                       fill

@@ -23,9 +23,12 @@ Everything (home, services page, detail page + sitemap entry, work grid, footer)
 ## Media (fullstack)
 
 Delivery (what visitors see): all media paths live in `data/site.js`.
-URLs are built by `lib/media.js` from the ImageKit endpoint baked in as
-`DEFAULT_MEDIA_BASE` — deploys need no env var. `NEXT_PUBLIC_MEDIA_URL`
-overrides it (staging account or self-hosted media later).
+URLs are built by `lib/media.js` from the URL endpoint saved in
+Dashboard -> Settings, resolved at runtime: server components call
+`getMediaBase()`, client components read `MediaBaseProvider` (refreshed
+from `/api/media-base`, so a saved change applies without a rebuild).
+`NEXT_PUBLIC_MEDIA_URL` is only the fallback for a fresh install before
+Settings is saved.
 
 Keep the folder `all-in-one-dream-place/videos/...` and `all-in-one-dream-place/images/...` identical in both places.
 
@@ -49,18 +52,18 @@ Settings falls back to env.
 - Coolify swap: reimplement `signUpload()` / `deleteAsset()` in
   `lib/imagekit.js` against your self-hosted server + point
   `NEXT_PUBLIC_MEDIA_URL` at it. Components don't change.
-- Switching providers: stored paths are relative, so after changing
-  `NEXT_PUBLIC_MEDIA_URL` re-upload old photos from the dashboard so the
-  files exist at the new base (legacy `res.cloudinary.com` is still allowed
-  in `next.config.mjs` until that migration is done).
+- Switching providers: stored paths are relative, so after changing the
+  URL endpoint (Settings) or `NEXT_PUBLIC_MEDIA_URL`, re-upload old photos
+  from the dashboard so the files exist at the new base (legacy
+  `res.cloudinary.com` is still allowed in `next.config.mjs` until that
+  migration is done).
 - One-time Cloudinary -> ImageKit migration: save the ImageKit keys in
   Dashboard -> Settings first, then run `npm run migrate:media -- --dry-run`
   to list what would move, and `npm run migrate:media` to copy every asset
   under `all-in-one-dream-place/` into ImageKit with the same folder and
   filename. Already-copied files are skipped and nothing is deleted from
-  Cloudinary. When it reports complete, redeploy — the delivery base already
-  defaults to the project's ImageKit endpoint (only set
-  `NEXT_PUBLIC_MEDIA_URL` if you migrated to a different ImageKit account).
+  Cloudinary. When it reports complete, production picks the URL endpoint up
+  from Settings on the next revalidation — no env var or rebuild needed.
 
 ## Enquiry email (Web3Forms)
 

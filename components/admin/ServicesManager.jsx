@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { showBusy, hideBusy } from "@/lib/busy";
 import { site } from "@/data/site";
 import { mediaImage } from "@/lib/media";
+import { useMediaBase } from "@/components/MediaBaseProvider";
 import { uploadImage, adminToken, authHeaders } from "./upload";
 
 const inputCls =
@@ -47,6 +48,7 @@ function remoteId(src) {
 }
 
 export default function ServicesManager() {
+  const base = useMediaBase();
   const t = site.dashboard.servicesMgr;
   const [services, setServices] = useState([]);
   const [featured, setFeatured] = useState([]);
@@ -271,7 +273,7 @@ export default function ServicesManager() {
           <div className="relative aspect-[21/9] overflow-hidden border-b border-gold/40 bg-sand/50">
             {s.image ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={mediaImage(s.image)} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
+              <img src={mediaImage(s.image, base)} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
             ) : null}
             <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
             <span className="absolute inset-x-0 bottom-0 p-5">
@@ -378,7 +380,7 @@ export default function ServicesManager() {
                   <span key={j} className="relative overflow-hidden rounded-xl border border-gold/40 bg-sand/40">
                     {g.src ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={mediaImage(g.src)} alt="" aria-hidden="true" className="aspect-square h-auto w-full object-cover" />
+                      <img src={mediaImage(g.src, base)} alt="" aria-hidden="true" className="aspect-square h-auto w-full object-cover" />
                     ) : (
                       <span aria-hidden="true" className="block aspect-square w-full bg-sand/40" />
                     )}
@@ -465,7 +467,7 @@ export default function ServicesManager() {
                   <span key={`c${j}`} className="relative overflow-hidden rounded-xl border border-gold/40 bg-sand/40">
                     {g.src ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={mediaImage(g.src)} alt="" aria-hidden="true" className="aspect-square h-auto w-full object-cover" />
+                      <img src={mediaImage(g.src, base)} alt="" aria-hidden="true" className="aspect-square h-auto w-full object-cover" />
                     ) : (
                       <span aria-hidden="true" className="block aspect-square w-full bg-sand/40" />
                     )}
@@ -628,7 +630,7 @@ export default function ServicesManager() {
                 <span className="relative block aspect-[16/10] overflow-hidden bg-sand/50">
                   {s.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={mediaImage(s.image)} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <img src={mediaImage(s.image, base)} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                   ) : null}
                   <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/40 to-transparent" />
                   {home ? (

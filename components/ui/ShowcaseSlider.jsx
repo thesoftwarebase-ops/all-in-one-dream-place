@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/data/site";
 import { mediaImage } from "@/lib/media";
+import { useMediaBase } from "@/components/MediaBaseProvider";
 
 // Expanding-cards showcase. All motion is transform + opacity only
 // (GPU-composited), so it stays smooth on phones: the deck never
@@ -14,6 +15,7 @@ import { mediaImage } from "@/lib/media";
 // isolate={true} stops click events from bubbling further up (used when
 // the slider sits inside a clickable card).
 export default function ShowcaseSlider({ items, variant = "page", isolate = false }) {
+  const base = useMediaBase();
   const isCard = variant === "card";
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -98,7 +100,7 @@ export default function ShowcaseSlider({ items, variant = "page", isolate = fals
                 }`}
               >
                 <Image
-                  src={mediaImage(s.image)}
+                  src={mediaImage(s.image, base)}
                   alt=""
                   aria-hidden="true"
                   fill

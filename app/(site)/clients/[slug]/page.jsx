@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { site, services as seedServices } from "@/data/site";
 import { getServices, getContent } from "@/lib/content";
 import { mediaImage } from "@/lib/media";
+import { getMediaBase } from "@/lib/media-base";
 import Reveal from "@/components/ui/Reveal";
 import SectionDivider from "@/components/ui/SectionDivider";
 import CtaBand from "@/components/ui/CtaBand";
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }) {
 
 export default async function ClientDetailPage({ params }) {
   const { slug } = await params;
-  const [services, content] = await Promise.all([getServices(), getContent("clients")]);
+  const [services, content, base] = await Promise.all([getServices(), getContent("clients"), getMediaBase()]);
   if (content.visible === false) notFound();
   const s = services.find((x) => x.slug === slug);
   if (!s) notFound();
@@ -68,7 +69,7 @@ export default async function ClientDetailPage({ params }) {
             <Reveal delay={80}>
               <figure className="overflow-hidden rounded-3xl border border-gold/50 bg-sand/50 shadow-[0_24px_60px_-28px_rgba(11,59,60,0.45)]">
                 <Image
-                  src={mediaImage(s.image)}
+                  src={mediaImage(s.image, base)}
                   alt={s.title}
                   width={800}
                   height={1000}
