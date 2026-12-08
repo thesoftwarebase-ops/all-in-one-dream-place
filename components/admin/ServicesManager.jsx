@@ -38,12 +38,12 @@ function XButton({ onClick, label }) {
   );
 }
 
-// Cloudinary public_id from a stored path ("folder/name.jpg" → "folder/name").
+// ImageKit stored path from a saved value ("folder/name.webp" stays as-is).
 // Local /public paths return null (nothing to delete remotely).
-function cloudId(src) {
+function remoteId(src) {
   const s = String(src || "");
   if (!s || s.startsWith("/")) return null;
-  return s.replace(/\.[a-z0-9]+$/i, "");
+  return s.replace(/^\/+/, "");
 }
 
 export default function ServicesManager() {
@@ -202,9 +202,9 @@ export default function ServicesManager() {
     setWiping(true);
     showBusy(t.deleting);
     try {
-      // 1. Delete every Cloudinary asset of this service first.
+      // 1. Delete every ImageKit asset of this service first.
       const assets = [s.image, ...(s.gallery || []).map((g) => g.src), ...(s.clients || []).map((c) => c.src)]
-        .map(cloudId)
+        .map(remoteId)
         .filter(Boolean);
       for (const publicId of assets) {
         try {
@@ -256,7 +256,7 @@ export default function ServicesManager() {
     const s = services[selected];
     const isFeatured = featured.includes(s.slug);
     const shots = s.gallery || [];
-    const remoteShots = shots.filter((g) => cloudId(g.src)).length + (cloudId(s.image) ? 1 : 0);
+    const remoteShots = shots.filter((g) => remoteId(g.src)).length + (remoteId(s.image) ? 1 : 0);
     return (
       <div className="mt-6">
         <button type="button" onClick={() => setSelected(null)} className="group inline-flex items-center gap-2 rounded-full border border-gold/60 px-5 py-2.5 text-sm font-bold text-ink transition-all hover:-translate-y-0.5 hover:border-gold">

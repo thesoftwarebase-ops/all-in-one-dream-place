@@ -1,8 +1,8 @@
-import { signUpload } from "@/lib/cloudinary";
+import { signUpload } from "@/lib/imagekit";
 import { verifySession, bearerToken } from "@/lib/admin-auth";
 
-// Returns a short-lived signature for direct browser → Cloudinary uploads.
-// The API secret never leaves the server.
+// Returns short-lived auth params for direct browser -> ImageKit uploads.
+// The private key never leaves the server.
 // Gate: UPLOAD_TOKEN header, or a valid admin Bearer token.
 export async function POST(request) {
   const required = process.env.UPLOAD_TOKEN || "";
@@ -18,11 +18,7 @@ export async function POST(request) {
   } catch {}
 
   try {
-    const signed = signUpload({
-      folder: body.folder,
-      publicId: body.publicId,
-      resourceType: body.resourceType
-    });
+    const signed = signUpload({ folder: body.folder });
     return Response.json({ ok: true, ...signed });
   } catch (e) {
     return Response.json({ ok: false, error: e.message || "Signing failed" }, { status: 500 });

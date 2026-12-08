@@ -1,6 +1,12 @@
 import { NextResponse } from "next/server";
 import { verifySession, bearerToken } from "@/lib/admin-auth";
-import { deleteAsset, signUpload, getCloudinaryConfig } from "@/lib/cloudinary";
+import {
+  deleteAsset,
+  cleanFolder,
+  getImageKitConfig,
+  basicAuthHeader,
+  IMAGEKIT_UPLOAD_URL
+} from "@/lib/imagekit";
 import { site } from "@/data/site";
 
 const ERR = site.dashboard.errors;
@@ -14,8 +20,8 @@ function denied() {
 }
 
 // Server-side upload: the browser posts the file here, this route
-// forwards it to Cloudinary. Browser never touches Cloudinary, so
-// cross-origin (CORS) failures are impossible by construction.
+// forwards it to ImageKit. Browser never touches ImageKit directly,
+// so cross-origin (CORS) failures are impossible by construction.
 export async function POST(request) {
   if (!(await authed(request))) return denied();
   let form;
@@ -25,7 +31,12 @@ export async function POST(request) {
     return NextResponse.json({ ok: false, error: site.dashboard.errors.badRequest }, { status: 400 });
   }
   const file = form.get("file");
-  const folder = String(form.get("folder") || "all-in-one-dream-place/uploads");
+  let folder;
+  try {
+    folder = cleanFolder(String(form.get("folder") || ""));
+  } catch (e) {
+    return NextResponse.json({ ok: false, error: e.message }, { status: 400 });
+  }
   if (!file || typeof file.arrayBuffer !== "function") {
     return NextResponse.json({ ok: false, error: ERR.noFile }, { status: 400 });
   }
@@ -46,23 +57,22 @@ export async function POST(request) {
     return NextResponse.json({ ok: false, error: ERR.notImage }, { status: 400 });
   }
   try {
-    const { cloudName, apiKey } = getCloudinaryConfig();
-    const signed = signUpload({ folder, resourceType: "image" });
+    const { privateKey } = getImageKitConfig();
     const out = new FormData();
     out.append("file", payload, "photo.webp");
-    out.append("api_key", apiKey);
-    out.append("timestamp", String(signed.timestamp));
-    out.append("folder", signed.folder);
-    out.append("signature", signed.signature);
-    const up = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
+    out.append("fileName", "photo.webp");
+    out.append("folder", `/${folder}`);
+    out.append("useUniqueFileName", "true");
+    const up = await fetch(IMAGEKIT_UPLOAD_URL, {
       method: "POST",
+      headers: { Authorization: basicAuthHeader(privateKey) },
       body: out
     });
     const done = await up.json().catch(() => ({}));
-    if (!up.ok || done.error || !done.public_id) {
-      throw new Error(done?.error?.message || ERR.uploadFailed);
+    if (!up.ok || !done.filePath) {
+      throw new Error(done?.message || ERR.uploadFailed);
     }
-    return NextResponse.json({ ok: true, path: `${done.public_id}.${done.format}` });
+    return NextResponse.json({ ok: true, path: String(done.filePath).replace(/^\/+/, "") });
   } catch (e) {
     return NextResponse.json({ ok: false, error: e.message || ERR.uploadFailed }, { status: 500 });
   }
@@ -84,7 +94,7 @@ export async function DELETE(request) {
     return NextResponse.json({ ok: false, error: "Nothing to delete." }, { status: 400 });
   }
   try {
-    await deleteAsset(publicId, body.resourceType === "video" ? "video" : "image");
+    await deleteAsset(publicId);
     return NextResponse.json({ ok: true });
   } catch (e) {
     return NextResponse.json({ ok: false, error: e.message || "Delete failed." }, { status: 400 });

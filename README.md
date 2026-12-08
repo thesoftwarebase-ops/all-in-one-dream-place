@@ -25,22 +25,30 @@ Everything (home, services page, detail page + sitemap entry, work grid, footer)
 Delivery (what visitors see): all media paths live in `data/site.js`.
 URLs are built by `lib/media.js` from `NEXT_PUBLIC_MEDIA_URL`.
 
-- Cloudinary now: `NEXT_PUBLIC_MEDIA_URL=https://res.cloudinary.com/YOUR_CLOUD_NAME`
+- ImageKit now: `NEXT_PUBLIC_MEDIA_URL=https://ik.imagekit.io/YOUR_IMAGEKIT_ID`
 - Self-hosted later: `NEXT_PUBLIC_MEDIA_URL=https://media.yourdomain.com`
 
 Keep the folder `all-in-one-dream-place/videos/...` and `all-in-one-dream-place/images/...` identical in both places.
 
-Management (uploads/deletes): `lib/cloudinary.js` is server-only and uses
-`CLOUDINARY_CLOUD_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET`
-from env (never `NEXT_PUBLIC_`, never committed - `.env.local` is gitignored).
+Management (uploads/deletes): `lib/imagekit.js` is server-only and uses
+`IMAGEKIT_PUBLIC_KEY` / `IMAGEKIT_PRIVATE_KEY` / `IMAGEKIT_URL_ENDPOINT`
+from env (never `NEXT_PUBLIC_` on the private key, never committed - `.env.local` is gitignored).
 
-- `POST /api/media/sign` with `{ folder, publicId?, resourceType? }`
-  returns a short-lived signature for direct browser -> Cloudinary upload.
+- `POST /api/media/sign` with `{ folder }` returns ImageKit client-side
+  upload auth (`publicKey`, `token`, `expire`, `signature`, `uploadUrl`);
+  post `file`, `fileName`, `folder` + those params to `uploadUrl`.
   Folders are locked inside `all-in-one-dream-place/`.
 - Set `UPLOAD_TOKEN` env to gate the endpoint with an `x-upload-token` header.
+- Server-side uploads (`POST /api/admin/media`, admin only) convert every
+  photo to WebP and push it to ImageKit; `DELETE /api/admin/media` removes
+  the asset by its stored path.
 - Coolify swap: reimplement `signUpload()` / `deleteAsset()` in
-  `lib/cloudinary.js` against your self-hosted server + point
+  `lib/imagekit.js` against your self-hosted server + point
   `NEXT_PUBLIC_MEDIA_URL` at it. Components don't change.
+- Switching providers: stored paths are relative, so after changing
+  `NEXT_PUBLIC_MEDIA_URL` re-upload old photos from the dashboard so the
+  files exist at the new base (legacy `res.cloudinary.com` is still allowed
+  in `next.config.mjs` until that migration is done).
 
 ## Enquiry email (Web3Forms)
 
@@ -66,7 +74,7 @@ an empty value hides the row.
 
 ## Coolify
 
-- Same 6 env vars as `.env.example`.
+- Same env vars as `.env.example`.
 - Keep Atlas, or add a Coolify MongoDB service and point `MONGODB_URI` at it.
 - `nixpacks.toml` handles build/start. No Dockerfile.
 - For self-hosted media, attach a persistent volume and set `NEXT_PUBLIC_MEDIA_URL` to that host.

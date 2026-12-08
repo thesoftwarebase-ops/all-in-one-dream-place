@@ -1,8 +1,8 @@
 "use client";
 
 // Uploads go through our own API route (POST multipart to /api/admin/media),
-// which forwards to Cloudinary server-side. The browser never talks to
-// Cloudinary directly, so cross-origin failures cannot happen.
+// which forwards to ImageKit server-side. The browser never talks to
+// ImageKit directly, so cross-origin failures cannot happen.
 // Returns the storable path. Throws with a readable message on failure.
 export async function uploadImage(file, folder, token) {
   if (!file) throw new Error("No file chosen.");

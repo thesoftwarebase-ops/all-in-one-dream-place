@@ -380,7 +380,7 @@ export const site = {
       uploaded: "Photo uploaded.",
       back: "Back to services",
       delTitle: "Delete this service?",
-      delBody: "This permanently removes the service, its page, and its photos from Cloudinary. This cannot be undone.",
+      delBody: "This permanently removes the service, its page, and its photos from ImageKit. This cannot be undone.",
       delConfirm: "Yes, delete everything",
       delCancel: "Keep it",
       deleting: "Deleting…",
@@ -477,7 +477,7 @@ export const site = {
   hero: {
     // Local placeholders for now — replace from the dashboard later.
     // Each slide: { src, alt }. src may be a /public path or a
-    // Cloudinary path (resolved by lib/media.js either way).
+    // ImageKit path (resolved by lib/media.js either way).
     slides: [
       { src: "/random.jpg", alt: "Celebration table styling" },
       { src: "/random.jpg", alt: "Floral decoration detail" },
