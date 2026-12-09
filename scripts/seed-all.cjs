@@ -32,7 +32,7 @@ async function main() {
     const content = db.collection("site_content");
     const docs = [
       { _id: "hero", slides: S.hero.slides },
-      { _id: "services", services: seedServices, featured: S.featuredServices },
+      { _id: "services", services: seedServices },
       { _id: "section:brand", value: S.brand },
       { _id: "section:testimonials", value: S.testimonials.items },
       { _id: "section:faq", value: S.faq.items },

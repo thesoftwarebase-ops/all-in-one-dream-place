@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { showBusy, hideBusy } from "@/lib/busy";
 import { site } from "@/data/site";
 import { mediaImage } from "@/lib/media";
 import { useMediaBase } from "@/components/MediaBaseProvider";
-import { authHeaders } from "./upload";
+import { uploadImage, adminToken, authHeaders } from "./upload";
 
 const inputCls =
   "w-full rounded-xl border border-teal-mid/30 bg-white px-4 py-2.5 text-[15px] text-ink focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/40";
@@ -112,80 +112,68 @@ export function BrandManager() {
   );
 }
 
-export function FeaturedManager() {
+export function OwnerManager() {
   const m = site.dashboard.homeMgr;
-  const [services, setServices] = useState([]);
-  const [featured, setFeatured] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
+  const base = useMediaBase();
+  const { value, setValue, loading, saving, save } = useContent("homeOwner");
+  const [busy, setBusy] = useState(false);
+  const fileRef = useRef(null);
 
-  useEffect(() => {
-    let live = true;
-    fetch("/api/admin/services", { headers: authHeaders() })
-      .then(async (res) => {
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.ok) throw new Error(data.error || "Could not load.");
-        if (live) {
-          setServices(data.services || []);
-          setFeatured(data.featured || []);
-        }
-      })
-      .catch((err) => toast.error(err.message))
-      .finally(() => {
-        if (live) setLoading(false);
-      });
-    return () => {
-      live = false;
-    };
-  }, []);
-
-  async function save() {
-    setSaving(true);
-    showBusy(m.save);
+  async function replace(file) {
+    if (!file) return;
+    setBusy(true);
+    showBusy(m.uploading);
     try {
-      const res = await fetch("/api/admin/services", {
-        method: "PUT",
-        headers: authHeaders(),
-        body: JSON.stringify({ services, featured })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) throw new Error(data.error || "Save failed.");
-      if (data.featured) setFeatured(data.featured);
-      toast.success(m.saved);
+      const path = await uploadImage(file, "all-in-one-dream-place/owner", adminToken());
+      setValue((v) => ({ ...(v || {}), image: path }));
+      toast.success(m.uploaded);
     } catch (err) {
       toast.error(err.message);
     } finally {
       hideBusy();
-      setSaving(false);
+      setBusy(false);
     }
   }
 
   if (loading) return <p className="mt-6 text-ink/60">{site.dashboard.loading}</p>;
+  if (!value) return null;
   return (
-    <div className="mt-6 rounded-2xl border border-gold/50 bg-white p-5 sm:p-6">
-      <p className="text-sm text-ink/70">{m.featHint}</p>
-      <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-        {services.map((s) => {
-          const on = featured.includes(s.slug);
-          return (
-            <li key={s.slug}>
-              <label className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 transition-all ${on ? "border-gold bg-gold/10" : "border-teal-deep/15 hover:border-gold/60"}`}>
-                <input
-                  type="checkbox"
-                  checked={on}
-                  suppressHydrationWarning
-                  onChange={(e) =>
-                    setFeatured((f) => (e.target.checked ? [...f, s.slug] : f.filter((x) => x !== s.slug)))
-                  }
-                  className="h-5 w-5 shrink-0 accent-[#D4A73C]"
-                />
-                <span className="truncate text-[15px] font-semibold text-ink">{s.title}</span>
-              </label>
-            </li>
-          );
-        })}
-      </ul>
-      <button type="button" onClick={save} disabled={saving} className="mt-4 rounded-full bg-gold px-6 py-2.5 text-sm font-bold text-ink transition-transform hover:-translate-y-0.5 disabled:opacity-60">
+    <div className="mt-6 flex max-w-2xl flex-col gap-4 rounded-2xl border border-gold/50 bg-white p-5 sm:p-6">
+      <div>
+        <p className="mb-1.5 text-sm font-bold text-ink">{m.ownerImageLabel}</p>
+        <p className="mb-2 text-[13px] text-ink/60">{m.ownerImageNote}</p>
+        <div className="flex items-center gap-4">
+          <span className="relative block h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-gold/40 bg-sand/40">
+            {value.image ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={mediaImage(value.image, base)} alt="" aria-hidden="true" className="h-full w-full object-cover" />
+            ) : null}
+          </span>
+          <button type="button" disabled={busy} onClick={() => fileRef.current?.click()} className={miniBtn}>
+            {busy ? m.uploading : m.replaceImage}
+          </button>
+          <input
+            ref={fileRef}
+            type="file"
+            accept="image/*"
+            tabIndex={-1}
+            aria-hidden="true"
+            suppressHydrationWarning
+            className="hidden"
+            onChange={(e) => {
+              replace(e.target.files?.[0]);
+              e.target.value = "";
+            }}
+          />
+        </div>
+      </div>
+      <Field label={m.ownerHeadingLabel}>
+        <input value={value.heading || ""} onChange={(e) => setValue({ ...value, heading: e.target.value })} suppressHydrationWarning className={inputCls} />
+      </Field>
+      <Field label={m.ownerTextLabel}>
+        <textarea value={value.text || ""} onChange={(e) => setValue({ ...value, text: e.target.value })} rows={5} suppressHydrationWarning className={`${inputCls} resize-y max-h-64 overflow-y-auto`} />
+      </Field>
+      <button type="button" onClick={() => save()} disabled={saving} className={saveBtn}>
         {m.save}
       </button>
     </div>
@@ -401,7 +389,7 @@ export function WorkNote({ onGoServices }) {
       const put = await fetch("/api/admin/services", {
         method: "PUT",
         headers: authHeaders(),
-        body: JSON.stringify({ services, featured: data.featured || [] })
+        body: JSON.stringify({ services })
       });
       const saved = await put.json().catch(() => ({}));
       if (!put.ok || !saved.ok) throw new Error(saved.error || "Save failed.");

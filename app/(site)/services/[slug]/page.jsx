@@ -5,6 +5,8 @@ import { site, services as seedServices, serviceHref } from "@/data/site";
 import { getServices } from "@/lib/content";
 import { mediaImage } from "@/lib/media";
 import { getMediaBase } from "@/lib/media-base";
+import { serviceItem, subtopicItem } from "@/lib/cart";
+import AddToCartButton from "@/components/cart/AddToCartButton";
 import Reveal from "@/components/ui/Reveal";
 import SectionDivider from "@/components/ui/SectionDivider";
 import CtaBand from "@/components/ui/CtaBand";
@@ -113,6 +115,7 @@ export default async function ServiceDetailPage({ params }) {
                         <InstagramIcon className="h-6 w-6 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6" />
                         {site.instagramHandle}
                       </a>
+                      <AddToCartButton item={serviceItem(s)} />
                     </div>
                   </div>
                 </div>
@@ -120,6 +123,43 @@ export default async function ServiceDetailPage({ params }) {
             </Reveal>
           </div>
         </article>
+
+        {s.subtopics?.length ? (
+          <section aria-labelledby="subtopics-heading" className="mx-auto mt-16 max-w-6xl px-4 sm:mt-24 sm:px-6">
+            <div className="text-center">
+              <h2 id="subtopics-heading" className="font-tagline text-4xl font-bold text-plum sm:text-5xl">
+                {site.servicesPage.subtopicsHeading}
+              </h2>
+              <p className="mx-auto mt-2 max-w-xl text-base text-ink/75">{site.servicesPage.subtopicsIntro}</p>
+            </div>
+            <ul className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:grid-cols-3 sm:gap-5">
+              {s.subtopics.map((st) => (
+                <li key={st.id} className="flex h-full flex-col overflow-hidden rounded-2xl border border-gold/50 bg-white shadow-[0_14px_34px_-22px_rgba(11,59,60,0.45)]">
+                  <span className="relative block aspect-square overflow-hidden bg-sand/50">
+                    {st.image ? (
+                      <Image
+                        src={mediaImage(st.image, base)}
+                        alt=""
+                        aria-hidden="true"
+                        fill
+                        loading="lazy"
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 30vw"
+                        className="object-cover"
+                      />
+                    ) : null}
+                  </span>
+                  <span className="flex flex-1 flex-col gap-2 p-3 sm:p-4">
+                    <span className="font-tagline text-lg font-bold leading-snug text-ink sm:text-xl">{st.title}</span>
+                    {st.text ? <span className="text-[13px] leading-relaxed text-ink/75 sm:text-sm">{st.text}</span> : null}
+                    <span className="mt-auto pt-2">
+                      <AddToCartButton item={subtopicItem(s, st)} className="w-full" />
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
 
         <SectionDivider align="center" className="mx-auto my-16 max-w-6xl px-4 sm:my-24 sm:px-6" />
 

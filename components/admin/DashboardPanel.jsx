@@ -14,7 +14,7 @@ import EmailManager from "./EmailManager";
 import SettingsManager from "./SettingsManager";
 import {
   BrandManager,
-  FeaturedManager,
+  OwnerManager,
   StepsManager,
   WorkNote,
   TestimonialsManager,
@@ -417,8 +417,8 @@ export default function DashboardPanel() {
           <HeroManager />
         ) : tab === "home-brand" ? (
           <BrandManager />
-        ) : tab === "home-featured" ? (
-          <FeaturedManager />
+        ) : tab === "home-owner" ? (
+          <OwnerManager />
         ) : tab === "home-steps" ? (
           <StepsManager />
         ) : tab === "home-work" ? (

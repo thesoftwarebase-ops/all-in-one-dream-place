@@ -50,7 +50,8 @@ const ALLOW = [
   ["components\\admin\\SettingsManager.jsx", "window.dispatchEvent", "inside save/forget handlers only; never rendered"],
   ["components\\admin\\SettingsManager.jsx", "window.confirm", "inside forget handler only; never rendered"],
   ["components\\MediaBaseProvider.jsx", "window.addEventListener", "inside mount effect only; never rendered"],
-  ["components\\MediaBaseProvider.jsx", "window.removeEventListener", "inside effect cleanup only; never rendered"]
+  ["components\\MediaBaseProvider.jsx", "window.removeEventListener", "inside effect cleanup only; never rendered"],
+  ["components\\cart\\OrderForm.jsx", "window.open", "inside confirm handler only; never rendered"]
 ];
 
 // Server-only modules emit no client HTML — time/proofs there are safe.

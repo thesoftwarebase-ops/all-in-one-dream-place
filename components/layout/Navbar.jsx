@@ -4,13 +4,34 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { site, getWaNumber } from "@/data/site";
+import { useCart } from "@/components/cart/CartProvider";
 import { InstagramIcon, WhatsAppIcon } from "../ui/SocialIcons";
+
+function CartIcon({ className = "" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className={className}>
+      <path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L20.5 7H6" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="9.5" cy="19.5" r="1.1" fill="currentColor" stroke="none" />
+      <circle cx="17" cy="19.5" r="1.1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function CartBadge({ count }) {
+  if (!count) return null;
+  return (
+    <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-plum px-1 text-[11px] font-bold leading-none text-ivory">
+      {count}
+    </span>
+  );
+}
 
 // navLinks arrives filtered from the server layout so CMS-hidden
 // sections (e.g. Clients) never flash in the menu on either platform.
 export default function Navbar({ navLinks = site.nav } = {}) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { count } = useCart();
   const pathname = usePathname();
 
   useEffect(() => {
@@ -75,20 +96,30 @@ export default function Navbar({ navLinks = site.nav } = {}) {
             </span>
           </Link>
 
-          <button
-            type="button"
-            className="inline-flex items-center gap-2.5 rounded-full bg-teal-deep px-5 py-2.5 text-sm font-semibold text-ivory ring-1 ring-gold/60 transition-transform hover:-translate-y-0.5 md:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen(true)}
-          >
-            <span aria-hidden="true" className="flex flex-col gap-1">
-              <span className="h-0.5 w-5 bg-gold-soft" />
-              <span className="h-0.5 w-5 bg-gold-soft" />
-              <span className="h-0.5 w-3.5 bg-gold-soft" />
-            </span>
-            {site.menuClosedLabel}
-          </button>
+          <span className="flex items-center gap-2 md:hidden">
+            <Link
+              href="/order"
+              aria-label={site.cart.openCart}
+              className="relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-teal-deep/25 text-ink transition-colors hover:border-gold hover:bg-gold/10"
+            >
+              <CartIcon className="h-5 w-5" />
+              <CartBadge count={count} />
+            </Link>
+            <button
+              type="button"
+              className="inline-flex items-center gap-2.5 rounded-full bg-teal-deep px-5 py-2.5 text-sm font-semibold text-ivory ring-1 ring-gold/60 transition-transform hover:-translate-y-0.5"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen(true)}
+            >
+              <span aria-hidden="true" className="flex flex-col gap-1">
+                <span className="h-0.5 w-5 bg-gold-soft" />
+                <span className="h-0.5 w-5 bg-gold-soft" />
+                <span className="h-0.5 w-3.5 bg-gold-soft" />
+              </span>
+              {site.menuClosedLabel}
+            </button>
+          </span>
 
           <ul className="hidden items-center gap-10 md:flex">
             {navLinks.map((l) => {
@@ -124,6 +155,16 @@ export default function Navbar({ navLinks = site.nav } = {}) {
                 className="rounded-full bg-gold px-7 py-2.5 text-[13px] font-bold uppercase tracking-[0.14em] text-ink shadow-[0_6px_18px_-6px_rgba(212,167,60,0.9)] transition-all hover:-translate-y-0.5 hover:shadow-[0_10px_26px_-6px_rgba(212,167,60,1)]"
               >
                 {site.navCta.label}
+              </Link>
+            </li>
+            <li className="ml-1">
+              <Link
+                href="/order"
+                aria-label={site.cart.openCart}
+                className="relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-teal-deep/25 text-ink transition-all hover:-translate-y-0.5 hover:border-gold hover:bg-gold/10"
+              >
+                <CartIcon className="h-5 w-5" />
+                <CartBadge count={count} />
               </Link>
             </li>
           </ul>
@@ -189,6 +230,16 @@ export default function Navbar({ navLinks = site.nav } = {}) {
             className="mb-4 block rounded-full bg-gold px-4 py-3.5 text-center text-sm font-bold uppercase tracking-[0.14em] text-ink"
           >
             {site.navCta.label}
+          </Link>
+          <Link
+            href="/order"
+            tabIndex={open ? 0 : -1}
+            onClick={() => setOpen(false)}
+            className="mb-4 flex items-center justify-center gap-2 rounded-full border border-gold/60 px-4 py-3.5 text-sm font-bold text-gold-soft"
+          >
+            <CartIcon className="h-5 w-5" />
+            {site.cart.openCart}
+            {count > 0 ? ` (${count})` : ""}
           </Link>
           <div className="flex gap-3">
             <a

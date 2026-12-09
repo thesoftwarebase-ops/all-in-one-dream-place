@@ -41,9 +41,16 @@ export default async function ServicesPage() {
         </Reveal>
       </section>
 
-      {/* All service cards */}
+      {/* All service cards — compact on mobile, full cards on desktop */}
       <section aria-label={t.heading} className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
-        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-3 gap-2.5 sm:hidden">
+          {services.map((s) => (
+            <li key={s.slug} className="h-full">
+              <ServiceCard service={s} compact />
+            </li>
+          ))}
+        </ul>
+        <ul className="hidden grid-cols-1 gap-5 sm:grid sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s, i) => (
             <li key={s.slug} className="h-full">
               <Reveal delay={Math.min(i * 60, 240)} className="h-full">

@@ -223,13 +223,13 @@ export const site = {
     homeTabs: {
       hero: "Hero Slides",
       brand: "Brand Intro",
-      featured: "Featured",
+      owner: "Owner Section",
       steps: "How It Works",
       work: "Our Work",
       testimonials: "Testimonials",
       faq: "FAQs"
     },
-    homeOrder: ["hero", "brand", "featured", "steps", "work", "testimonials", "faq"],
+    homeOrder: ["hero", "brand", "owner", "steps", "work", "testimonials", "faq"],
     homeMgr: {
       save: "Save changes",
       saved: "Saved.",
@@ -242,6 +242,14 @@ export const site = {
       ctaHref: "Button link",
       featTitle: "Featured Services",
       featHint: "Ticked services show in the home grid.",
+      ownerTitle: "Owner Section",
+      ownerHeadingLabel: "Heading",
+      ownerTextLabel: "Description",
+      ownerImageLabel: "Owner photo",
+      ownerImageNote: "Any photo works — new uploads are converted to WebP.",
+      replaceImage: "Replace photo",
+      uploading: "Uploading…",
+      uploaded: "Photo uploaded.",
       stepsTitle: "How It Works",
       stepTitle: "Step title",
       stepText: "Text",
@@ -392,6 +400,15 @@ export const site = {
       captionLabel: "Caption",
       captionWords: "words",
       shotsMax: "Maximum 15 photos per list.",
+      subtopicsLabel: "Subtopics",
+      subtopicsNote: "Up to 5 per service. Each shows as its own card with Add to cart on the service page.",
+      subtopicTitle: "Subtopic title",
+      subtopicText: "Short description",
+      subtopicImage: "Subtopic photo",
+      addSubtopic: "Add subtopic",
+      subtopicMax: "Maximum 5 subtopics per service.",
+      moveUp: "Move up",
+      moveDown: "Move down",
       webpNote: "Any photo works — new uploads are converted to WebP.",
       galleryRule: "Each service holds up to 15 photo shots (star the ones to feature in Our Work) plus up to 15 Client photos for the Clients page — 30 photos in total.",
       featuredShot: "Featured in Our Work",
@@ -624,6 +641,30 @@ export const site = {
     }
   },
 
+  cart: {
+    add: "Add to cart",
+    added: "Added",
+    remove: "Remove",
+    openCart: "View cart",
+    clear: "Clear cart",
+    itemService: "Service",
+    itemSubtopic: "Subtopic",
+    orderTitle: "Your order",
+    orderIntro: "Review your selection, add your details, and confirm — we receive the order on WhatsApp.",
+    orderEmpty: "Your cart is empty.",
+    orderEmptyCta: "Browse services",
+    nameLabel: "Name",
+    namePlaceholder: "Your name",
+    phoneLabel: "Phone",
+    phonePlaceholder: "Mobile number",
+    eventDateLabel: "Date of event",
+    eventLocationLabel: "Location",
+    eventLocationPlaceholder: "Venue / area in Chennai",
+    confirm: "Confirm on WhatsApp",
+    success: "Order ready — send it in WhatsApp so we can confirm with you.",
+    fieldsRequired: "Fill your name, phone, event date and location first."
+  },
+
   testimonials: {
     heading: "Love notes",
     intro: "Real words from real celebrations.",
@@ -704,6 +745,13 @@ export const site = {
     ]
   },
 
+  // Home page owner block (Dashboard -> Home -> Owner Section).
+  homeOwner: {
+    heading: "The hands behind the celebrations",
+    text: "Every celebration begins long before the guests arrive — in quiet mornings stringing jasmine, in the patience of a perfectly folded tray, in the belief that no family function is ever small. All in One Dream Place is personal work: when you hand us your function, we carry your family's happiest day like our own.",
+    image: "/owner.png"
+  },
+
   brand: {
     heading: "Made for your moments",
     text: "All in One Dream Place is a decoration and gifting studio in Washermanpet, Chennai — plates, hampers, stalls, garlands, stages and warm home styling, all made by hand for your function.",
@@ -711,15 +759,6 @@ export const site = {
   },
 
   serviceIcons: ["plate", "hamper", "stall", "kitchen", "gift", "garland", "ring", "stage", "home"],
-
-  featuredServices: [
-    "plate-decoration-aarathi-plates",
-    "luxury-hampers-trousseau-packing",
-    "stalls",
-    "stage-decoration",
-    "garlands-hair-flowers",
-    "return-gifts"
-  ],
 
   cta: {
     heading: "Let's plan your celebration",
@@ -733,6 +772,8 @@ export const site = {
     viewAll: "View all services",
     exploreLabel: "Explore",
     whyHeading: "Why book this with us",
+    subtopicsHeading: "Choose what you need",
+    subtopicsIntro: "Pick any combination — add each piece to your order.",
     showcaseHeading: "Keep exploring",
     showcaseIntro: "More crafts from the studio — open any one to see it up close."
   }

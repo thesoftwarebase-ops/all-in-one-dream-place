@@ -51,7 +51,6 @@ export default function ServicesManager() {
   const base = useMediaBase();
   const t = site.dashboard.servicesMgr;
   const [services, setServices] = useState([]);
-  const [featured, setFeatured] = useState([]);
   const [selected, setSelected] = useState(null);
   const [confirmIdx, setConfirmIdx] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -68,7 +67,6 @@ export default function ServicesManager() {
         if (!res.ok || !data.ok) throw new Error(data.error || "Could not load services.");
         if (live) {
           setServices(data.services || []);
-          setFeatured(data.featured || []);
         }
       })
       .catch((err) => toast.error(err.message))
@@ -108,6 +106,54 @@ export default function ServicesManager() {
       )
     );
 
+  const patchSubtopic = (i, j, value) =>
+    setServices((ss) =>
+      ss.map((s, k) =>
+        k === i
+          ? { ...s, subtopics: (s.subtopics || []).map((st, jj) => (jj === j ? { ...st, ...value } : st)) }
+          : s
+      )
+    );
+
+  const addSubtopic = (i) =>
+    setServices((ss) =>
+      ss.map((s, k) =>
+        k === i && (s.subtopics || []).length < 5
+          ? { ...s, subtopics: [...(s.subtopics || []), { title: "", text: "", image: "" }] }
+          : s
+      )
+    );
+
+  const removeSubtopic = (i, j) =>
+    setServices((ss) =>
+      ss.map((s, k) =>
+        k === i ? { ...s, subtopics: (s.subtopics || []).filter((_, jj) => jj !== j) } : s
+      )
+    );
+
+  const moveSubtopic = (i, j, dir) =>
+    setServices((ss) =>
+      ss.map((s, k) => {
+        if (k !== i) return s;
+        const list = [...(s.subtopics || [])];
+        const target = j + dir;
+        if (target < 0 || target >= list.length) return s;
+        [list[j], list[target]] = [list[target], list[j]];
+        return { ...s, subtopics: list };
+      })
+    );
+
+  const moveService = (i, dir) => {
+    const target = i + dir;
+    if (target < 0 || target >= services.length) return;
+    setServices((ss) => {
+      const next = [...ss];
+      [next[i], next[target]] = [next[target], next[i]];
+      return next;
+    });
+    setSelected(target);
+  };
+
   async function uploadFor(i, slot, file, shotIdx = -1) {
     if (!file) return;
     const key = `${i}-${slot}-${shotIdx}`;
@@ -117,6 +163,7 @@ export default function ServicesManager() {
       const path = await uploadImage(file, "all-in-one-dream-place/services", adminToken());
       if (slot === "image") patch(i, "image", path);
       else if (slot === "clientshot") patchClient(i, shotIdx, { src: path });
+      else if (slot === "subtopic") patchSubtopic(i, shotIdx, { image: path });
       else patchShot(i, shotIdx, { src: path });
       toast.success(t.uploaded);
     } catch (err) {
@@ -144,7 +191,8 @@ export default function ServicesManager() {
         details: [],
         whyUs: [],
         gallery: [],
-        clients: []
+        clients: [],
+        subtopics: []
       }
     ]);
     setSelected(i);
@@ -181,12 +229,11 @@ export default function ServicesManager() {
       const res = await fetch("/api/admin/services", {
         method: "PUT",
         headers: authHeaders(),
-        body: JSON.stringify({ services: payload, featured })
+        body: JSON.stringify({ services: payload })
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error(data.error || "Save failed.");
       setServices(data.services || payload);
-      if (data.featured) setFeatured(data.featured);
       toast.success(t.saved);
       return data;
     } catch (err) {
@@ -205,7 +252,12 @@ export default function ServicesManager() {
     showBusy(t.deleting);
     try {
       // 1. Delete every ImageKit asset of this service first.
-      const assets = [s.image, ...(s.gallery || []).map((g) => g.src), ...(s.clients || []).map((c) => c.src)]
+      const assets = [
+        s.image,
+        ...(s.gallery || []).map((g) => g.src),
+        ...(s.clients || []).map((c) => c.src),
+        ...(s.subtopics || []).map((st) => st.image)
+      ]
         .map(remoteId)
         .filter(Boolean);
       for (const publicId of assets) {
@@ -219,16 +271,15 @@ export default function ServicesManager() {
           toast.error(err.message);
         }
       }
-      // 2. Drop the service (and its home flag), then persist.
+      // 2. Drop the service, then persist.
       const next = services.filter((_, k) => k !== i);
-      setFeatured((f) => f.filter((x) => x !== s.slug));
       const data = await (async () => {
         setSaving(true);
         try {
           const res = await fetch("/api/admin/services", {
             method: "PUT",
             headers: authHeaders(),
-            body: JSON.stringify({ services: next, featured: featured.filter((x) => x !== s.slug) })
+            body: JSON.stringify({ services: next })
           });
           const d = await res.json().catch(() => ({}));
           if (!res.ok || !d.ok) throw new Error(d.error || "Save failed.");
@@ -239,7 +290,6 @@ export default function ServicesManager() {
       })();
       if (data) {
         setServices(data.services || next);
-        if (data.featured) setFeatured(data.featured);
       }
       setConfirmIdx(null);
       setSelected(null);
@@ -256,15 +306,22 @@ export default function ServicesManager() {
   if (selected !== null && services[selected]) {
     const i = selected;
     const s = services[selected];
-    const isFeatured = featured.includes(s.slug);
     const shots = s.gallery || [];
     const remoteShots = shots.filter((g) => remoteId(g.src)).length + (remoteId(s.image) ? 1 : 0);
     return (
       <div className="mt-6">
-        <button type="button" onClick={() => setSelected(null)} className="group inline-flex items-center gap-2 rounded-full border border-gold/60 px-5 py-2.5 text-sm font-bold text-ink transition-all hover:-translate-y-0.5 hover:border-gold">
-          <span aria-hidden="true" className="transition-transform group-hover:-translate-x-0.5">←</span>
-          {t.back}
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="button" onClick={() => setSelected(null)} className="group inline-flex items-center gap-2 rounded-full border border-gold/60 px-5 py-2.5 text-sm font-bold text-ink transition-all hover:-translate-y-0.5 hover:border-gold">
+            <span aria-hidden="true" className="transition-transform group-hover:-translate-x-0.5">←</span>
+            {t.back}
+          </button>
+          <button type="button" onClick={() => moveService(i, -1)} disabled={i === 0} aria-label={t.moveUp} title={t.moveUp} className={miniBtn}>
+            ↑
+          </button>
+          <button type="button" onClick={() => moveService(i, 1)} disabled={i === services.length - 1} aria-label={t.moveDown} title={t.moveDown} className={miniBtn}>
+            ↓
+          </button>
+        </div>
         <p className="mt-4 rounded-2xl border border-gold/40 bg-gold/10 px-5 py-3 text-sm font-medium leading-relaxed text-ink/80">
           {t.galleryRule}
         </p>
@@ -326,18 +383,6 @@ export default function ServicesManager() {
                     e.target.value = "";
                   }}
                 />
-                <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-bold text-ink">
-                  <input
-                    type="checkbox"
-                    checked={isFeatured}
-                    suppressHydrationWarning
-                    onChange={(e) =>
-                      setFeatured((f) => (e.target.checked ? [...f, s.slug] : f.filter((x) => x !== s.slug)))
-                    }
-                    className="h-5 w-5 accent-[#D4A73C]"
-                  />
-                  {t.featuredService}
-                </label>
               </span>
             </Row>
 
@@ -370,6 +415,66 @@ export default function ServicesManager() {
                     {t.addLine}
                   </button>
                 </span>
+              </span>
+            </Row>
+
+            <Row label={t.subtopicsLabel}>
+              <p className="-mt-1 mb-2 text-[13px] text-ink/60">{t.subtopicsNote}</p>
+              <span className="flex flex-col gap-3">
+                {(s.subtopics || []).map((st, j) => (
+                  <span key={st.id || j} className="relative flex flex-col gap-3 rounded-xl border border-gold/40 bg-sand/30 p-3 sm:flex-row sm:items-start">
+                    <span className="relative block h-24 w-24 shrink-0 overflow-hidden rounded-lg border border-gold/30 bg-sand/40">
+                      {st.image ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={mediaImage(st.image, base)} alt="" aria-hidden="true" className="h-full w-full object-cover" />
+                      ) : (
+                        <span aria-hidden="true" className="block h-full w-full bg-sand/40" />
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => pick(i, "subtopic", j)}
+                        disabled={busy === `${i}-subtopic-${j}`}
+                        aria-label={t.subtopicImage}
+                        className="absolute inset-x-0 bottom-0 bg-black/55 py-1 text-[11px] font-bold text-ivory"
+                      >
+                        {busy === `${i}-subtopic-${j}` ? t.uploading : t.replaceImage}
+                      </button>
+                      <input
+                        ref={(el) => {
+                          fileRefs.current[`${i}-subtopic-${j}`] = el;
+                        }}
+                        type="file"
+                        accept="image/*"
+                        tabIndex={-1}
+                        aria-hidden="true"
+                        suppressHydrationWarning
+                        className="hidden"
+                        onChange={(e) => {
+                          uploadFor(i, "subtopic", e.target.files?.[0], j);
+                          e.target.value = "";
+                        }}
+                      />
+                    </span>
+                    <span className="flex min-w-0 flex-1 flex-col gap-2">
+                      <input value={st.title || ""} placeholder={t.subtopicTitle} onChange={(e) => patchSubtopic(i, j, { title: e.target.value })} suppressHydrationWarning className={inputCls} />
+                      <input value={st.text || ""} placeholder={t.subtopicText} onChange={(e) => patchSubtopic(i, j, { text: e.target.value })} suppressHydrationWarning className={inputCls} />
+                    </span>
+                    <span className="flex shrink-0 flex-row gap-1 sm:flex-col">
+                      <button type="button" onClick={() => moveSubtopic(i, j, -1)} disabled={j === 0} aria-label={t.moveUp} title={t.moveUp} className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-gold/50 text-sm text-ink disabled:opacity-40">↑</button>
+                      <button type="button" onClick={() => moveSubtopic(i, j, 1)} disabled={j === (s.subtopics || []).length - 1} aria-label={t.moveDown} title={t.moveDown} className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-gold/50 text-sm text-ink disabled:opacity-40">↓</button>
+                      <button type="button" onClick={() => removeSubtopic(i, j)} aria-label={t.remove} className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-plum/30 text-lg text-plum">×</button>
+                    </span>
+                  </span>
+                ))}
+                {(s.subtopics || []).length >= 5 ? (
+                  <p className="text-sm font-semibold text-plum">{t.subtopicMax}</p>
+                ) : (
+                  <span>
+                    <button type="button" onClick={() => addSubtopic(i)} className={miniBtn}>
+                      {t.addSubtopic}
+                    </button>
+                  </span>
+                )}
               </span>
             </Row>
 
@@ -618,7 +723,6 @@ export default function ServicesManager() {
         {services.map((s, i) => {
           const shots = (s.gallery || []).length;
           const work = (s.gallery || []).filter((g) => g.featured === true).length;
-          const home = featured.includes(s.slug);
           return (
             <li key={`${s.slug}-${i}`} className="h-full">
               <button
@@ -633,14 +737,6 @@ export default function ServicesManager() {
                     <img src={mediaImage(s.image, base)} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                   ) : null}
                   <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/40 to-transparent" />
-                  {home ? (
-                    <span
-                      aria-hidden="true"
-                      className="absolute left-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-gold text-lg leading-none text-ink shadow-[0_6px_16px_-4px_rgba(212,167,60,0.9)]"
-                    >
-                      ★
-                    </span>
-                  ) : null}
                   {work ? (
                     <span className="absolute right-3 top-3 rounded-full bg-black/50 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-gold-soft backdrop-blur-sm">
                       {t.workBadge} · {work}
@@ -693,7 +789,8 @@ export default function ServicesManager() {
         details: [],
         whyUs: [],
         gallery: [],
-        clients: []
+        clients: [],
+        subtopics: []
       }
     ]);
     setSelected(services.length);

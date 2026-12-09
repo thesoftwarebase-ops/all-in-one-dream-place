@@ -65,7 +65,7 @@ export default async function ClientsPage() {
           {services.map((s, i) => (
             <li key={s.slug} className="h-full">
               <Reveal delay={Math.min(i * 60, 240)} className="h-full">
-                <ServiceCard service={s} index={i} href={`/clients/${s.slug}`} />
+                <ServiceCard service={s} index={i} href={`/clients/${s.slug}`} showCart={false} />
               </Reveal>
             </li>
           ))}
