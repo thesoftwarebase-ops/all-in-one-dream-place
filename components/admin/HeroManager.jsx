@@ -45,7 +45,7 @@ export default function HeroManager() {
     try {
       const path = await uploadImage(file, "all-in-one-dream-place/hero", adminToken());
       setSlides((ss) => ss.map((s, k) => (k === i ? { ...s, src: path } : s)));
-      toast.success(m.uploaded || t.saved);
+      toast.success(m.uploaded);
     } catch (err) {
       toast.error(err.message);
     } finally {

@@ -70,6 +70,8 @@ const CLIENT_ALLOW = new Set([
   "components\\admin\\HeroManager.jsx",
   "components\\admin\\HomeManagers.jsx",
   "components\\admin\\ServicesManager.jsx",
+  "components\\admin\\SettingsManager.jsx",
+  "components\\MediaBaseProvider.jsx",
   "components\\admin\\upload.js",
   "components\\ui\\Reveal.jsx",
   "components\\ui\\ShowcaseSlider.jsx",

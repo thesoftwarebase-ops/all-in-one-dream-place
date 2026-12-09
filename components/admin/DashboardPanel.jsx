@@ -178,6 +178,8 @@ export default function DashboardPanel() {
       toast.success(t.saved);
       setAccount({ currentPassword: "", newEmail: data.email || "", newPassword: "" });
       if (data.email) setEmail(data.email);
+      // The message says "log in again" — actually end the stale session.
+      logout();
     } catch (err) {
       toast.error(err.message);
     } finally {

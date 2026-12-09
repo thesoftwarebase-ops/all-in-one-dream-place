@@ -84,6 +84,7 @@ export default async function RootLayout({ children }) {
           <Suspense fallback={null}>
             <SiteLoader />
             <SmoothScroll />
+            <BusyOverlay />
           </Suspense>
           <Toaster
             position="bottom-center"
