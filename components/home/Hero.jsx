@@ -9,7 +9,7 @@ import { useMediaBase } from "@/components/MediaBaseProvider";
 
 // Full-bleed crossfading carousel. Motion is opacity + slow drift only
 // (GPU-composited). Autoplay pauses on hover, touch and hidden tabs.
-export default function Hero({ slides }) {
+export default function Hero({ slides, note }) {
   const base = useMediaBase();
   const list = slides?.length ? slides : site.hero.slides;
   const [active, setActive] = useState(0);
@@ -132,7 +132,7 @@ export default function Hero({ slides }) {
         </p>
 
         <p className="hero-entrance-2 mx-auto mt-5 font-tagline text-2xl font-bold text-gold-soft sm:text-3xl">
-          {site.hero.note}
+          {note || site.hero.note}
         </p>
 
         <div className="hero-entrance-2 mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">

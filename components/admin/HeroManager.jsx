@@ -12,6 +12,7 @@ export default function HeroManager() {
   const base = useMediaBase();
   const m = site.dashboard.heroMgr;
   const [slides, setSlides] = useState([]);
+  const [note, setNote] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [busyIdx, setBusyIdx] = useState(-1);
@@ -23,7 +24,10 @@ export default function HeroManager() {
       .then(async (res) => {
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) throw new Error(data.error || "Could not load slides.");
-        if (live) setSlides(data.slides || []);
+        if (live) {
+          setSlides(data.slides || []);
+          setNote(typeof data.note === "string" ? data.note : "");
+        }
       })
       .catch((err) => toast.error(err.message))
       .finally(() => {
@@ -61,11 +65,12 @@ export default function HeroManager() {
       const res = await fetch("/api/admin/hero", {
         method: "PUT",
         headers: authHeaders(),
-        body: JSON.stringify({ slides })
+        body: JSON.stringify({ slides, note })
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error(data.error || "Save failed.");
       setSlides(data.slides || slides);
+      if (typeof data.note === "string") setNote(data.note);
       toast.success(m.saved);
     } catch (err) {
       toast.error(err.message);
@@ -81,6 +86,22 @@ export default function HeroManager() {
     <div className="mt-6">
       <p className="max-w-2xl text-sm leading-relaxed text-ink/70">{site.dashboard.heroHint}</p>
       <p className="mt-1 text-[13px] text-ink/60">{m.webpNote}</p>
+
+      <div className="mt-4 max-w-2xl rounded-2xl border border-gold/40 bg-white p-4">
+        <p className="mb-1.5 text-sm font-bold text-ink">{m.noteLabel}</p>
+        <p className="mb-2 text-[13px] text-ink/60">{m.noteHint}</p>
+        <input
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+          maxLength={120}
+          suppressHydrationWarning
+          spellCheck="false"
+          aria-label={m.noteLabel}
+          placeholder={m.notePlaceholder}
+          className="w-full rounded-xl border border-teal-mid/30 bg-white px-4 py-2.5 text-[15px] text-ink focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/40"
+        />
+      </div>
+
       <ul className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
         {slides.map((s, i) => (
           <li

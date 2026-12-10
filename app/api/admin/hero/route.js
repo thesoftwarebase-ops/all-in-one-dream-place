@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { verifySession, bearerToken } from "@/lib/admin-auth";
-import { getHeroSlides, setHeroSlides } from "@/lib/content";
+import { getHeroContent, setHeroContent } from "@/lib/content";
 import { site } from "@/data/site";
 
 async function authed(request) {
@@ -14,7 +14,8 @@ function denied() {
 export async function GET(request) {
   if (!(await authed(request))) return denied();
   try {
-    return NextResponse.json({ ok: true, slides: await getHeroSlides() });
+    const hero = await getHeroContent();
+    return NextResponse.json({ ok: true, ...hero });
   } catch (e) {
     console.error("admin hero read error:", e);
     return NextResponse.json({ ok: false, error: "Could not load slides." }, { status: 500 });
@@ -30,7 +31,8 @@ export async function PUT(request) {
     return NextResponse.json({ ok: false, error: site.dashboard.errors.badRequest }, { status: 400 });
   }
   try {
-    return NextResponse.json({ ok: true, slides: await setHeroSlides(body.slides) });
+    const saved = await setHeroContent({ slides: body.slides, note: body.note });
+    return NextResponse.json({ ok: true, ...saved });
   } catch (e) {
     return NextResponse.json({ ok: false, error: e.message || "Save failed." }, { status: 400 });
   }

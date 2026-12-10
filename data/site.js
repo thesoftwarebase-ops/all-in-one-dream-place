@@ -309,6 +309,9 @@ export const site = {
     heroMgr: {
       alt: "Photo description",
       webpNote: "Any photo works — new uploads are converted to WebP.",
+      noteLabel: "Hero line",
+      noteHint: "Catchy line shown above the 'Plan your celebration' button.",
+      notePlaceholder: "e.g. Whatever the function — we'll set the scene.",
       replace: "Replace",
       uploading: "Uploading…",
       uploaded: "Photo uploaded.",
