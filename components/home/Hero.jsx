@@ -139,12 +139,6 @@ export default function Hero({ slides }) {
             {site.hero.primaryCta.label}
             <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
           </Link>
-          <Link
-            href={site.hero.secondaryCta.href}
-            className="w-full rounded-full border border-ivory/50 bg-white/10 px-8 py-4 text-center text-base font-semibold text-ivory backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:bg-white/20 sm:w-auto"
-          >
-            {site.hero.secondaryCta.label}
-          </Link>
         </div>
 
         {!reduced && n > 1 ? (
