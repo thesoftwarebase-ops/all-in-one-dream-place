@@ -1,5 +1,4 @@
 import OrderForm from "@/components/cart/OrderForm";
-import CtaBand from "@/components/ui/CtaBand";
 import { site } from "@/data/site";
 
 export const metadata = {
@@ -22,7 +21,6 @@ export default function OrderPage() {
           <OrderForm />
         </div>
       </div>
-      <CtaBand />
     </div>
   );
 }

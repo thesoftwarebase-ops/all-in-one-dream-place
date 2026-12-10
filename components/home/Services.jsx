@@ -9,11 +9,11 @@ import ServiceCard from "../ui/ServiceCard";
 export default function Services({ services = seedServices }) {
   const t = site.sections.services;
   return (
-    <section id="services" aria-labelledby="services-heading" className="bg-ivory py-16 sm:py-24">
+    <section id="services" aria-labelledby="services-heading" className="bg-ivory py-8 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionHeading id="services-heading" heading={t.heading} intro={t.intro} tone="dark" />
+        <SectionHeading id="services-heading" heading={t.heading} intro={t.intro} tone="dark" compact divider={false} />
 
-        <ul className="mt-6 grid grid-cols-3 gap-2.5 sm:hidden">
+        <ul className="mt-4 grid grid-cols-3 items-stretch gap-2.5 sm:hidden">
           {services.map((s) => (
             <li key={s.slug} className="h-full">
               <ServiceCard service={s} compact />
@@ -21,7 +21,7 @@ export default function Services({ services = seedServices }) {
           ))}
         </ul>
 
-        <ul className="mt-10 hidden grid-cols-1 gap-5 sm:grid sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-10 hidden auto-rows-fr grid-cols-1 gap-5 sm:grid sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s, i) => (
             <li key={s.slug} className="h-full">
               <Reveal delay={Math.min(i * 60, 240)} className="h-full">

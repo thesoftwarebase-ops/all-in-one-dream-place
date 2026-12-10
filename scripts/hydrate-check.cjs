@@ -41,6 +41,9 @@ const ALLOW = [
   ["components\\admin\\DashboardPanel.jsx", "window.removeEventListener", "inside re-verify effect only"],
   ["components\\admin\\DashboardPanel.jsx", "document.addEventListener", "inside re-verify effect only"],
   ["components\\admin\\DashboardPanel.jsx", "document.removeEventListener", "inside re-verify effect only"],
+  ["components\\admin\\DashboardPanel.jsx", "localStorage", "inside tab-persistence effects only; never rendered"],
+  ["components\\admin\\DashboardPanel.jsx", "window.history", "inside tab-persistence effect only; never rendered"],
+  ["components\\admin\\DashboardPanel.jsx", "new URL(window.location", "inside tab-persistence effects only; never rendered"],
   ["components\\admin\\LoginForm.jsx", "sessionStorage.getItem", "inside session-check effect only"],
   ["components\\admin\\upload.js", "sessionStorage", "token helper called from handlers/effects only"],
   ["components\\admin\\DashboardPanel.jsx", "window.confirm", "inside delete handler only"],
@@ -51,7 +54,16 @@ const ALLOW = [
   ["components\\admin\\SettingsManager.jsx", "window.confirm", "inside forget handler only; never rendered"],
   ["components\\MediaBaseProvider.jsx", "window.addEventListener", "inside mount effect only; never rendered"],
   ["components\\MediaBaseProvider.jsx", "window.removeEventListener", "inside effect cleanup only; never rendered"],
-  ["components\\cart\\OrderForm.jsx", "window.open", "inside confirm handler only; never rendered"]
+  ["components\\cart\\OrderForm.jsx", "window.open", "inside confirm handler only; never rendered"],
+  ["components\\cart\\CartSheet.jsx", "document.addEventListener", "inside open-state effect only; never rendered"],
+  ["components\\cart\\CartSheet.jsx", "document.removeEventListener", "inside effect cleanup only; never rendered"],
+  ["components\\cart\\CartSheet.jsx", "document.body.style", "inside open-state effect only; never rendered"],
+  ["components\\services\\SubtopicCard.jsx", "document.addEventListener", "inside lightbox effect only; never rendered"],
+  ["components\\services\\SubtopicCard.jsx", "document.removeEventListener", "inside effect cleanup only; never rendered"],
+  ["components\\services\\SubtopicCard.jsx", "document.body.style", "inside lightbox effect only; never rendered"],
+  ["components\\services\\ClientGallery.jsx", "document.addEventListener", "inside lightbox effect only; never rendered"],
+  ["components\\services\\ClientGallery.jsx", "document.removeEventListener", "inside effect cleanup only; never rendered"],
+  ["components\\services\\ClientGallery.jsx", "document.body.style", "inside lightbox effect only; never rendered"]
 ];
 
 // Server-only modules emit no client HTML — time/proofs there are safe.

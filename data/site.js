@@ -400,17 +400,21 @@ export const site = {
       captionLabel: "Caption",
       captionWords: "words",
       shotsMax: "Maximum 15 photos per list.",
+      galleryMax: "Maximum 16 photo shots per service.",
       subtopicsLabel: "Subtopics",
       subtopicsNote: "Up to 5 per service. Each shows as its own card with Add to cart on the service page.",
       subtopicTitle: "Subtopic title",
       subtopicText: "Short description",
       subtopicImage: "Subtopic photo",
+      subtopicGallery: "Gallery (max 4 images)",
       addSubtopic: "Add subtopic",
       subtopicMax: "Maximum 5 subtopics per service.",
+      tileLabelLabel: "Tile label (home grid)",
+      tileLabelNote: "Short label shown on the small home tiles — the full title always stays on this page. Leave empty to show the full title (it wraps, never truncates).",
       moveUp: "Move up",
       moveDown: "Move down",
       webpNote: "Any photo works — new uploads are converted to WebP.",
-      galleryRule: "Each service holds up to 15 photo shots (star the ones to feature in Our Work) plus up to 15 Client photos for the Clients page — 30 photos in total.",
+      galleryRule: "Each service holds up to 16 photo shots (star the ones to feature in Our Work) plus up to 15 Client photos for the Clients page — 31 photos in total.",
       featuredShot: "Featured in Our Work",
       featuredService: "Featured on home",
       addLine: "Add line",
@@ -515,6 +519,7 @@ export const site = {
     { label: "About Us", href: "/about" }
   ],
   navCta: { label: "Enquire", href: "/enquire" },
+  navMeta: "Event Atelier · Chennai",
   menuOpenLabel: "Close",
   menuClosedLabel: "Menu",
 
@@ -643,9 +648,19 @@ export const site = {
 
   cart: {
     add: "Add to cart",
+    addShort: "Add to cart",
+    addedShort: "Added",
     added: "Added",
     remove: "Remove",
     openCart: "View cart",
+    viewCart: "View cart",
+    addedToast: "Added to cart",
+    sheetTitle: "Your cart",
+    sheetNote: "Confirm on WhatsApp at the next step — no online payment.",
+    viewPhotos: "View photos",
+    picks: "picks",
+    review: "Review order",
+    close: "Close",
     clear: "Clear cart",
     itemService: "Service",
     itemSubtopic: "Subtopic",
@@ -661,7 +676,12 @@ export const site = {
     eventLocationLabel: "Location",
     eventLocationPlaceholder: "Venue / area in Chennai",
     confirm: "Confirm on WhatsApp",
-    success: "Order ready — send it in WhatsApp so we can confirm with you.",
+    successTitle: "Your order summary is ready",
+    successBody: "We've opened WhatsApp with everything filled in for you. We'll reply with availability and a quotation once your message reaches us.",
+    successNote: "Your selection remains saved here until you choose to clear it.",
+    reopen: "Open WhatsApp again",
+    editOrder: "Back to my selection",
+    clearStart: "Clear and start over",
     fieldsRequired: "Fill your name, phone, event date and location first."
   },
 
@@ -749,7 +769,8 @@ export const site = {
   homeOwner: {
     heading: "The hands behind the celebrations",
     text: "Every celebration begins long before the guests arrive — in quiet mornings stringing jasmine, in the patience of a perfectly folded tray, in the belief that no family function is ever small. All in One Dream Place is personal work: when you hand us your function, we carry your family's happiest day like our own.",
-    image: "/owner.png"
+    image: "/owner.png",
+    cta: { label: "Our story", href: "/about" }
   },
 
   brand: {
@@ -772,8 +793,12 @@ export const site = {
     viewAll: "View all services",
     exploreLabel: "Explore",
     whyHeading: "Why book this with us",
-    subtopicsHeading: "Choose what you need",
+    countSuffix: "services",
+    askUs: "Ask us",
+    subtopicsHeading: "Build your celebration",
     subtopicsIntro: "Pick any combination — add each piece to your order.",
+    galleryHeading: "Moments from this service",
+    aboutHeading: "About this service",
     showcaseHeading: "Keep exploring",
     showcaseIntro: "More crafts from the studio — open any one to see it up close."
   }

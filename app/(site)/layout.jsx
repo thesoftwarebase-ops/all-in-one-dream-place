@@ -2,6 +2,8 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
 import CartProvider from "@/components/cart/CartProvider";
+import CartSheet from "@/components/cart/CartSheet";
+import FloatingCart from "@/components/cart/FloatingCart";
 import { site } from "@/data/site";
 import { getServices, getContent } from "@/lib/content";
 
@@ -14,10 +16,12 @@ export default async function SiteLayout({ children }) {
     : site.nav;
   return (
     <CartProvider>
-      <Navbar navLinks={navLinks} />
+      <Navbar navLinks={navLinks} services={services} />
       <main id={site.anchors.main}>{children}</main>
       <Footer services={services} />
       <FloatingWhatsApp />
+      <FloatingCart />
+      <CartSheet />
     </CartProvider>
   );
 }

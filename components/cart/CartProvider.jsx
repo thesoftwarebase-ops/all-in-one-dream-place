@@ -10,6 +10,7 @@ const CartContext = createContext(null);
 export default function CartProvider({ children }) {
   const [items, setItems] = useState([]);
   const [ready, setReady] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     setItems(readCart());
@@ -40,8 +41,13 @@ export default function CartProvider({ children }) {
     setItems([]);
   }
 
+  const openCart = () => setIsOpen(true);
+  const closeCart = () => setIsOpen(false);
+
   return (
-    <CartContext.Provider value={{ items, count: items.length, has, add, remove, toggle, clear, ready }}>
+    <CartContext.Provider
+      value={{ items, count: items.length, has, add, remove, toggle, clear, ready, isOpen, openCart, closeCart }}
+    >
       {children}
     </CartContext.Provider>
   );

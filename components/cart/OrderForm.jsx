@@ -20,6 +20,7 @@ export default function OrderForm() {
   const [values, setValues] = useState({ name: "", phone: "", date: "", location: "" });
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
+  const [lastUrl, setLastUrl] = useState("");
 
   function onChange(e) {
     setValues((v) => ({ ...v, [e.target.name]: e.target.value }));
@@ -35,22 +36,54 @@ export default function OrderForm() {
       return;
     }
     const msg = buildOrderMessage(items, { name, phone, date: values.date, location });
-    window.open(`https://wa.me/${getWaNumber()}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    const url = `https://wa.me/${getWaNumber()}?text=${encodeURIComponent(msg)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
     setError("");
+    setLastUrl(url);
     setSent(true);
-    clear();
+    // The selection is intentionally NOT cleared here: the customer still
+    // has to press Send inside WhatsApp. They decide when to clear it.
   }
 
   if (!ready) return <p className="mt-10 text-center text-ink/60">{site.dashboard.loading}</p>;
 
   if (sent) {
     return (
-      <div className="mx-auto max-w-xl rounded-3xl border border-gold/50 bg-white p-8 text-center shadow-[0_24px_60px_-28px_rgba(11,59,60,0.4)]">
-        <p className="font-tagline text-4xl font-bold text-plum">{t.orderTitle}</p>
-        <p role="status" className="mt-3 text-base leading-relaxed text-ink/80">{t.success}</p>
-        <Link href={site.servicesPage.href} className="mt-6 inline-block rounded-full bg-gold px-8 py-3.5 text-base font-bold text-ink transition-transform hover:-translate-y-0.5">
-          {t.orderEmptyCta}
-        </Link>
+      <div className="mx-auto max-w-xl rounded-3xl border border-gold/50 bg-white p-8 text-center shadow-[0_24px_60px_-28px_rgba(11,59,60,0.4)] sm:p-10">
+        <span className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-teal-deep text-gold-soft ring-2 ring-gold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" className="h-7 w-7">
+            <path d="m5 12.5 4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
+        <p className="mt-4 font-tagline text-4xl font-bold text-plum">{t.successTitle}</p>
+        <p className="mt-2 text-base leading-relaxed text-ink/80">{t.successBody}</p>
+        <p className="mt-3 rounded-xl bg-ivory px-4 py-3 text-sm leading-relaxed text-ink/65">{t.successNote}</p>
+        <button
+          type="button"
+          onClick={() => window.open(lastUrl, "_blank", "noopener,noreferrer")}
+          className="mt-6 w-full rounded-full bg-gold px-8 py-3.5 text-base font-bold text-ink shadow-[0_12px_32px_-10px_rgba(212,167,60,0.9)] transition-all hover:-translate-y-0.5 sm:w-auto"
+        >
+          {t.reopen}
+        </button>
+        <div className="mt-3 flex flex-col items-center justify-center gap-2 sm:flex-row">
+          <button
+            type="button"
+            onClick={() => setSent(false)}
+            className="w-full rounded-full border border-teal-deep/25 px-6 py-2.5 text-sm font-bold text-ink transition-colors hover:border-gold sm:w-auto"
+          >
+            {t.editOrder}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              clear();
+              setSent(false);
+            }}
+            className="w-full rounded-full px-6 py-2.5 text-sm font-semibold text-plum/70 transition-colors hover:text-plum sm:w-auto"
+          >
+            {t.clearStart}
+          </button>
+        </div>
       </div>
     );
   }
@@ -69,6 +102,9 @@ export default function OrderForm() {
   return (
     <form onSubmit={confirm} className="grid grid-cols-1 gap-6 lg:grid-cols-5">
       <section aria-label={t.orderTitle} className="lg:col-span-3">
+        <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.18em] text-ink/50">
+          {items.length} {t.picks}
+        </p>
         <ul className="flex flex-col gap-3">
           {items.map((item) => {
             const key = lineKey(item);
@@ -81,12 +117,12 @@ export default function OrderForm() {
                   ) : null}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-teal-bright">
-                    {item.kind === "subtopic" ? t.itemSubtopic : t.itemService}
+                  <span className="block truncate font-tagline text-xl font-bold leading-snug text-ink">
+                    {item.kind === "subtopic" ? item.subtopicTitle : item.serviceTitle}
                   </span>
-                  <span className="block truncate font-tagline text-xl font-bold text-ink">
-                    {item.kind === "subtopic" ? `${item.serviceTitle} — ${item.subtopicTitle}` : item.serviceTitle}
-                  </span>
+                  {item.kind === "subtopic" ? (
+                    <span className="block truncate text-[12px] font-medium text-ink/55">{item.serviceTitle}</span>
+                  ) : null}
                 </span>
                 <button
                   type="button"

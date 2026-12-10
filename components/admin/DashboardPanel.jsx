@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { Fragment, useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { showBusy, hideBusy } from "@/lib/busy";
@@ -26,6 +26,25 @@ const TABS = site.dashboard.tabOrder;
 
 const ORDER = ["new", "contacted", "done"];
 
+const TAB_ICONS = {
+  enquiries: "M4 6h16v9H4zM4 15h4l1.5 2h5L16 15h4",
+  email: "M4 6h16v12H4zM4 7l8 6 8-6",
+  home: "m4 11 8-7 8 7M6.5 9.5V20h11V9.5",
+  services: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  clients: "M8 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm-6 9a6 6 0 0 1 12 0M17 11a3 3 0 1 0-2-5.2M22 20a5.5 5.5 0 0 0-4-5.3",
+  about: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 11v5M12 7.5h.01",
+  settings: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1",
+  account: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"
+};
+
+function TabIcon({ name, className = "h-4 w-4" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className={className}>
+      <path d={TAB_ICONS[name] || TAB_ICONS.services} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 function authHeaders() {
   const token = sessionStorage.getItem("admin-jwt") || "";
   return { "Content-Type": "application/json", Authorization: `Bearer ${token}` };
@@ -37,11 +56,40 @@ export default function DashboardPanel() {
   const [ready, setReady] = useState(false);
   const [email, setEmail] = useState("");
   const [tab, setTab] = useState("enquiries");
+  const [tabReady, setTabReady] = useState(false);
   const [homeOpen, setHomeOpen] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(true);
   const [account, setAccount] = useState({ currentPassword: "", newEmail: "", newPassword: "" });
+
+  // Restore the last opened dashboard tab across refreshes (URL wins, then storage).
+  useEffect(() => {
+    try {
+      const urlTab = new URL(window.location.href).searchParams.get("tab") || "";
+      const saved = urlTab || localStorage.getItem("admin-tab") || "";
+      const isHomeTab = saved.startsWith("home-") && site.dashboard.homeOrder.includes(saved.slice(5));
+      const isTopTab = saved !== "home" && TABS.includes(saved);
+      if (isHomeTab || isTopTab) {
+        setTab(saved);
+        if (isHomeTab) setHomeOpen(true);
+      }
+    } catch {}
+    // Never persist a tab before this restore has run (StrictMode re-runs effects).
+    setTabReady(true);
+  }, []);
+
+  useEffect(() => {
+    // Only persist after the restore above — otherwise the initial
+    // "enquiries" default overwrites the saved tab in dev (StrictMode).
+    if (!tabReady || !tab) return;
+    try {
+      localStorage.setItem("admin-tab", tab);
+      const url = new URL(window.location.href);
+      url.searchParams.set("tab", tab);
+      window.history.replaceState(null, "", url.toString());
+    } catch {}
+  }, [tab, tabReady]);
 
   const logout = useCallback(() => {
     sessionStorage.removeItem("admin-jwt");
@@ -209,97 +257,135 @@ export default function DashboardPanel() {
 
   const nav = (
     <>
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 px-1">
         <span className="inline-flex rounded-full ring-2 ring-gold">
           <Image src={site.logoSm} alt="" width={44} height={44} className="h-11 w-11 rounded-full object-cover" />
         </span>
-        <div>
+        <div className="min-w-0">
           <p className="font-tagline text-2xl font-bold leading-none text-plum">{t.title}</p>
           {email ? <p className="mt-1 truncate text-xs font-medium text-ink/60">{email}</p> : null}
         </div>
       </div>
-      <nav aria-label={t.title} className="nice-scroll mt-8 flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto pr-1">
-        {TABS.map((k) =>
-          k === "home" ? (
-            <div key="home">
-              <button
-                type="button"
-                onClick={() => setHomeOpen((v) => !v)}
-                aria-expanded={homeOpen}
-                className={`flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-[15px] font-bold transition-all ${
-                  tab.startsWith("home-")
-                    ? "bg-gold/20 text-ink"
-                    : "text-ink/70 hover:translate-x-0.5 hover:bg-gold/10 hover:text-ink"
-                }`}
-              >
-                {t.homeLabel}
-                <span aria-hidden="true" className={`text-gold transition-transform duration-300 ${homeOpen ? "rotate-90" : ""}`}>
-                  ›
-                </span>
-              </button>
-              <div className={`grid transition-all duration-300 ${homeOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
-                <div className="overflow-hidden">
-                  <div className="flex flex-col gap-0.5 py-1 pl-3">
-                    {site.dashboard.homeOrder.map((h) => {
-                      const id = `home-${h}`;
-                      const isActive = tab === id;
-                      return (
-                        <button
-                          key={id}
-                          type="button"
-                          onClick={() => {
-                            setTab(id);
-                            setDrawer(false);
-                          }}
-                          aria-current={isActive ? "page" : undefined}
-                          className={`rounded-lg px-4 py-2 text-left text-sm font-semibold transition-all ${
-                            isActive
-                              ? "bg-gold text-ink shadow-[0_8px_20px_-8px_rgba(212,167,60,0.9)]"
-                              : "text-ink/65 hover:translate-x-0.5 hover:bg-gold/10 hover:text-ink"
-                          }`}
-                        >
-                          {t.homeTabs[h]}
-                        </button>
-                      );
-                    })}
+      <div aria-hidden="true" className="mt-4 h-px bg-gradient-to-r from-gold/50 to-transparent" />
+      <nav
+        aria-label={t.title}
+        data-lenis-prevent
+        className="no-scrollbar mt-3 flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto overscroll-contain pb-2 pr-1"
+      >
+        {TABS.map((k) => (
+          <Fragment key={k}>
+            {k === "enquiries" ? (
+              <p className="mb-1 mt-1 px-3 text-[10px] font-bold uppercase tracking-[0.22em] text-ink/35">Workspace</p>
+            ) : null}
+            {k === "home" ? (
+              <p className="mb-1 mt-3 px-3 text-[10px] font-bold uppercase tracking-[0.22em] text-ink/35">Site content</p>
+            ) : null}
+            {k === "settings" ? (
+              <p className="mb-1 mt-3 px-3 text-[10px] font-bold uppercase tracking-[0.22em] text-ink/35">System</p>
+            ) : null}
+            {k === "home" ? (
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setHomeOpen((v) => !v)}
+                  aria-expanded={homeOpen}
+                  className={`relative flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-[14px] font-bold transition-colors ${
+                    tab.startsWith("home-") ? "bg-gold/20 text-ink" : "text-ink/65 hover:bg-gold/10 hover:text-ink"
+                  }`}
+                >
+                  {tab.startsWith("home-") ? (
+                    <span aria-hidden="true" className="absolute left-0 top-1/2 h-6 w-[3px] -translate-y-1/2 rounded-full bg-gold" />
+                  ) : null}
+                  <span
+                    className={`inline-flex h-7 w-7 items-center justify-center rounded-lg ${
+                      tab.startsWith("home-") ? "bg-gold text-ink" : "bg-gold/10 text-teal-bright"
+                    }`}
+                  >
+                    <TabIcon name="home" />
+                  </span>
+                  <span className="flex-1">{t.homeLabel}</span>
+                  <span aria-hidden="true" className={`text-gold transition-transform duration-300 ${homeOpen ? "rotate-90" : ""}`}>
+                    ›
+                  </span>
+                </button>
+                <div className={`grid transition-all duration-300 ${homeOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+                  <div className="overflow-hidden">
+                    <div className="ml-[1.45rem] flex flex-col gap-0.5 border-l border-gold/25 py-1 pl-2">
+                      {site.dashboard.homeOrder.map((h) => {
+                        const id = `home-${h}`;
+                        const isActive = tab === id;
+                        return (
+                          <button
+                            key={id}
+                            type="button"
+                            onClick={() => {
+                              setTab(id);
+                              setDrawer(false);
+                            }}
+                            aria-current={isActive ? "page" : undefined}
+                            className={`rounded-lg px-3 py-1.5 text-left text-[13px] font-semibold transition-colors ${
+                              isActive ? "bg-gold text-ink" : "text-ink/60 hover:bg-gold/10 hover:text-ink"
+                            }`}
+                          >
+                            {t.homeTabs[h]}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          ) : (
-            <button
-              key={k}
-              type="button"
-              onClick={() => {
-                setTab(k);
-                setDrawer(false);
-              }}
-              aria-current={tab === k ? "page" : undefined}
-              className={`rounded-xl px-4 py-3 text-left text-[15px] font-bold transition-all ${
-                tab === k
-                  ? "bg-gold text-ink shadow-[0_8px_20px_-8px_rgba(212,167,60,0.9)]"
-                  : "text-ink/70 hover:translate-x-0.5 hover:bg-gold/10 hover:text-ink"
-              }`}
-            >
-              {t.tabs[k]}
-            </button>
-          )
-        )}
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setTab(k);
+                  setDrawer(false);
+                }}
+                aria-current={tab === k ? "page" : undefined}
+                className={`relative flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-[14px] font-bold transition-colors ${
+                  tab === k
+                    ? "bg-gold text-ink shadow-[0_10px_24px_-14px_rgba(212,167,60,0.9)]"
+                    : "text-ink/65 hover:bg-gold/10 hover:text-ink"
+                }`}
+              >
+                {tab === k ? (
+                  <span aria-hidden="true" className="absolute left-0 top-1/2 h-6 w-[3px] -translate-y-1/2 rounded-full bg-plum/70" />
+                ) : null}
+                <span
+                  className={`inline-flex h-7 w-7 items-center justify-center rounded-lg ${
+                    tab === k ? "bg-ink/10 text-ink" : "bg-gold/10 text-teal-bright"
+                  }`}
+                >
+                  <TabIcon name={k} />
+                </span>
+                <span className="flex-1 truncate">{t.tabs[k]}</span>
+                {tab === k ? <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-ink/40" /> : null}
+              </button>
+            )}
+          </Fragment>
+        ))}
       </nav>
-      <button
-        type="button"
-        onClick={logout}
-        className="mt-auto rounded-full border border-gold/60 px-5 py-2.5 text-sm font-bold text-ink transition-all hover:-translate-y-0.5 hover:border-gold"
-      >
-        {t.logout}
-      </button>
-      <Link
-        href={site.homeHref}
-        className="group mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-teal-deep px-5 py-2.5 text-center text-sm font-bold text-ivory transition-all hover:-translate-y-0.5"
-      >
-        {t.viewLive}
-        <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
-      </Link>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-[6.4rem] h-8 bg-gradient-to-t from-ivory to-transparent"
+      />
+      <div className="mt-auto border-t border-gold/20 pt-3">
+        <button
+          type="button"
+          onClick={logout}
+          className="w-full rounded-xl px-3.5 py-2.5 text-left text-[13px] font-bold text-ink/60 transition-colors hover:bg-plum/5 hover:text-plum"
+        >
+          {t.logout}
+        </button>
+        <Link
+          href={site.homeHref}
+          className="group mt-1.5 flex items-center justify-center gap-2 rounded-xl bg-teal-deep px-4 py-2.5 text-center text-[13px] font-bold text-ivory transition-all hover:-translate-y-0.5"
+        >
+          {t.viewLive}
+          <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+        </Link>
+      </div>
     </>
   );
 
@@ -311,7 +397,8 @@ export default function DashboardPanel() {
       <img src={site.flower} alt="" aria-hidden="true" draggable={false} loading="lazy" className="pointer-events-none fixed bottom-0 right-0 z-0 h-auto w-40 select-none opacity-40 [mask-image:radial-gradient(farthest-side_at_100%_100%,black_55%,transparent)] sm:w-56" />
 
       {/* Sidebar — desktop */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-gold/40 bg-white/80 px-5 py-6 backdrop-blur lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col overflow-hidden border-r border-gold/40 bg-gradient-to-b from-white/95 to-ivory/85 px-4 py-5 shadow-[10px_0_40px_-30px_rgba(11,59,60,0.45)] backdrop-blur lg:flex">
+        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-gold/20 via-gold to-gold/20" />
         {nav}
       </aside>
 

@@ -143,6 +143,51 @@ export default function ServicesManager() {
       })
     );
 
+  const removeSubtopicGallery = (i, j, k) =>
+    setServices((ss) =>
+      ss.map((s, si) =>
+        si === i
+          ? {
+              ...s,
+              subtopics: (s.subtopics || []).map((st, sj) =>
+                sj === j ? { ...st, gallery: (st.gallery || []).filter((_, gi) => gi !== k) } : st
+              )
+            }
+          : s
+      )
+    );
+
+  async function uploadSubtopicGallery(i, j, k, file) {
+    if (!file) return;
+    const key = `${i}-subg-${j}-${k}`;
+    setBusy(key);
+    showBusy(t.uploading);
+    try {
+      const path = await uploadImage(file, "all-in-one-dream-place/services", adminToken());
+      setServices((ss) =>
+        ss.map((s, si) => {
+          if (si !== i) return s;
+          return {
+            ...s,
+            subtopics: (s.subtopics || []).map((st, sj) => {
+              if (sj !== j) return st;
+              const gallery = [...(st.gallery || [])];
+              if (k < gallery.length) gallery[k] = path;
+              else gallery.push(path);
+              return { ...st, gallery: gallery.slice(0, 4), image: st.image || path };
+            })
+          };
+        })
+      );
+      toast.success(t.uploaded);
+    } catch (err) {
+      toast.error(err.message);
+    } finally {
+      hideBusy();
+      setBusy("");
+    }
+  }
+
   const moveService = (i, dir) => {
     const target = i + dir;
     if (target < 0 || target >= services.length) return;
@@ -363,6 +408,16 @@ export default function ServicesManager() {
             <Row label={t.blurbLabel}>
               <input value={s.blurb || ""} onChange={(e) => patch(i, "blurb", e.target.value)} suppressHydrationWarning className={inputCls} />
             </Row>
+            <Row label={t.tileLabelLabel}>
+              <p className="-mt-1 mb-2 text-[13px] text-ink/60">{t.tileLabelNote}</p>
+              <input
+                value={s.tileLabel || ""}
+                onChange={(e) => patch(i, "tileLabel", e.target.value)}
+                suppressHydrationWarning
+                placeholder={s.title || t.titleLabel}
+                className={inputCls}
+              />
+            </Row>
             <Row label={t.imageLabel}>
               <span className="flex flex-wrap items-center gap-3">
                 <button type="button" disabled={busy === `${i}-image--1`} onClick={() => pick(i, "image")} className={miniBtn}>
@@ -439,6 +494,16 @@ export default function ServicesManager() {
                       >
                         {busy === `${i}-subtopic-${j}` ? t.uploading : t.replaceImage}
                       </button>
+                      {st.image ? (
+                        <button
+                          type="button"
+                          onClick={() => patchSubtopic(i, j, { image: "" })}
+                          aria-label={t.remove}
+                          className="absolute right-0 top-0 z-10 inline-flex h-5 w-5 items-center justify-center rounded-bl bg-black/55 text-xs leading-none text-ivory"
+                        >
+                          <span aria-hidden="true">×</span>
+                        </button>
+                      ) : null}
                       <input
                         ref={(el) => {
                           fileRefs.current[`${i}-subtopic-${j}`] = el;
@@ -458,6 +523,56 @@ export default function ServicesManager() {
                     <span className="flex min-w-0 flex-1 flex-col gap-2">
                       <input value={st.title || ""} placeholder={t.subtopicTitle} onChange={(e) => patchSubtopic(i, j, { title: e.target.value })} suppressHydrationWarning className={inputCls} />
                       <input value={st.text || ""} placeholder={t.subtopicText} onChange={(e) => patchSubtopic(i, j, { text: e.target.value })} suppressHydrationWarning className={inputCls} />
+                      <span>
+                        <span className="mb-1 block text-[12px] font-bold text-ink/70">{t.subtopicGallery}</span>
+                        <span className="flex flex-wrap gap-1.5">
+                          {[0, 1, 2, 3].map((k) => {
+                            const src = (st.gallery || [])[k];
+                            return (
+                              <span key={k} className="relative h-12 w-12 overflow-hidden rounded-md border border-gold/30 bg-sand/40">
+                                {src ? (
+                                  // eslint-disable-next-line @next/next/no-img-element
+                                  <img src={mediaImage(src, base)} alt="" aria-hidden="true" className="h-full w-full object-cover" />
+                                ) : null}
+                                <button
+                                  type="button"
+                                  disabled={busy === `${i}-subg-${j}-${k}`}
+                                  onClick={() => fileRefs.current[`${i}-subg-${j}-${k}`]?.click()}
+                                  aria-label={t.subtopicImage}
+                                  className="absolute inset-0 flex items-center justify-center text-lg font-bold text-gold transition-colors hover:bg-gold/10"
+                                >
+                                  {!src ? <span aria-hidden="true">+</span> : null}
+                                </button>
+                                {src ? (
+                                  <button
+                                    type="button"
+                                    onClick={() => removeSubtopicGallery(i, j, k)}
+                                    aria-label={t.remove}
+                                    className="absolute right-0 top-0 inline-flex h-4 w-4 items-center justify-center rounded-bl bg-black/55 text-[10px] leading-none text-ivory"
+                                  >
+                                    <span aria-hidden="true">×</span>
+                                  </button>
+                                ) : null}
+                                <input
+                                  ref={(el) => {
+                                    fileRefs.current[`${i}-subg-${j}-${k}`] = el;
+                                  }}
+                                  type="file"
+                                  accept="image/*"
+                                  tabIndex={-1}
+                                  aria-hidden="true"
+                                  suppressHydrationWarning
+                                  className="hidden"
+                                  onChange={(e) => {
+                                    uploadSubtopicGallery(i, j, k, e.target.files?.[0]);
+                                    e.target.value = "";
+                                  }}
+                                />
+                              </span>
+                            );
+                          })}
+                        </span>
+                      </span>
                     </span>
                     <span className="flex shrink-0 flex-row gap-1 sm:flex-col">
                       <button type="button" onClick={() => moveSubtopic(i, j, -1)} disabled={j === 0} aria-label={t.moveUp} title={t.moveUp} className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-gold/50 text-sm text-ink disabled:opacity-40">↑</button>
@@ -550,8 +665,8 @@ export default function ServicesManager() {
                       {(g.caption || "").trim().split(/\s+/).filter(Boolean).length}/4 {t.captionWords}                    </span>
                   </span>
                 ))}
-                {(s.gallery || []).length >= 15 ? (
-                  <p className="text-sm font-semibold text-plum">{t.shotsMax}</p>
+                {(s.gallery || []).length >= 16 ? (
+                  <p className="text-sm font-semibold text-plum">{t.galleryMax}</p>
                 ) : (
                 <button
                   type="button"

@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { site, getWaNumber } from "@/data/site";
+import { site, serviceHref, getWaNumber } from "@/data/site";
+import { serviceItem } from "@/lib/cart";
 import { useCart } from "@/components/cart/CartProvider";
+import AddToCartButton from "@/components/cart/AddToCartButton";
 import { InstagramIcon, WhatsAppIcon } from "../ui/SocialIcons";
 
 function CartIcon({ className = "" }) {
@@ -20,19 +22,42 @@ function CartIcon({ className = "" }) {
 function CartBadge({ count }) {
   if (!count) return null;
   return (
-    <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-plum px-1 text-[11px] font-bold leading-none text-ivory">
+    <span
+      key={count}
+      className="cart-pop absolute -right-1 -top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-plum px-1 text-[11px] font-bold leading-none text-ivory"
+    >
       {count}
     </span>
   );
 }
 
+// Admin-sidebar-style icons for the hamburger menu rows.
+const MENU_ICONS = {
+  "/services": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  "/clients": "M8 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm-6 9a6 6 0 0 1 12 0M17 11a3 3 0 1 0-2-5.2M22 20a5.5 5.5 0 0 0-4-5.3",
+  "/about": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 11v5M12 7.5h.01"
+};
+
+function MenuIcon({ href, className = "h-4 w-4" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className={className}>
+      <path d={MENU_ICONS[href] || MENU_ICONS["/services"]} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 // navLinks arrives filtered from the server layout so CMS-hidden
 // sections (e.g. Clients) never flash in the menu on either platform.
-export default function Navbar({ navLinks = site.nav } = {}) {
+export default function Navbar({ navLinks = site.nav, services: serviceList = [] } = {}) {
   const [open, setOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { count } = useCart();
+  const { count, openCart } = useCart();
   const pathname = usePathname();
+
+  useEffect(() => {
+    if (pathname?.startsWith("/services")) setServicesOpen(true);
+  }, [pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -50,7 +75,7 @@ export default function Navbar({ navLinks = site.nav } = {}) {
     return () => {
       document.body.style.overflow = "";
     };
-  }, [open ]);
+  }, [open]);
 
   const waHref = `https://wa.me/${getWaNumber()}`;
 
@@ -96,30 +121,20 @@ export default function Navbar({ navLinks = site.nav } = {}) {
             </span>
           </Link>
 
-          <span className="flex items-center gap-2 md:hidden">
-            <Link
-              href="/order"
-              aria-label={site.cart.openCart}
-              className="relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-teal-deep/25 text-ink transition-colors hover:border-gold hover:bg-gold/10"
-            >
-              <CartIcon className="h-5 w-5" />
-              <CartBadge count={count} />
-            </Link>
-            <button
-              type="button"
-              className="inline-flex items-center gap-2.5 rounded-full bg-teal-deep px-5 py-2.5 text-sm font-semibold text-ivory ring-1 ring-gold/60 transition-transform hover:-translate-y-0.5"
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              onClick={() => setOpen(true)}
-            >
-              <span aria-hidden="true" className="flex flex-col gap-1">
-                <span className="h-0.5 w-5 bg-gold-soft" />
-                <span className="h-0.5 w-5 bg-gold-soft" />
-                <span className="h-0.5 w-3.5 bg-gold-soft" />
-              </span>
-              {site.menuClosedLabel}
-            </button>
-          </span>
+          <button
+            type="button"
+            className="inline-flex items-center gap-2.5 rounded-full bg-teal-deep px-5 py-2.5 text-sm font-semibold text-ivory ring-1 ring-gold/60 transition-transform hover:-translate-y-0.5 md:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen(true)}
+          >
+            <span aria-hidden="true" className="flex flex-col gap-1">
+              <span className="h-0.5 w-5 bg-gold-soft" />
+              <span className="h-0.5 w-5 bg-gold-soft" />
+              <span className="h-0.5 w-3.5 bg-gold-soft" />
+            </span>
+            {site.menuClosedLabel}
+          </button>
 
           <ul className="hidden items-center gap-10 md:flex">
             {navLinks.map((l) => {
@@ -158,111 +173,186 @@ export default function Navbar({ navLinks = site.nav } = {}) {
               </Link>
             </li>
             <li className="ml-1">
-              <Link
-                href="/order"
+              <button
+                type="button"
+                onClick={openCart}
                 aria-label={site.cart.openCart}
                 className="relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-teal-deep/25 text-ink transition-all hover:-translate-y-0.5 hover:border-gold hover:bg-gold/10"
               >
                 <CartIcon className="h-5 w-5" />
                 <CartBadge count={count} />
-              </Link>
+              </button>
             </li>
           </ul>
         </nav>
         <div aria-hidden="true" className="h-px bg-gold/50" />
       </div>
 
-      {/* Fullscreen mobile menu */}
+      {/* Hamburger menu — 70% width panel, admin-sidebar style */}
       <div
         id="mobile-menu"
         aria-hidden={!open}
-        className={`fixed inset-0 z-[60] flex flex-col bg-teal-deep transition-all duration-300 md:hidden ${
-          open ? "visible opacity-100" : "invisible opacity-0"
-        }`}
+        className={`fixed inset-0 z-[60] md:hidden ${open ? "visible" : "invisible"} transition-[visibility] duration-300`}
       >
-        <div aria-hidden="true" className="h-[3px] shrink-0 bg-gradient-to-r from-gold/20 via-gold to-gold/20" />
-        <div className="flex items-center justify-between px-5 py-3">
-          <span className="inline-flex rounded-full ring-2 ring-gold">
-            <img src={site.logoSm} alt="" width={52} height={52} loading="eager" className="h-13 w-13 rounded-full object-cover" />
-          </span>
-          <button
-            type="button"
-            onClick={() => setOpen(false)}
-            aria-label={site.menuOpenLabel}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold/60 text-2xl leading-none text-gold-soft"
-          >
-            <span aria-hidden="true">×</span>
-          </button>
-        </div>
+        <div
+          onClick={() => setOpen(false)}
+          aria-hidden="true"
+          className={`absolute inset-0 bg-ink/50 backdrop-blur-[2px] transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}
+        />
+        <div
+          className={`absolute inset-y-0 left-0 flex w-[70vw] max-w-[320px] flex-col overflow-hidden rounded-r-3xl border-r border-gold/40 bg-gradient-to-b from-white/95 to-ivory shadow-[20px_0_60px_-30px_rgba(11,59,60,0.6)] transition-transform duration-300 ${
+            open ? "translate-x-0" : "-translate-x-full"
+          }`}
+        >
+          <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-gold/20 via-gold to-gold/20" />
 
-        <nav aria-label={site.a11y.mobileNav} className="flex flex-1 flex-col justify-center px-8">
-          <p className="font-tagline text-2xl text-gold-soft">{site.tagline}</p>
-          <ul className="mt-6 flex flex-col">
-            {navLinks.map((l, i) => {
-              const isActive = pathname === l.href;
-              return (
-                <li key={l.href} className="border-b border-ivory/10 last:border-0">
-                  <Link
-                    href={l.href}
-                    tabIndex={open ? 0 : -1}
-                    aria-current={isActive ? "page" : undefined}
-                    onClick={() => setOpen(false)}
-                    className={`flex items-baseline gap-4 rounded py-4 ${
-                      isActive ? "text-gold-soft" : "text-ivory"
-                    }`}
-                  >
-                    <span aria-hidden="true" className="text-sm font-semibold text-gold/80">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="font-tagline text-5xl font-bold">{l.label}</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+          <div className="flex items-start justify-between gap-3 px-4 pt-5">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <span className="inline-flex shrink-0 rounded-full ring-2 ring-gold ring-offset-1 ring-offset-ivory">
+                <img src={site.logoSm} alt={site.logoAlt} width={64} height={64} loading="eager" className="h-10 w-10 rounded-full object-cover" />
+              </span>
+              <div className="min-w-0 leading-tight">
+                <p className="line-clamp-2 font-tagline text-lg font-bold leading-tight text-plum">{site.name}</p>
+                <p className="mt-0.5 truncate text-[8px] font-bold uppercase tracking-[0.18em] text-ink/45">{site.navMeta}</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label={site.menuOpenLabel}
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-teal-deep/25 text-2xl leading-none text-ink transition-colors hover:border-gold hover:bg-gold/10"
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+          <div aria-hidden="true" className="mx-4 mt-3 h-px bg-gradient-to-r from-gold/50 to-transparent" />
 
-        <div className="shrink-0 px-8 pb-10">
-          <Link
-            href={site.navCta.href}
-            tabIndex={open ? 0 : -1}
-            onClick={() => setOpen(false)}
-            className="mb-4 block rounded-full bg-gold px-4 py-3.5 text-center text-sm font-bold uppercase tracking-[0.14em] text-ink"
-          >
-            {site.navCta.label}
-          </Link>
-          <Link
-            href="/order"
-            tabIndex={open ? 0 : -1}
-            onClick={() => setOpen(false)}
-            className="mb-4 flex items-center justify-center gap-2 rounded-full border border-gold/60 px-4 py-3.5 text-sm font-bold text-gold-soft"
-          >
-            <CartIcon className="h-5 w-5" />
-            {site.cart.openCart}
-            {count > 0 ? ` (${count})` : ""}
-          </Link>
-          <div className="flex gap-3">
+          <nav aria-label={site.a11y.mobileNav} data-lenis-prevent className="no-scrollbar flex-1 overflow-y-auto px-3 py-4 overscroll-contain">
+            <p className="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.22em] text-ink/40">Explore</p>
+            <ul className="flex flex-col gap-1">
+              {navLinks.map((l) => {
+                if (l.href === site.servicesPage.href) {
+                  const active = pathname?.startsWith(site.servicesPage.href);
+                  return (
+                    <li key={l.href}>
+                      <div
+                        className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-[14px] font-bold transition-colors ${
+                          active ? "bg-gold/20 text-ink" : "text-ink/65"
+                        }`}
+                      >
+                        <span
+                          className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
+                            active ? "bg-gold text-ink" : "bg-gold/10 text-teal-bright"
+                          }`}
+                        >
+                          <MenuIcon href={l.href} />
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setServicesOpen((v) => !v)}
+                          aria-expanded={servicesOpen}
+                          className="flex flex-1 items-center justify-between gap-2 text-left"
+                        >
+                          {l.label}
+                          <span aria-hidden="true" className={`text-gold transition-transform duration-300 ${servicesOpen ? "rotate-90" : ""}`}>
+                            ›
+                          </span>
+                        </button>
+                      </div>
+                      <div className={`grid transition-all duration-300 ${servicesOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+                        <div className="overflow-hidden">
+                          <ul className="ml-[1.45rem] flex flex-col gap-0.5 border-l border-gold/25 py-1 pl-2">
+                            <li>
+                              <Link
+                                href={l.href}
+                                tabIndex={open ? 0 : -1}
+                                onClick={() => setOpen(false)}
+                                className="block rounded-lg px-3 py-1.5 text-[12px] font-bold uppercase tracking-[0.12em] text-teal-bright hover:bg-gold/10"
+                              >
+                                {site.servicesPage.viewAll}
+                              </Link>
+                            </li>
+                            {serviceList.map((s) => (
+                              <li key={s.slug} className="flex items-center gap-1.5">
+                                <Link
+                                  href={serviceHref(s.slug)}
+                                  tabIndex={open ? 0 : -1}
+                                  onClick={() => setOpen(false)}
+                                  className="min-w-0 flex-1 truncate rounded-lg px-3 py-1.5 text-[12px] font-semibold text-ink/70 transition-colors hover:bg-gold/10 hover:text-ink"
+                                >
+                                  {s.tileLabel || s.title}
+                                </Link>
+                                <AddToCartButton
+                                  item={serviceItem(s)}
+                                  compact
+                                  className="!h-7 !w-auto shrink-0 !px-2 !text-[8px]"
+                                />
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    </li>
+                  );
+                }
+                const isActive = pathname === l.href;
+                return (
+                  <li key={l.href}>
+                    <Link
+                      href={l.href}
+                      tabIndex={open ? 0 : -1}
+                      aria-current={isActive ? "page" : undefined}
+                      onClick={() => setOpen(false)}
+                      className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-[14px] font-bold transition-colors ${
+                        isActive ? "bg-gold text-ink shadow-[0_10px_24px_-14px_rgba(212,167,60,0.9)]" : "text-ink/65 hover:bg-gold/10 hover:text-ink"
+                      }`}
+                    >
+                      <span
+                        className={`inline-flex h-7 w-7 items-center justify-center rounded-lg ${
+                          isActive ? "bg-ink/10 text-ink" : "bg-gold/10 text-teal-bright"
+                        }`}
+                      >
+                        <MenuIcon href={l.href} />
+                      </span>
+                      <span className="flex-1">{l.label}</span>
+                      {isActive ? <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-ink/40" /> : null}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div className="mt-auto border-t border-gold/20 px-4 pb-6 pt-4">
+            <Link
+              href={site.navCta.href}
+              tabIndex={open ? 0 : -1}
+              onClick={() => setOpen(false)}
+              className="block rounded-full bg-gold px-4 py-3 text-center text-[11px] font-bold uppercase tracking-[0.16em] text-ink shadow-[0_8px_22px_-10px_rgba(212,167,60,0.9)]"
+            >
+              {site.navCta.label}
+            </Link>
             <a
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
               tabIndex={open ? 0 : -1}
-              className="flex flex-1 items-center justify-center gap-2 rounded-full bg-whatsapp px-4 py-3.5 text-sm font-bold text-white"
+              className="mt-2 flex items-center justify-center gap-2 rounded-full bg-whatsapp px-4 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-white"
             >
-              <WhatsAppIcon className="h-5 w-5" />
+              <WhatsAppIcon className="h-4 w-4" />
               {site.footer.whatsappLabel}
             </a>
+            <a
+              href={site.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={open ? 0 : -1}
+              className="mt-3 flex items-center justify-center gap-2 text-[12px] font-medium text-ink/60"
+            >
+              <InstagramIcon className="h-4 w-4" />
+              {site.instagramHandle}
+            </a>
           </div>
-          <a
-            href={site.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            tabIndex={open ? 0 : -1}
-            className="mt-4 flex items-center justify-center gap-2 text-sm font-medium text-ivory/80"
-          >
-            <InstagramIcon className="h-5 w-5" />
-            {site.instagramHandle}
-          </a>
         </div>
       </div>
     </header>
