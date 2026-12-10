@@ -131,7 +131,11 @@ export default function Hero({ slides }) {
           {site.hero.subtitle}
         </p>
 
-        <div className="hero-entrance-2 mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <p className="hero-entrance-2 mx-auto mt-5 font-tagline text-2xl font-bold text-gold-soft sm:text-3xl">
+          {site.hero.note}
+        </p>
+
+        <div className="hero-entrance-2 mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
             href={site.hero.primaryCta.href}
             className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-8 py-4 text-center text-base font-bold text-ink shadow-[0_10px_36px_-8px_rgba(212,167,60,0.8)] transition-all hover:-translate-y-0.5 hover:shadow-[0_16px_44px_-8px_rgba(212,167,60,0.9)] sm:w-auto"

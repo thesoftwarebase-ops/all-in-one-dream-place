@@ -534,6 +534,7 @@ export const site = {
       { src: "/random.jpg", alt: "Festive home entrance" }
     ],
     subtitle: "Event decoration and gifting in Chennai — plates, hampers, stalls, garlands, stages and warm home styling.",
+    note: "Whatever the function — we'll set the scene.",
     primaryCta: { label: "Plan your celebration", href: "/enquire" }
   },
 
