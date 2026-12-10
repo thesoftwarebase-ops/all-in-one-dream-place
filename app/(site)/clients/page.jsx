@@ -23,15 +23,15 @@ export default async function ClientsPage() {
 
   const t = site.clients;
   return (
-    <div className="bg-ivory pt-24 sm:pt-32">
+    <div className="bg-paper pt-24 sm:pt-32">
       <section aria-labelledby="clients-page-heading" className="mx-auto max-w-3xl px-4 text-center sm:px-6">
         <Reveal>
           <nav aria-label={site.a11y.breadcrumb}>
             <p className="text-sm font-medium text-ink/60">
-              <Link href={site.homeHref} className="rounded transition-colors hover:text-teal-bright">
+              <Link href={site.homeHref} className="rounded transition-colors hover:text-orchid">
                 {site.servicesPage.breadcrumbHome}
               </Link>
-              <span aria-hidden="true" className="mx-2 text-gold">/</span>
+              <span aria-hidden="true" className="mx-2 text-orchid">/</span>
               <span aria-current="page" className="text-ink">{t.label}</span>
             </p>
           </nav>
@@ -47,12 +47,12 @@ export default async function ClientsPage() {
 
       <section aria-label={t.heading} className="mx-auto max-w-6xl px-4 pb-10 pt-6 sm:px-6 sm:pb-14 sm:pt-10">
         <div className="mb-3 flex items-center justify-between gap-3 sm:mb-6">
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-ink/50">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-ink/60">
             {services.length} {site.servicesPage.countSuffix}
           </p>
           <Link
             href={site.servicesPage.href}
-            className="inline-flex items-center gap-1.5 rounded-full border border-gold/60 bg-white px-3.5 py-1.5 text-[12px] font-bold text-ink transition-all hover:-translate-y-0.5 hover:border-gold hover:bg-gold/10"
+            className="inline-flex items-center gap-1.5 rounded-full border border-lavender/60 bg-white px-3.5 py-1.5 text-[12px] font-bold text-plum transition-all hover:-translate-y-0.5 hover:border-orchid hover:bg-lavender/10"
           >
             {site.servicesPage.viewAll}
           </Link>

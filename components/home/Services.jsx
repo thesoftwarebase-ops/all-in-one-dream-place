@@ -9,7 +9,7 @@ import ServiceCard from "../ui/ServiceCard";
 export default function Services({ services = seedServices }) {
   const t = site.sections.services;
   return (
-    <section id="services" aria-labelledby="services-heading" className="bg-ivory py-8 sm:py-24">
+    <section id="services" aria-labelledby="services-heading" className="bg-mist py-8 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading id="services-heading" heading={t.heading} intro={t.intro} tone="dark" compact divider={false} />
 

@@ -77,7 +77,7 @@ export default async function RootLayout({ children }) {
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safe(faqJsonLd) }} />
           <a
             href={`#${site.anchors.main}`}
-            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-gold focus:px-5 focus:py-2 focus:text-ink"
+            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-plum focus:px-5 focus:py-2 focus:text-white"
           >
             {site.a11y.skip}
           </a>
@@ -90,10 +90,18 @@ export default async function RootLayout({ children }) {
             position="bottom-center"
             toastOptions={{
               style: {
-                background: "#FBF7EC",
-                color: "#16302F",
-                border: "1px solid #D4A73C",
+                background: "#FFFFFF",
+                color: "#2B1436",
+                border: "1px solid #E6CDE9",
                 borderRadius: "14px"
+              },
+              actionButtonStyle: {
+                background: "#4A155F",
+                color: "#FFFFFF",
+                border: "none",
+                borderRadius: "999px",
+                fontWeight: 700,
+                padding: "6px 12px"
               }
             }}
           />

@@ -262,11 +262,13 @@ export const site = {
       stepArt: "Illustration path",
       addStep: "Add step",
       testiTitle: "Testimonials",
-      quoteLabel: "Quote",
-      nameLabel: "Name",
-      detailLabel: "Detail",
-      instaLabel: "Reviewer's Instagram (optional)",
-      instaPlaceholder: "e.g. @priya_creates — leave empty to skip",
+      photoLabel: "Review photo",
+      photoNote: "Each photo becomes one slide of the home-page carousel — upload the review screenshot.",
+      uploadPhoto: "Upload photo",
+      noPhoto: "No photo yet",
+      instaLabel: "Instagram link (optional)",
+      instaPlaceholder: "Defaults to @all_in_one_dream_place",
+      instaHint: "Editable per slide — shown in the bar at the bottom of the card.",
       addQuote: "Add testimonial",
       faqTitle: "FAQs",
       qLabel: "Question",
@@ -691,14 +693,19 @@ export const site = {
   testimonials: {
     heading: "Love notes",
     intro: "Real words from real celebrations.",
+    viewInsta: "View profile",
+    slideLabel: "Show testimonial",
+    photoAlt: "Customer review screenshot",
     emptyHeading: "Your story could be first",
     emptyText: "Celebration stories from our families are on their way — check back soon, or start yours today.",
-    // PLACEHOLDER QUOTES — replace with real client words before launch.
+    // Google-review screenshots supplied by the owner. Each card is a
+    // photo with its own Instagram link bar; no quote text is rendered.
     items: [
-      { quote: "The aarathi plates looked straight out of a film set. Our guests kept asking where we got them.", name: "Priya & Karthik", detail: "Wedding · Chennai", insta: "" },
-      { quote: "They packed forty hampers and every single one looked identical. Impeccable finishing.", name: "Deepa S.", detail: "Diwali Gifting", insta: "" },
-      { quote: "The mehendi and bangle stalls kept our guests busy for hours. Best decision of the wedding.", name: "Anitha R.", detail: "Wedding · Washermanpet", insta: "" },
-      { quote: "Our home looked magical for the festival, and they cleared everything the same night.", name: "Revathi M.", detail: "Housewarming · Chennai", insta: "" }
+      { image: "/testimonial-pics/1.jpeg", insta: "", w: 1080, h: 1132 },
+      { image: "/testimonial-pics/2.jpeg", insta: "", w: 1080, h: 1215 },
+      { image: "/testimonial-pics/3.jpeg", insta: "", w: 1080, h: 1089 },
+      { image: "/testimonial-pics/4.jpeg", insta: "", w: 1080, h: 1351 },
+      { image: "/testimonial-pics/5.jpeg", insta: "", w: 1080, h: 734 }
     ]
   },
 

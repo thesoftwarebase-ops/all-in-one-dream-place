@@ -28,7 +28,7 @@ export default async function OwnerSection({ content }) {
             <figure className="relative mx-auto w-full max-w-[260px] sm:max-w-sm">
               <div aria-hidden="true" className="absolute -inset-3 rounded-[2rem] border border-gold/60" />
               <div aria-hidden="true" className="absolute -inset-1.5 rounded-[2rem] border border-gold/25" />
-              <div className="relative overflow-hidden rounded-[2rem] border-2 border-gold bg-teal-deep shadow-[0_30px_70px_-28px_rgba(11,59,60,0.55)]">
+              <div className="relative overflow-hidden rounded-[2rem] border-2 border-gold bg-plum-deep shadow-[0_30px_70px_-28px_rgba(51,11,69,0.6)]">
                 <img
                   src={mediaImage(c.image || site.homeOwner.image, base)}
                   alt={`${site.name} — ${site.about.ownerRole}`}
@@ -36,10 +36,10 @@ export default async function OwnerSection({ content }) {
                   height={800}
                   className="aspect-[3/4] w-full object-cover object-top"
                 />
-                <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/65 via-black/20 to-transparent" />
-                <figcaption className="absolute inset-x-4 bottom-4 rounded-xl border border-gold/40 bg-black/30 px-3 py-2 text-center backdrop-blur-sm">
-                  <span className="block font-tagline text-xl font-bold leading-tight text-ivory">{site.name}</span>
-                  <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-soft">
+                <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-plum-deep/75 via-plum-deep/25 to-transparent" />
+                <figcaption className="absolute inset-x-4 bottom-4 rounded-xl border border-gold/50 bg-plum-deep/45 px-3 py-2 text-center backdrop-blur-sm">
+                  <span className="block font-tagline text-xl font-bold leading-tight text-white">{site.name}</span>
+                  <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.22em] text-lavender-soft">
                     {site.about.ownerRole}
                   </span>
                 </figcaption>
@@ -48,17 +48,17 @@ export default async function OwnerSection({ content }) {
           </Reveal>
 
           <Reveal delay={120} className="md:col-span-7">
-            <p className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-teal-bright">
-              <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-gold" />
+            <p className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-orchid">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-orchid" />
               {site.name}
             </p>
             <h2 id="owner-heading" className="mt-3 font-tagline text-4xl font-bold leading-tight text-plum sm:text-5xl">
               {c.heading}
             </h2>
             <div aria-hidden="true" className="mt-4 flex items-center gap-3 sm:mt-5">
-              <span className="h-px w-14 bg-gradient-to-r from-gold to-gold/0" />
-              <span className="h-1.5 w-1.5 rotate-45 bg-gold" />
-              <span className="h-px flex-1 bg-gradient-to-r from-gold/30 to-transparent" />
+              <span className="h-px w-14 bg-gradient-to-r from-lavender to-lavender/0" />
+              <span className="h-1.5 w-1.5 rotate-45 bg-orchid" />
+              <span className="h-px flex-1 bg-gradient-to-r from-lavender/30 to-transparent" />
             </div>
             <p className="mt-4 text-[15px] leading-relaxed text-ink/80 first-letter:float-left first-letter:mr-1.5 first-letter:font-tagline first-letter:text-5xl first-letter:font-bold first-letter:leading-[0.85] first-letter:text-plum sm:mt-5 sm:text-lg">
               {c.text}
@@ -69,7 +69,7 @@ export default async function OwnerSection({ content }) {
             {cta?.href ? (
               <Link
                 href={cta.href}
-                className="group mt-5 inline-flex items-center gap-2 rounded-full border border-gold/60 bg-gold/10 px-6 py-2.5 text-sm font-bold text-ink transition-all hover:-translate-y-0.5 hover:border-gold"
+                className="group mt-5 inline-flex items-center gap-2 rounded-full border border-lavender/60 bg-lavender/15 px-6 py-2.5 text-sm font-bold text-plum transition-all hover:-translate-y-0.5 hover:border-orchid hover:bg-lavender/25"
               >
                 {cta.label}
                 <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>

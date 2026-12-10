@@ -18,7 +18,7 @@ const DROP = 60; // vertical drop out of a card bottom before curving across
 const ENTER_RUN = 110; // horizontal approach run into the next card's edge
 
 // Segment styles for the rich step copy. Words themselves live in site.js.
-const RICH_COLORS = { plum: "text-plum", teal: "text-teal-bright", gold: "text-amber-700" };
+const RICH_COLORS = { plum: "text-plum", teal: "text-orchid", gold: "text-plum" };
 
 function cubicAt(p0, c1, c2, p3, t) {
   const u = 1 - t;
@@ -146,7 +146,7 @@ export default function HowItWorks({ steps }) {
                 <path
                   d={wire.d}
                   fill="none"
-                  stroke="#D4A73C"
+                  stroke="#9C5BB5"
                   strokeWidth="3"
                   strokeLinecap="round"
                   opacity="0.55"
@@ -159,21 +159,21 @@ export default function HowItWorks({ steps }) {
                 key={i}
                 aria-hidden="true"
                 style={{ left: n.left, top: n.top }}
-                className="absolute z-10 hidden h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-gold bg-white md:block"
+                className="absolute z-10 hidden h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-lavender bg-white md:block"
               />
             ))}
             <span
               ref={desktopDotRef}
               aria-hidden="true"
-              className="wire-dot absolute left-0 top-0 z-10 hidden h-4 w-4 rounded-full bg-gold shadow-[0_0_18px_rgba(212,167,60,0.9)] will-change-transform md:block"
+              className="wire-dot absolute left-0 top-0 z-10 hidden h-4 w-4 rounded-full bg-orchid shadow-[0_0_18px_rgba(74,21,95,0.5)] will-change-transform md:block"
             />
 
             {/* Mobile straight rail */}
-            <div aria-hidden="true" className="absolute inset-y-0 left-5 w-0.5 -translate-x-1/2 rounded bg-gold/25 md:hidden" />
+            <div aria-hidden="true" className="absolute inset-y-0 left-5 w-0.5 -translate-x-1/2 rounded bg-lavender/25 md:hidden" />
             <span
               ref={mobileDotRef}
               aria-hidden="true"
-              className="wire-dot absolute left-0 top-0 z-10 h-4 w-4 rounded-full bg-gold shadow-[0_0_18px_rgba(212,167,60,0.9)] will-change-transform md:hidden"
+              className="wire-dot absolute left-0 top-0 z-10 h-4 w-4 rounded-full bg-orchid shadow-[0_0_18px_rgba(74,21,95,0.5)] will-change-transform md:hidden"
             />
 
             {list.map((s, i) => {
@@ -185,16 +185,16 @@ export default function HowItWorks({ steps }) {
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute left-5 top-10 z-10 h-3.5 w-3.5 -translate-x-1/2 rounded-full border-[3px] border-gold bg-white md:hidden"
+                    className="absolute left-5 top-10 z-10 h-3.5 w-3.5 -translate-x-1/2 rounded-full border-[3px] border-lavender bg-white md:hidden"
                   />
                   <div className={flip ? "md:order-2" : ""}>
-                    <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-gold/40 bg-ivory p-8 shadow-[0_20px_50px_-24px_rgba(11,59,60,0.4)] transition-all duration-300 hover:-translate-y-2 hover:border-gold hover:bg-white hover:shadow-[0_30px_64px_-20px_rgba(11,59,60,0.5)] sm:p-10">
+                    <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-lavender/40 bg-paper p-8 shadow-[0_20px_50px_-24px_rgba(51,11,69,0.4)] transition-all duration-300 hover:-translate-y-2 hover:border-lavender hover:bg-white hover:shadow-[0_30px_64px_-20px_rgba(51,11,69,0.5)] sm:p-10">
                       <span
                         aria-hidden="true"
-                        className="absolute inset-x-10 top-0 h-[3px] origin-center scale-x-0 rounded-full bg-gold transition-transform duration-500 group-hover:scale-x-100"
+                        className="absolute inset-x-10 top-0 h-[3px] origin-center scale-x-0 rounded-full bg-orchid transition-transform duration-500 group-hover:scale-x-100"
                       />
                       <p className="relative font-tagline text-2xl font-bold text-plum">{s.n}</p>
-                      <h3 className="relative mt-2 font-tagline text-4xl font-bold leading-snug text-ink transition-colors duration-300 group-hover:text-teal-bright">
+                      <h3 className="relative mt-2 font-tagline text-4xl font-bold leading-snug text-ink transition-colors duration-300 group-hover:text-orchid">
                         {s.title}
                       </h3>
                       <p className="relative mt-3 max-w-md text-base leading-relaxed text-ink/75 sm:text-lg">
@@ -217,26 +217,26 @@ export default function HowItWorks({ steps }) {
                         <ul className="relative mt-4 flex flex-col gap-2">
                           {s.points.map((pt) => (
                             <li key={pt} className="flex items-start gap-2.5 text-[15px] font-medium text-ink/80">
-                              <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-gold transition-colors duration-300 group-hover:bg-teal-bright" />
+                              <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-orchid transition-colors duration-300 group-hover:bg-plum" />
                               {pt}
                             </li>
                           ))}
                         </ul>
                       ) : null}
                       <div className="relative mt-auto pt-6">
-                        <div aria-hidden="true" className="h-px bg-gradient-to-r from-gold/70 via-gold/30 to-transparent" />
-                        <div className="flex items-center justify-between gap-3 pt-3 text-[13px] font-semibold uppercase tracking-[0.16em] text-ink/50">
+                        <div aria-hidden="true" className="h-px bg-gradient-to-r from-lavender/70 via-orchid/30 to-transparent" />
+                        <div className="flex items-center justify-between gap-3 pt-3 text-[13px] font-semibold uppercase tracking-[0.16em] text-ink/60">
                           <span>
                               {t.stepWord} {s.n} / {String(list.length).padStart(2, "0")}
                             </span>
                             {list[i + 1] ? (
                               <span className="truncate">
-                                {t.nextWord} · <span className="text-teal-bright">{list[i + 1].title}</span>
+                                {t.nextWord} · <span className="text-orchid">{list[i + 1].title}</span>
                               </span>
                           ) : (
                             <Link
                               href={site.navCta.href}
-                              className="rounded text-teal-bright underline decoration-gold decoration-2 underline-offset-4"
+                              className="rounded text-orchid underline decoration-orchid decoration-2 underline-offset-4"
                             >
                               {site.navCta.label} →
                             </Link>
@@ -245,7 +245,7 @@ export default function HowItWorks({ steps }) {
                       </div>
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute -bottom-10 -right-10 h-32 w-32 rounded-full border-[12px] border-gold/15 transition-all duration-500 group-hover:rotate-45 group-hover:border-gold/30"
+                        className="pointer-events-none absolute -bottom-10 -right-10 h-32 w-32 rounded-full border-[12px] border-lavender/15 transition-all duration-500 group-hover:rotate-45 group-hover:border-lavender/30"
                       />
                     </article>
                   </div>

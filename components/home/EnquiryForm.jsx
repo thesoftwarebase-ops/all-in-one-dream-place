@@ -19,7 +19,7 @@ const initial = {
 
 function FieldIcon({ d }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="h-4 w-4 shrink-0 text-teal-bright">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="h-4 w-4 shrink-0 text-orchid">
       <path d={d} strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
@@ -37,7 +37,7 @@ const ICONS = {
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" className="h-5 w-5 shrink-0 text-teal-bright">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" className="h-5 w-5 shrink-0 text-orchid">
       <circle cx="12" cy="12" r="9" />
       <path d="m8.5 12.5 2.5 2.5 4.5-5.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
@@ -117,7 +117,7 @@ export default function EnquiryForm({ contactEmail = "" } = {}) {
   }
 
   const inputCls =
-    "w-full rounded-xl border border-teal-mid/30 bg-ivory/60 px-4 py-3 text-base text-ink shadow-[inset_0_2px_6px_rgba(11,59,60,0.06)] placeholder:text-ink/40 transition-all focus:border-gold focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold/40";
+    "w-full rounded-xl border border-plum/30 bg-mist/60 px-4 py-3 text-base text-ink shadow-[inset_0_2px_6px_rgba(51,11,69,0.06)] placeholder:text-ink/60 transition-all focus:border-orchid focus:bg-white focus:outline-none focus:ring-2 focus:ring-orchid/40";
 
   const labelCls = "mb-1.5 flex items-center gap-2 text-sm font-bold text-ink";
 
@@ -126,14 +126,14 @@ export default function EnquiryForm({ contactEmail = "" } = {}) {
       <label htmlFor={id} className={labelCls}>
         <FieldIcon d={ICONS[icon]} />
         {label}
-        {optional ? <span className="font-medium text-ink/50">{optional}</span> : null}
+        {optional ? <span className="font-medium text-ink/60">{optional}</span> : null}
       </label>
       {control}
     </div>
   );
 
   return (
-    <section id="enquire" aria-labelledby="enquire-heading" className="relative overflow-clip bg-sand/40 py-16 sm:py-24">
+    <section id="enquire" aria-labelledby="enquire-heading" className="relative overflow-clip bg-mist/40 py-16 sm:py-24">
       <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-10 hidden w-[340px] opacity-20 lg:block [mask-image:radial-gradient(closest-side,black_70%,transparent)]">
         <img src={site.flower} alt="" draggable={false} loading="lazy" className="h-auto w-full -scale-x-100 select-none" />
       </div>
@@ -147,26 +147,26 @@ export default function EnquiryForm({ contactEmail = "" } = {}) {
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-5 lg:gap-8">
           {/* Direct-contact panel */}
           <Reveal className="lg:col-span-2">
-            <aside className="flex h-full flex-col gap-4 rounded-3xl border border-gold/50 bg-teal-deep p-6 text-ivory sm:p-7">
-              <p className="font-tagline text-3xl font-bold text-gold-soft">{f.sideHeading}</p>
+            <aside className="flex h-full flex-col gap-4 rounded-3xl border border-lavender/50 bg-plum-deep p-6 text-white sm:p-7">
+              <p className="font-tagline text-3xl font-bold text-lavender-soft">{f.sideHeading}</p>
               <a
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-4 rounded-2xl border border-ivory/15 bg-ivory/5 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/60"
+                className="group flex items-center gap-4 rounded-2xl border border-white/15 bg-white/5 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-lavender/60"
               >
                 <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-whatsapp text-white transition-transform duration-300 group-hover:scale-110">
                   <WhatsAppIcon className="h-6 w-6" />
                 </span>
                 <span>
-                  <span className="block text-sm font-medium text-ivory/70">{f.chatInstead}</span>
-                  <span className="block text-lg font-bold text-ivory">{site.footer.whatsappLabel}</span>
+                  <span className="block text-sm font-medium text-white/70">{f.chatInstead}</span>
+                  <span className="block text-lg font-bold text-white">{site.footer.whatsappLabel}</span>
                 </span>
               </a>
               {contactEmail ? (
                 <a
                   href={`mailto:${contactEmail}`}
-                  className="group flex items-center gap-4 rounded-2xl border border-ivory/15 bg-ivory/5 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/60"
+                  className="group flex items-center gap-4 rounded-2xl border border-white/15 bg-white/5 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-lavender/60"
                   aria-label={`${f.emailInstead} — ${contactEmail}`}
                 >
                   <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white transition-transform duration-300 group-hover:scale-110">
@@ -176,8 +176,8 @@ export default function EnquiryForm({ contactEmail = "" } = {}) {
                     </svg>
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-sm font-medium text-ivory/70">{f.emailInstead}</span>
-                    <span className="block break-all text-lg font-bold text-ivory">{contactEmail}</span>
+                    <span className="block text-sm font-medium text-white/70">{f.emailInstead}</span>
+                    <span className="block break-all text-lg font-bold text-white">{contactEmail}</span>
                   </span>
                 </a>
               ) : null}
@@ -185,28 +185,28 @@ export default function EnquiryForm({ contactEmail = "" } = {}) {
                 href={site.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-4 rounded-2xl border border-ivory/15 bg-ivory/5 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/60"
+                className="group flex items-center gap-4 rounded-2xl border border-white/15 bg-white/5 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-lavender/60"
               >
                 <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white transition-transform duration-300 group-hover:scale-110">
                   <InstagramIcon className="h-6 w-6" />
                 </span>
                 <span>
-                  <span className="block text-sm font-medium text-ivory/70">{site.instagramLabel}</span>
-                  <span className="block text-lg font-bold text-ivory">{site.instagramHandle}</span>
+                  <span className="block text-sm font-medium text-white/70">{site.instagramLabel}</span>
+                  <span className="block text-lg font-bold text-white">{site.instagramHandle}</span>
                 </span>
               </a>
-              <div className="rounded-2xl border border-dashed border-gold/50 p-4">
-                <p className="text-sm font-bold text-gold-soft">{site.footer.hoursTitle}</p>
-                <p className="mt-1 text-sm text-ivory/80">{site.footer.hoursDays}</p>
-                <p className="font-tagline text-2xl font-bold text-ivory">{site.footer.hoursTime}</p>
+              <div className="rounded-2xl border border-dashed border-lavender/50 p-4">
+                <p className="text-sm font-bold text-lavender-soft">{site.footer.hoursTitle}</p>
+                <p className="mt-1 text-sm text-white/80">{site.footer.hoursDays}</p>
+                <p className="font-tagline text-2xl font-bold text-white">{site.footer.hoursTime}</p>
               </div>
             </aside>
           </Reveal>
 
           {/* Form card */}
           <Reveal delay={120} className="lg:col-span-3">
-            <form onSubmit={onSubmit} className="relative h-full overflow-hidden rounded-3xl border border-gold/50 bg-white p-5 shadow-[0_28px_70px_-28px_rgba(11,59,60,0.45)] sm:p-8">
-              <span aria-hidden="true" className="pointer-events-none absolute inset-2 rounded-2xl border border-gold/30" />
+            <form onSubmit={onSubmit} className="relative h-full overflow-hidden rounded-3xl border border-lavender/50 bg-white p-5 shadow-[0_28px_70px_-28px_rgba(51,11,69,0.45)] sm:p-8">
+              <span aria-hidden="true" className="pointer-events-none absolute inset-2 rounded-2xl border border-lavender/30" />
               <div className="relative grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {field("enq-name", "name", f.nameLabel,
                   <input id="enq-name" name="name" autoComplete="name" required value={values.name} onChange={onChange} suppressHydrationWarning className={inputCls} placeholder={f.namePlaceholder} />)}
@@ -264,7 +264,7 @@ export default function EnquiryForm({ contactEmail = "" } = {}) {
               type="submit"
               disabled={status === "sending"}
               suppressHydrationWarning
-                  className="group inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gold px-8 py-4 text-center text-base font-bold text-ink shadow-[0_12px_32px_-10px_rgba(212,167,60,0.9)] transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-10px_rgba(212,167,60,1)] disabled:opacity-60"
+                  className="group inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-plum px-8 py-4 text-center text-base font-bold text-white shadow-[0_12px_32px_-10px_rgba(74,21,95,0.5)] transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-10px_rgba(74,21,95,0.55)] disabled:opacity-60"
                 >
                   {status === "sending" ? f.sending : f.submit}
                   <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
@@ -272,13 +272,13 @@ export default function EnquiryForm({ contactEmail = "" } = {}) {
               </div>
 
               {status === "success" && (
-                <p role="status" className="relative mt-4 flex items-start gap-2.5 rounded-2xl border border-teal-bright/50 bg-ivory/70 px-4 py-3 text-[15px] text-ink">
+                <p role="status" className="relative mt-4 flex items-start gap-2.5 rounded-2xl border border-orchid/50 bg-mist/60 px-4 py-3 text-[15px] text-ink">
                   <CheckIcon />
                   {message}
                 </p>
               )}
             {status === "error" && (
-              <p role="alert" className="relative mt-4 flex items-start gap-2.5 rounded-2xl border border-plum/40 bg-ivory/70 px-4 py-3 text-[15px] text-plum">
+              <p role="alert" className="relative mt-4 flex items-start gap-2.5 rounded-2xl border border-orchid/50 bg-lavender-soft/60 px-4 py-3 text-[15px] font-medium text-plum-deep">
                 <AlertIcon />
                 <span>
                   {message}
@@ -289,7 +289,7 @@ export default function EnquiryForm({ contactEmail = "" } = {}) {
                         href={fallbackUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-semibold text-teal-bright underline decoration-gold decoration-2 underline-offset-4"
+                        className="font-semibold text-orchid underline decoration-orchid decoration-2 underline-offset-4"
                       >
                         {f.sendViaWhatsApp}
                       </a>

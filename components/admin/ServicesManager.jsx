@@ -9,9 +9,9 @@ import { useMediaBase } from "@/components/MediaBaseProvider";
 import { uploadImage, adminToken, authHeaders } from "./upload";
 
 const inputCls =
-  "w-full rounded-xl border border-teal-mid/30 bg-white px-4 py-2.5 text-[15px] text-ink focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/40";
+  "w-full rounded-xl border border-plum/30 bg-white px-4 py-2.5 text-[15px] text-ink focus:border-orchid focus:outline-none focus:ring-2 focus:ring-orchid/40";
 const miniBtn =
-  "rounded-full border border-gold/60 px-4 py-2 text-sm font-bold text-ink transition-all hover:-translate-y-0.5 hover:border-gold disabled:opacity-60";
+  "rounded-full border border-lavender/60 px-4 py-2 text-sm font-bold text-ink transition-all hover:-translate-y-0.5 hover:border-lavender disabled:opacity-60";
 const dangerBtn =
   "rounded-full border border-plum/30 px-4 py-2 text-sm font-semibold text-plum transition-colors hover:border-plum";
 const solidDanger =
@@ -356,7 +356,7 @@ export default function ServicesManager() {
     return (
       <div className="mt-6">
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" onClick={() => setSelected(null)} className="group inline-flex items-center gap-2 rounded-full border border-gold/60 px-5 py-2.5 text-sm font-bold text-ink transition-all hover:-translate-y-0.5 hover:border-gold">
+          <button type="button" onClick={() => setSelected(null)} className="group inline-flex items-center gap-2 rounded-full border border-lavender/60 px-5 py-2.5 text-sm font-bold text-ink transition-all hover:-translate-y-0.5 hover:border-lavender">
             <span aria-hidden="true" className="transition-transform group-hover:-translate-x-0.5">←</span>
             {t.back}
           </button>
@@ -367,24 +367,24 @@ export default function ServicesManager() {
             ↓
           </button>
         </div>
-        <p className="mt-4 rounded-2xl border border-gold/40 bg-gold/10 px-5 py-3 text-sm font-medium leading-relaxed text-ink/80">
+        <p className="mt-4 rounded-2xl border border-lavender/40 bg-lavender/10 px-5 py-3 text-sm font-medium leading-relaxed text-ink/80">
           {t.galleryRule}
         </p>
 
-        <div className="mt-4 overflow-hidden rounded-3xl border border-gold/50 bg-white">
-          <div className="relative aspect-[21/9] overflow-hidden border-b border-gold/40 bg-sand/50">
+        <div className="mt-4 overflow-hidden rounded-3xl border border-lavender/50 bg-white">
+          <div className="relative aspect-[21/9] overflow-hidden border-b border-lavender/40 bg-mist/50">
             {s.image ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={mediaImage(s.image, base)} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
             ) : null}
-            <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+            <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-plum-deep/55 via-transparent to-transparent" />
             <span className="absolute inset-x-0 bottom-0 p-5">
               <input
                 value={s.title || ""}
                 onChange={(e) => patch(i, "title", e.target.value)}
                 suppressHydrationWarning
                 aria-label={t.titleLabel}
-                className="w-full bg-transparent font-tagline text-4xl font-bold leading-tight text-ivory placeholder:text-ivory/60 focus:outline-none focus:ring-2 focus:ring-gold/60 rounded-lg"
+                className="w-full bg-transparent font-tagline text-4xl font-bold leading-tight text-white placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-orchid/60 rounded-lg"
                 placeholder={t.titleLabel}
               />
             </span>
@@ -477,20 +477,20 @@ export default function ServicesManager() {
               <p className="-mt-1 mb-2 text-[13px] text-ink/60">{t.subtopicsNote}</p>
               <span className="flex flex-col gap-3">
                 {(s.subtopics || []).map((st, j) => (
-                  <span key={st.id || j} className="relative flex flex-col gap-3 rounded-xl border border-gold/40 bg-sand/30 p-3 sm:flex-row sm:items-start">
-                    <span className="relative block h-24 w-24 shrink-0 overflow-hidden rounded-lg border border-gold/30 bg-sand/40">
+                  <span key={st.id || j} className="relative flex flex-col gap-3 rounded-xl border border-lavender/40 bg-mist/30 p-3 sm:flex-row sm:items-start">
+                    <span className="relative block h-24 w-24 shrink-0 overflow-hidden rounded-lg border border-lavender/30 bg-mist/40">
                       {st.image ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={mediaImage(st.image, base)} alt="" aria-hidden="true" className="h-full w-full object-cover" />
                       ) : (
-                        <span aria-hidden="true" className="block h-full w-full bg-sand/40" />
+                        <span aria-hidden="true" className="block h-full w-full bg-mist/40" />
                       )}
                       <button
                         type="button"
                         onClick={() => pick(i, "subtopic", j)}
                         disabled={busy === `${i}-subtopic-${j}`}
                         aria-label={t.subtopicImage}
-                        className="absolute inset-x-0 bottom-0 bg-black/55 py-1 text-[11px] font-bold text-ivory"
+                        className="absolute inset-x-0 bottom-0 bg-plum-deep/55 py-1 text-[11px] font-bold text-white"
                       >
                         {busy === `${i}-subtopic-${j}` ? t.uploading : t.replaceImage}
                       </button>
@@ -499,7 +499,7 @@ export default function ServicesManager() {
                           type="button"
                           onClick={() => patchSubtopic(i, j, { image: "" })}
                           aria-label={t.remove}
-                          className="absolute right-0 top-0 z-10 inline-flex h-5 w-5 items-center justify-center rounded-bl bg-black/55 text-xs leading-none text-ivory"
+                          className="absolute right-0 top-0 z-10 inline-flex h-5 w-5 items-center justify-center rounded-bl bg-plum-deep/55 text-xs leading-none text-white"
                         >
                           <span aria-hidden="true">×</span>
                         </button>
@@ -529,7 +529,7 @@ export default function ServicesManager() {
                           {[0, 1, 2, 3].map((k) => {
                             const src = (st.gallery || [])[k];
                             return (
-                              <span key={k} className="relative h-12 w-12 overflow-hidden rounded-md border border-gold/30 bg-sand/40">
+                              <span key={k} className="relative h-12 w-12 overflow-hidden rounded-md border border-lavender/30 bg-mist/40">
                                 {src ? (
                                   // eslint-disable-next-line @next/next/no-img-element
                                   <img src={mediaImage(src, base)} alt="" aria-hidden="true" className="h-full w-full object-cover" />
@@ -539,7 +539,7 @@ export default function ServicesManager() {
                                   disabled={busy === `${i}-subg-${j}-${k}`}
                                   onClick={() => fileRefs.current[`${i}-subg-${j}-${k}`]?.click()}
                                   aria-label={t.subtopicImage}
-                                  className="absolute inset-0 flex items-center justify-center text-lg font-bold text-gold transition-colors hover:bg-gold/10"
+                                  className="absolute inset-0 flex items-center justify-center text-lg font-bold text-orchid transition-colors hover:bg-lavender/10"
                                 >
                                   {!src ? <span aria-hidden="true">+</span> : null}
                                 </button>
@@ -548,7 +548,7 @@ export default function ServicesManager() {
                                     type="button"
                                     onClick={() => removeSubtopicGallery(i, j, k)}
                                     aria-label={t.remove}
-                                    className="absolute right-0 top-0 inline-flex h-4 w-4 items-center justify-center rounded-bl bg-black/55 text-[10px] leading-none text-ivory"
+                                    className="absolute right-0 top-0 inline-flex h-4 w-4 items-center justify-center rounded-bl bg-plum-deep/55 text-[10px] leading-none text-white"
                                   >
                                     <span aria-hidden="true">×</span>
                                   </button>
@@ -575,8 +575,8 @@ export default function ServicesManager() {
                       </span>
                     </span>
                     <span className="flex shrink-0 flex-row gap-1 sm:flex-col">
-                      <button type="button" onClick={() => moveSubtopic(i, j, -1)} disabled={j === 0} aria-label={t.moveUp} title={t.moveUp} className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-gold/50 text-sm text-ink disabled:opacity-40">↑</button>
-                      <button type="button" onClick={() => moveSubtopic(i, j, 1)} disabled={j === (s.subtopics || []).length - 1} aria-label={t.moveDown} title={t.moveDown} className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-gold/50 text-sm text-ink disabled:opacity-40">↓</button>
+                      <button type="button" onClick={() => moveSubtopic(i, j, -1)} disabled={j === 0} aria-label={t.moveUp} title={t.moveUp} className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-lavender/50 text-sm text-ink disabled:opacity-40">↑</button>
+                      <button type="button" onClick={() => moveSubtopic(i, j, 1)} disabled={j === (s.subtopics || []).length - 1} aria-label={t.moveDown} title={t.moveDown} className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-lavender/50 text-sm text-ink disabled:opacity-40">↓</button>
                       <button type="button" onClick={() => removeSubtopic(i, j)} aria-label={t.remove} className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-plum/30 text-lg text-plum">×</button>
                     </span>
                   </span>
@@ -597,12 +597,12 @@ export default function ServicesManager() {
               <p className="-mt-1 mb-2 text-[13px] text-ink/60">{t.webpNote}</p>
               <span className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {(s.gallery || []).map((g, j) => (
-                  <span key={j} className="relative overflow-hidden rounded-xl border border-gold/40 bg-sand/40">
+                  <span key={j} className="relative overflow-hidden rounded-xl border border-lavender/40 bg-mist/40">
                     {g.src ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={mediaImage(g.src, base)} alt="" aria-hidden="true" className="aspect-square h-auto w-full object-cover" />
                     ) : (
-                      <span aria-hidden="true" className="block aspect-square w-full bg-sand/40" />
+                      <span aria-hidden="true" className="block aspect-square w-full bg-mist/40" />
                     )}
                     <span className="flex items-center justify-between gap-1 p-2">
                       <input
@@ -611,7 +611,7 @@ export default function ServicesManager() {
                         onChange={(e) => patchShot(i, j, { caption: e.target.value })}
                         suppressHydrationWarning
                         aria-label={t.captionLabel}
-                        className="min-w-0 flex-1 rounded-lg border border-teal-deep/15 bg-white px-2 py-1.5 text-[13px] text-ink focus:border-gold focus:outline-none"
+                        className="min-w-0 flex-1 rounded-lg border border-lavender/60 bg-white px-2 py-1.5 text-[13px] text-ink focus:border-orchid focus:outline-none"
                       />
                       <button
                         type="button"
@@ -621,8 +621,8 @@ export default function ServicesManager() {
                         title={t.featuredShot}
                         className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-base transition-all ${
                           g.featured === true
-                            ? "border-gold bg-gold text-ink"
-                            : "border-gold/50 text-gold/50 hover:border-gold hover:text-gold"
+                            ? "border-plum bg-plum text-white"
+                            : "border-lavender/50 text-orchid/50 hover:border-lavender hover:text-orchid"
                         }`}
                       >
                         <span aria-hidden="true">★</span>
@@ -633,7 +633,7 @@ export default function ServicesManager() {
                         disabled={busy === `${i}-shot-${j}`}
                         aria-label={t.replaceImage}
                         title={t.replaceImage}
-                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-teal-deep/20 text-base text-teal-bright transition-colors hover:border-gold disabled:opacity-60"
+                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-plum-deep/20 text-base text-orchid transition-colors hover:border-lavender disabled:opacity-60"
                       >
                         <span aria-hidden="true">⤒</span>
                       </button>
@@ -661,7 +661,7 @@ export default function ServicesManager() {
                         e.target.value = "";
                       }}
                     />
-                    <span className={`px-2 pb-1 text-xs font-semibold ${(g.caption || "").trim().split(/\s+/).filter(Boolean).length > 4 ? "text-plum" : "text-ink/50"}`}>
+                    <span className={`px-2 pb-1 text-xs font-semibold ${(g.caption || "").trim().split(/\s+/).filter(Boolean).length > 4 ? "text-plum" : "text-ink/60"}`}>
                       {(g.caption || "").trim().split(/\s+/).filter(Boolean).length}/4 {t.captionWords}                    </span>
                   </span>
                 ))}
@@ -671,7 +671,7 @@ export default function ServicesManager() {
                 <button
                   type="button"
                   onClick={() => addToList(i, "gallery", { src: "/random.jpg", caption: "", featured: false })}
-                  className="flex min-h-[120px] items-center justify-center rounded-xl border border-dashed border-gold/60 text-3xl text-gold transition-colors hover:border-gold hover:bg-gold/5"
+                  className="flex min-h-[120px] items-center justify-center rounded-xl border border-dashed border-lavender/60 text-3xl text-orchid transition-colors hover:border-lavender hover:bg-lavender/5"
                   aria-label={t.addShot}
                 >
                   <span aria-hidden="true">+</span>
@@ -684,12 +684,12 @@ export default function ServicesManager() {
               <p className="-mt-1 mb-2 text-[13px] text-ink/60">{t.clientNote}</p>
               <span className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {(s.clients || []).map((g, j) => (
-                  <span key={`c${j}`} className="relative overflow-hidden rounded-xl border border-gold/40 bg-sand/40">
+                  <span key={`c${j}`} className="relative overflow-hidden rounded-xl border border-lavender/40 bg-mist/40">
                     {g.src ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={mediaImage(g.src, base)} alt="" aria-hidden="true" className="aspect-square h-auto w-full object-cover" />
                     ) : (
-                      <span aria-hidden="true" className="block aspect-square w-full bg-sand/40" />
+                      <span aria-hidden="true" className="block aspect-square w-full bg-mist/40" />
                     )}
                     <span className="flex items-center gap-1 p-2">
                       <input
@@ -698,7 +698,7 @@ export default function ServicesManager() {
                         onChange={(e) => patchClient(i, j, { caption: e.target.value })}
                         suppressHydrationWarning
                         aria-label={t.captionLabel}
-                        className="min-w-0 flex-1 rounded-lg border border-teal-deep/15 bg-white px-2 py-1.5 text-[13px] text-ink focus:border-gold focus:outline-none"
+                        className="min-w-0 flex-1 rounded-lg border border-lavender/60 bg-white px-2 py-1.5 text-[13px] text-ink focus:border-orchid focus:outline-none"
                       />
                       <button
                         type="button"
@@ -706,7 +706,7 @@ export default function ServicesManager() {
                         disabled={busy === `${i}-clientshot-${j}`}
                         aria-label={t.replaceImage}
                         title={t.replaceImage}
-                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-teal-deep/20 text-base text-teal-bright transition-colors hover:border-gold disabled:opacity-60"
+                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-plum-deep/20 text-base text-orchid transition-colors hover:border-lavender disabled:opacity-60"
                       >
                         <span aria-hidden="true">⤒</span>
                       </button>
@@ -734,7 +734,7 @@ export default function ServicesManager() {
                         e.target.value = "";
                       }}
                     />
-                    <span className={`px-2 pb-1 text-xs font-semibold ${(g.caption || "").trim().split(/\s+/).filter(Boolean).length > 4 ? "text-plum" : "text-ink/50"}`}>
+                    <span className={`px-2 pb-1 text-xs font-semibold ${(g.caption || "").trim().split(/\s+/).filter(Boolean).length > 4 ? "text-plum" : "text-ink/60"}`}>
                       {(g.caption || "").trim().split(/\s+/).filter(Boolean).length}/4 {t.captionWords}
                     </span>
                     <textarea
@@ -745,7 +745,7 @@ export default function ServicesManager() {
                       suppressHydrationWarning
                       aria-label={t.clientDescLabel}
                       spellCheck="false"
-                      className="mt-0.5 block w-full resize-none rounded-lg border border-teal-deep/15 bg-white px-2 py-1.5 text-[13px] leading-snug text-ink focus:border-gold focus:outline-none"
+                      className="mt-0.5 block w-full resize-none rounded-lg border border-lavender/60 bg-white px-2 py-1.5 text-[13px] leading-snug text-ink focus:border-orchid focus:outline-none"
                     />
                   </span>
                 ))}
@@ -755,7 +755,7 @@ export default function ServicesManager() {
                   <button
                     type="button"
                     onClick={() => addToList(i, "clients", { src: "/random.jpg", caption: "" })}
-                    className="flex min-h-[120px] items-center justify-center rounded-xl border border-dashed border-gold/60 text-3xl text-gold transition-colors hover:border-gold hover:bg-gold/5"
+                    className="flex min-h-[120px] items-center justify-center rounded-xl border border-dashed border-lavender/60 text-3xl text-orchid transition-colors hover:border-lavender hover:bg-lavender/5"
                     aria-label={t.addShot}
                   >
                     <span aria-hidden="true">+</span>
@@ -769,7 +769,7 @@ export default function ServicesManager() {
                 type="button"
                 onClick={() => save()}
                 disabled={saving}
-                className="rounded-full bg-gold px-6 py-2.5 text-sm font-bold text-ink transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+                className="rounded-full bg-plum px-6 py-2.5 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60"
               >
                 {t.save}
               </button>
@@ -785,13 +785,13 @@ export default function ServicesManager() {
         </div>
 
         {confirmIdx === i ? (
-          <div role="alertdialog" aria-modal="true" aria-label={t.delTitle} className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/70 p-4">
+          <div role="alertdialog" aria-modal="true" aria-label={t.delTitle} className="fixed inset-0 z-[80] flex items-center justify-center bg-plum-deep/70 p-4">
             <div
               aria-hidden="true"
               className="absolute inset-0"
               onClick={() => !wiping && setConfirmIdx(null)}
             />
-            <div className="relative w-full max-w-md rounded-3xl border-2 border-gold bg-ivory p-6 text-center shadow-[0_40px_90px_-20px_rgba(0,0,0,0.6)] sm:p-8">
+            <div className="relative w-full max-w-md rounded-3xl border-2 border-lavender bg-paper p-6 text-center shadow-[0_40px_90px_-20px_rgba(0,0,0,0.6)] sm:p-8">
               <span aria-hidden="true" className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-plum text-3xl text-white">
                 !
               </span>
@@ -809,8 +809,8 @@ export default function ServicesManager() {
                   type="button"
                   onClick={() => wipeService(i)}
                   disabled={wiping}
-                  style={{ backgroundColor: "#5B2A4B", color: "#ffffff" }}
-                  className="w-full rounded-full px-6 py-3.5 text-base font-bold transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-10px_rgba(91,42,75,0.7)] disabled:opacity-60"
+                  style={{ backgroundColor: "#330B45", color: "#ffffff" }}
+                  className="w-full rounded-full px-6 py-3.5 text-base font-bold transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-10px_rgba(74,21,95,0.7)] disabled:opacity-60"
                 >
                   {wiping ? t.deleting || "Deleting…" : t.delConfirm || "Yes, delete everything"}
                 </button>
@@ -818,8 +818,8 @@ export default function ServicesManager() {
                   type="button"
                   onClick={() => setConfirmIdx(null)}
                   disabled={wiping}
-                  style={{ backgroundColor: "#ffffff", color: "#16302F" }}
-                  className="w-full rounded-full border-2 border-teal-deep/30 px-6 py-3 text-base font-bold transition-all hover:-translate-y-0.5 hover:border-teal-deep disabled:opacity-60"
+                  style={{ backgroundColor: "#ffffff", color: "#2B1436" }}
+                  className="w-full rounded-full border-2 border-plum-deep/30 px-6 py-3 text-base font-bold transition-all hover:-translate-y-0.5 hover:border-plum-deep disabled:opacity-60"
                 >
                   {t.delCancel || "Keep it"}
                 </button>
@@ -844,16 +844,16 @@ export default function ServicesManager() {
                 type="button"
                 onClick={() => setSelected(i)}
                 aria-label={`${s.title}`}
-                className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-gold/50 bg-white text-left transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_20px_44px_-18px_rgba(11,59,60,0.45)]"
+                className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-lavender/50 bg-white text-left transition-all duration-300 hover:-translate-y-1 hover:border-lavender hover:shadow-[0_20px_44px_-18px_rgba(51,11,69,0.45)]"
               >
-                <span className="relative block aspect-[16/10] overflow-hidden bg-sand/50">
+                <span className="relative block aspect-[16/10] overflow-hidden bg-mist/50">
                   {s.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={mediaImage(s.image, base)} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                   ) : null}
-                  <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/40 to-transparent" />
+                  <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-plum-deep/40 to-transparent" />
                   {work ? (
-                    <span className="absolute right-3 top-3 rounded-full bg-black/50 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-gold-soft backdrop-blur-sm">
+                    <span className="absolute right-3 top-3 rounded-full bg-plum-deep/50 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-lavender-soft backdrop-blur-sm">
                       {t.workBadge} · {work}
                     </span>
                   ) : null}
@@ -872,9 +872,9 @@ export default function ServicesManager() {
           <button
             type="button"
             onClick={addService}
-            className="flex h-full min-h-[220px] w-full flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-gold/70 text-plum transition-all hover:-translate-y-1 hover:border-gold hover:bg-gold/5"
+            className="flex h-full min-h-[220px] w-full flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-lavender/70 text-plum transition-all hover:-translate-y-1 hover:border-lavender hover:bg-lavender/5"
           >
-            <span aria-hidden="true" className="font-tagline text-5xl font-bold leading-none text-gold">+</span>
+            <span aria-hidden="true" className="font-tagline text-5xl font-bold leading-none text-orchid">+</span>
             <span className="text-base font-bold">{t.add}</span>
           </button>
         </li>
@@ -884,7 +884,7 @@ export default function ServicesManager() {
           type="button"
           onClick={() => save()}
           disabled={saving}
-          className="rounded-full bg-gold px-6 py-2.5 text-sm font-bold text-ink transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+          className="rounded-full bg-plum px-6 py-2.5 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60"
         >
           {t.save}
         </button>

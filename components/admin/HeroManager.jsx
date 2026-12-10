@@ -87,7 +87,7 @@ export default function HeroManager() {
       <p className="max-w-2xl text-sm leading-relaxed text-ink/70">{site.dashboard.heroHint}</p>
       <p className="mt-1 text-[13px] text-ink/60">{m.webpNote}</p>
 
-      <div className="mt-4 max-w-2xl rounded-2xl border border-gold/40 bg-white p-4">
+      <div className="mt-4 max-w-2xl rounded-2xl border border-lavender/40 bg-white p-4">
         <p className="mb-1.5 text-sm font-bold text-ink">{m.noteLabel}</p>
         <p className="mb-2 text-[13px] text-ink/60">{m.noteHint}</p>
         <input
@@ -98,7 +98,7 @@ export default function HeroManager() {
           spellCheck="false"
           aria-label={m.noteLabel}
           placeholder={m.notePlaceholder}
-          className="w-full rounded-xl border border-teal-mid/30 bg-white px-4 py-2.5 text-[15px] text-ink focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/40"
+          className="w-full rounded-xl border border-plum/30 bg-white px-4 py-2.5 text-[15px] text-ink focus:border-orchid focus:outline-none focus:ring-2 focus:ring-orchid/40"
         />
       </div>
 
@@ -106,15 +106,15 @@ export default function HeroManager() {
         {slides.map((s, i) => (
           <li
             key={`${s.src}-${i}`}
-            className="group overflow-hidden rounded-2xl border border-gold/50 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_20px_44px_-18px_rgba(11,59,60,0.45)]"
+            className="group overflow-hidden rounded-2xl border border-lavender/50 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-lavender hover:shadow-[0_20px_44px_-18px_rgba(51,11,69,0.45)]"
           >
-            <span className="relative block aspect-[16/10] overflow-hidden bg-sand/50">
+            <span className="relative block aspect-[16/10] overflow-hidden bg-mist/50">
               {s.src ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={mediaImage(s.src, base)} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
               ) : null}
-              <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/50 to-transparent" />
-              <span aria-hidden="true" className="absolute left-3 top-3 rounded-full bg-black/50 px-2.5 py-1 font-tagline text-lg font-bold leading-none text-ivory backdrop-blur-sm">
+              <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-plum-deep/50 to-transparent" />
+              <span aria-hidden="true" className="absolute left-3 top-3 rounded-full bg-plum-deep/50 px-2.5 py-1 font-tagline text-lg font-bold leading-none text-white backdrop-blur-sm">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="absolute inset-x-0 bottom-0 p-3">
@@ -124,7 +124,7 @@ export default function HeroManager() {
                   suppressHydrationWarning
                   aria-label={m.alt}
                   placeholder={m.alt}
-                  className="w-full rounded-xl border border-ivory/40 bg-black/45 px-3 py-2 text-sm font-medium text-ivory backdrop-blur-sm placeholder:text-ivory/60 focus:border-gold focus:outline-none"
+                  className="w-full rounded-xl border border-white/40 bg-plum-deep/45 px-3 py-2 text-sm font-medium text-white backdrop-blur-sm placeholder:text-white/60 focus:border-orchid focus:outline-none"
                 />
               </span>
             </span>
@@ -133,7 +133,7 @@ export default function HeroManager() {
                 type="button"
                 disabled={busyIdx === i}
                 onClick={() => fileRefs.current[i]?.click()}
-                className="flex-1 rounded-full bg-teal-deep px-4 py-2.5 text-sm font-bold text-ivory transition-all hover:-translate-y-0.5 disabled:opacity-60"
+                className="flex-1 rounded-full bg-plum-deep px-4 py-2.5 text-sm font-bold text-white transition-all hover:-translate-y-0.5 disabled:opacity-60"
               >
                 {busyIdx === i ? m.uploading : m.replace}
               </button>
@@ -167,9 +167,9 @@ export default function HeroManager() {
           <button
             type="button"
             onClick={() => setSlides((ss) => [...ss, { src: "/random.jpg", alt: "" }])}
-            className="flex h-full min-h-[260px] w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-gold/60 text-plum transition-all hover:-translate-y-1 hover:border-gold hover:bg-gold/5"
+            className="flex h-full min-h-[260px] w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-lavender/60 text-plum transition-all hover:-translate-y-1 hover:border-lavender hover:bg-lavender/5"
           >
-            <span aria-hidden="true" className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-gold font-tagline text-3xl font-bold leading-none text-ink">
+            <span aria-hidden="true" className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-plum font-tagline text-3xl font-bold leading-none text-white">
               +
             </span>
             <span className="text-base font-bold">{m.add}</span>
@@ -180,7 +180,7 @@ export default function HeroManager() {
         type="button"
         onClick={save}
         disabled={saving}
-        className="mt-4 rounded-full bg-gold px-8 py-3 text-base font-bold text-ink shadow-[0_10px_30px_-10px_rgba(212,167,60,0.9)] transition-all hover:-translate-y-0.5 disabled:opacity-60"
+        className="mt-4 rounded-full bg-plum px-8 py-3 text-base font-bold text-white shadow-[0_10px_30px_-10px_rgba(74,21,95,0.9)] transition-all hover:-translate-y-0.5 disabled:opacity-60"
       >
         {m.save}
       </button>

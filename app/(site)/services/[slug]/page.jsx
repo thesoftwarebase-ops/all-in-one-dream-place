@@ -48,18 +48,18 @@ export default async function ServiceDetailPage({ params }) {
 
   return (
     <>
-      <div className="bg-ivory pb-12 pt-24 sm:pb-16 sm:pt-32">
+      <div className="bg-paper pb-12 pt-24 sm:pb-16 sm:pt-32">
         <article className="mx-auto max-w-6xl px-4 sm:px-6">
           <nav aria-label={site.a11y.breadcrumb}>
             <p className="text-sm font-medium text-ink/60">
-              <Link href={site.homeHref} className="rounded transition-colors hover:text-teal-bright">
+              <Link href={site.homeHref} className="rounded transition-colors hover:text-orchid">
                 {site.servicesPage.breadcrumbHome}
               </Link>
-              <span aria-hidden="true" className="mx-2 text-gold">/</span>
-              <Link href={site.servicesPage.href} className="rounded transition-colors hover:text-teal-bright">
+              <span aria-hidden="true" className="mx-2 text-orchid">/</span>
+              <Link href={site.servicesPage.href} className="rounded transition-colors hover:text-orchid">
                 {site.sections.services.heading}
               </Link>
-              <span aria-hidden="true" className="mx-2 text-gold">/</span>
+              <span aria-hidden="true" className="mx-2 text-orchid">/</span>
               <span aria-current="page" className="text-ink/80">{s.title}</span>
             </p>
           </nav>
@@ -84,8 +84,8 @@ export default async function ServiceDetailPage({ params }) {
             </section>
           ) : null}
 
-          <section aria-labelledby="about-service-heading" className="mt-10 grid grid-cols-1 gap-6 border-t border-gold/30 pt-8 sm:mt-14 md:grid-cols-2 md:items-start md:gap-10 md:pt-10">
-            <figure className="order-2 overflow-hidden rounded-2xl border border-gold/50 bg-sand/50 shadow-[0_20px_50px_-28px_rgba(11,59,60,0.45)] md:order-1">
+          <section aria-labelledby="about-service-heading" className="mt-10 grid grid-cols-1 gap-6 border-t border-lavender/30 pt-8 sm:mt-14 md:grid-cols-2 md:items-start md:gap-10 md:pt-10">
+            <figure className="order-2 overflow-hidden rounded-2xl border border-lavender/50 bg-mist/50 shadow-[0_20px_50px_-28px_rgba(51,11,69,0.45)] md:order-1">
               <Image
                 src={mediaImage(s.image, base)}
                 alt={s.title}
@@ -97,7 +97,7 @@ export default async function ServiceDetailPage({ params }) {
             </figure>
 
             <div className="order-1 flex flex-col gap-4 md:order-2">
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-bright">
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-orchid">
                 {site.servicesPage.aboutHeading}
               </p>
               <h2 id="about-service-heading" className="font-tagline text-3xl font-bold leading-tight text-plum sm:text-4xl">
@@ -107,7 +107,7 @@ export default async function ServiceDetailPage({ params }) {
               <div className="flex flex-wrap items-center gap-2.5">
                 <Link
                   href={site.navCta.href}
-                  className="rounded-full bg-gold px-7 py-3 text-center text-[15px] font-bold text-ink shadow-[0_10px_26px_-10px_rgba(212,167,60,0.9)] transition-all hover:-translate-y-0.5"
+                  className="rounded-full bg-plum px-7 py-3 text-center text-[15px] font-bold text-white shadow-[0_10px_26px_-10px_rgba(74,21,95,0.5)] transition-all hover:-translate-y-0.5"
                 >
                   {site.navCta.label}
                 </Link>
@@ -117,7 +117,7 @@ export default async function ServiceDetailPage({ params }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${site.instagramLabel} — ${site.instagramHandle}`}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold/60 bg-white text-ink transition-all hover:-translate-y-0.5 hover:border-gold"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-lavender/60 bg-white text-plum transition-all hover:-translate-y-0.5 hover:border-orchid hover:bg-lavender/10"
                 >
                   <InstagramIcon className="h-5 w-5" />
                 </a>
@@ -126,7 +126,7 @@ export default async function ServiceDetailPage({ params }) {
           </section>
 
           {galleryShots.length ? (
-            <section aria-labelledby="service-gallery-heading" className="mt-10 border-t border-gold/30 pt-8 sm:mt-14 sm:pt-10">
+            <section aria-labelledby="service-gallery-heading" className="mt-10 border-t border-lavender/30 pt-8 sm:mt-14 sm:pt-10">
               <h2 id="service-gallery-heading" className="font-tagline text-3xl font-bold text-plum sm:text-4xl">
                 {site.servicesPage.galleryHeading}
               </h2>

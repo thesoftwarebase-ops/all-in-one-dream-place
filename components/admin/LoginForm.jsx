@@ -61,15 +61,15 @@ export default function LoginForm() {
   }
 
   const inputCls =
-    "w-full rounded-xl border border-teal-mid/30 bg-ivory/60 px-4 py-3 text-base text-ink placeholder:text-ink/40 transition-all focus:border-gold focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold/40";
+    "w-full rounded-xl border border-plum/30 bg-mist/60 px-4 py-3 text-base text-ink placeholder:text-ink/60 transition-all focus:border-orchid focus:bg-white focus:outline-none focus:ring-2 focus:ring-orchid/40";
 
   return (
     <form
       onSubmit={onSubmit}
-      className="relative w-full max-w-sm overflow-hidden rounded-3xl border border-gold/50 bg-white p-6 shadow-[0_28px_70px_-28px_rgba(11,59,60,0.45)] sm:p-8"
+      className="relative w-full max-w-sm overflow-hidden rounded-3xl border border-lavender/50 bg-white p-6 shadow-[0_28px_70px_-28px_rgba(51,11,69,0.45)] sm:p-8"
     >
-      <span aria-hidden="true" className="pointer-events-none absolute inset-2 rounded-2xl border border-gold/30" />
-      <div aria-hidden="true" className="relative mx-auto h-2 w-2 rotate-45 bg-gold" />
+      <span aria-hidden="true" className="pointer-events-none absolute inset-2 rounded-2xl border border-lavender/30" />
+      <div aria-hidden="true" className="relative mx-auto h-2 w-2 rotate-45 bg-orchid" />
       <h1 className="relative mt-4 text-center font-tagline text-4xl font-bold text-plum">
         {t.title}
       </h1>
@@ -105,7 +105,7 @@ export default function LoginForm() {
           onClick={() => setShowPassword((v) => !v)}
           aria-pressed={showPassword}
           aria-label={showPassword ? t.hidePassword : t.showPassword}
-          className="absolute right-2 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-ink/60 transition-colors hover:bg-gold/15 hover:text-ink"
+          className="absolute right-2 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-ink/60 transition-colors hover:bg-lavender/15 hover:text-ink"
         >
           {showPassword ? (
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="h-5 w-5">
@@ -123,7 +123,7 @@ export default function LoginForm() {
       <button
         type="submit"
         disabled={busy || !email.trim() || !password}
-        className="relative mt-4 w-full rounded-full bg-teal-deep px-6 py-3.5 text-base font-bold text-ivory transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+        className="relative mt-4 w-full rounded-full bg-plum-deep px-6 py-3.5 text-base font-bold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60"
       >
         {t.button}
       </button>

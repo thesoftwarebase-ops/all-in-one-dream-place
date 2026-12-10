@@ -34,17 +34,17 @@ export default function CartSheet() {
       <div
         onClick={closeCart}
         aria-hidden="true"
-        className={`absolute inset-0 bg-ink/50 backdrop-blur-[2px] transition-opacity duration-300 ${isOpen ? "opacity-100" : "opacity-0"}`}
+        className={`absolute inset-0 bg-plum-deep/50 backdrop-blur-[2px] transition-opacity duration-300 ${isOpen ? "opacity-100" : "opacity-0"}`}
       />
       <div
         role="dialog"
         aria-modal="true"
         aria-label={t.sheetTitle}
-        className={`absolute flex max-h-[82vh] flex-col bg-ivory shadow-[0_-20px_60px_-20px_rgba(11,59,60,0.5)] transition-transform duration-300 inset-x-0 bottom-0 rounded-t-3xl border-t border-gold/60 md:inset-y-0 md:bottom-auto md:left-auto md:right-0 md:h-full md:max-h-none md:w-[26rem] md:rounded-none md:border-l md:border-t-0 ${
+        className={`absolute flex max-h-[82vh] flex-col bg-paper shadow-[0_-20px_60px_-20px_rgba(51,11,69,0.5)] transition-transform duration-300 inset-x-0 bottom-0 rounded-t-3xl border-t border-lavender/60 md:inset-y-0 md:bottom-auto md:left-auto md:right-0 md:h-full md:max-h-none md:w-[26rem] md:rounded-none md:border-l md:border-t-0 ${
           isOpen ? "translate-y-0 md:translate-x-0" : "translate-y-full md:translate-y-0 md:translate-x-full"
         }`}
       >
-        <div className="flex items-center justify-between gap-3 border-b border-gold/40 px-5 py-4">
+        <div className="flex items-center justify-between gap-3 border-b border-lavender/40 px-5 py-4">
           <div>
             <p className="font-tagline text-3xl font-bold text-plum">{t.sheetTitle}</p>
             <p className="text-[13px] font-medium text-ink/60">
@@ -55,7 +55,7 @@ export default function CartSheet() {
             type="button"
             onClick={closeCart}
             aria-label={t.close}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-teal-deep/20 text-2xl leading-none text-ink transition-colors hover:border-gold hover:bg-gold/10"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-lavender text-2xl leading-none text-plum transition-colors hover:border-orchid hover:bg-lavender/15"
           >
             <span aria-hidden="true">×</span>
           </button>
@@ -68,7 +68,7 @@ export default function CartSheet() {
               <Link
                 href={site.servicesPage.href}
                 onClick={closeCart}
-                className="mt-4 inline-block rounded-full bg-teal-deep px-6 py-2.5 text-sm font-bold text-ivory transition-transform hover:-translate-y-0.5"
+                className="mt-4 inline-block rounded-full bg-plum px-6 py-2.5 text-sm font-bold text-white transition-transform hover:-translate-y-0.5"
               >
                 {t.orderEmptyCta}
               </Link>
@@ -78,8 +78,8 @@ export default function CartSheet() {
               {items.map((item) => {
                 const key = lineKey(item);
                 return (
-                  <li key={key} className="flex items-center gap-3 rounded-2xl border border-gold/40 bg-white p-2.5">
-                    <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-gold/30 bg-sand/40">
+                  <li key={key} className="flex items-center gap-3 rounded-2xl border border-lavender/40 bg-white p-2.5">
+                    <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-lavender/30 bg-mist/40">
                       {item.image ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={mediaImage(item.image, base)} alt="" aria-hidden="true" className="h-full w-full object-cover" />
@@ -90,7 +90,7 @@ export default function CartSheet() {
                         {item.kind === "subtopic" ? item.subtopicTitle : item.serviceTitle}
                       </span>
                       {item.kind === "subtopic" ? (
-                        <span className="block truncate text-[12px] font-medium text-ink/55">{item.serviceTitle}</span>
+                        <span className="block truncate text-[12px] font-medium text-ink/60">{item.serviceTitle}</span>
                       ) : null}
                     </span>
                     <button
@@ -108,15 +108,15 @@ export default function CartSheet() {
           )}
         </div>
 
-        <div className="border-t border-gold/40 px-5 py-4">
+        <div className="border-t border-lavender/40 px-5 py-4">
           <p className="mb-3 text-[12px] leading-relaxed text-ink/60">{t.sheetNote}</p>
           <Link
             href="/order"
             onClick={closeCart}
             className={`block rounded-full px-6 py-3.5 text-center text-base font-bold transition-transform hover:-translate-y-0.5 ${
               items.length
-                ? "bg-gold text-ink shadow-[0_10px_26px_-10px_rgba(212,167,60,0.9)]"
-                : "pointer-events-none bg-gold/40 text-ink/50"
+                ? "bg-plum text-white shadow-[0_10px_26px_-10px_rgba(74,21,95,0.6)]"
+                : "pointer-events-none bg-lavender/40 text-plum/50"
             }`}
             aria-disabled={!items.length}
           >

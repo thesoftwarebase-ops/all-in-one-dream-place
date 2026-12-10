@@ -48,8 +48,8 @@ export default function ShowcaseSlider({ items, variant = "page", isolate = fals
       <div
         className={
           isCard
-            ? "relative h-[400px] overflow-hidden bg-ink sm:h-[460px]"
-            : "relative h-[480px] overflow-hidden rounded-3xl border border-gold/50 bg-ink shadow-[0_30px_70px_-30px_rgba(11,59,60,0.6)] sm:h-[560px]"
+            ? "relative h-[400px] overflow-hidden bg-plum-deep sm:h-[460px]"
+            : "relative h-[480px] overflow-hidden rounded-3xl border border-lavender/50 bg-plum-deep shadow-[0_30px_70px_-30px_rgba(51,11,69,0.6)] sm:h-[560px]"
         }
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => {
@@ -96,7 +96,7 @@ export default function ShowcaseSlider({ items, variant = "page", isolate = fals
                 className={`relative h-full w-full overflow-hidden ${
                   isActive
                     ? "rounded-3xl"
-                    : "rounded-2xl border border-ivory/30 shadow-[0_18px_40px_rgba(0,0,0,0.5)]"
+                    : "rounded-2xl border border-white/30 shadow-[0_18px_40px_rgba(51,11,69,0.5)]"
                 }`}
               >
                 <Image
@@ -112,13 +112,13 @@ export default function ShowcaseSlider({ items, variant = "page", isolate = fals
                   aria-hidden="true"
                   className={`absolute inset-0 ${
                     isActive
-                      ? "bg-gradient-to-t from-black/80 via-black/25 to-black/10"
-                      : "bg-black/20"
+                      ? "bg-gradient-to-t from-plum-deep/85 via-plum-deep/35 to-plum-deep/15"
+                      : "bg-plum-deep/30"
                   }`}
                 />
                 {!isActive && !parked ? (
                   <span className="absolute inset-x-0 bottom-0 p-3">
-                    <span className="block truncate font-tagline text-xl font-bold leading-tight text-ivory">
+                    <span className="block truncate font-tagline text-xl font-bold leading-tight text-white">
                       {s.title}
                     </span>
                   </span>
@@ -131,7 +131,7 @@ export default function ShowcaseSlider({ items, variant = "page", isolate = fals
         {/* Active content */}
         <div key={`${current.image}-${active}`} className="absolute inset-x-0 bottom-0 z-30 p-6 sm:p-10">
           <p
-            className={`showcase-rise font-tagline font-bold leading-tight text-ivory ${
+            className={`showcase-rise font-tagline font-bold leading-tight text-white ${
               isCard ? "text-2xl sm:text-3xl" : "text-4xl sm:text-6xl"
             }`}
             style={{ animationDelay: "0ms" }}
@@ -139,14 +139,14 @@ export default function ShowcaseSlider({ items, variant = "page", isolate = fals
             {current.title}
           </p>
           {!isCard && current.text ? (
-            <p className="showcase-rise mt-2 max-w-md text-[15px] leading-relaxed text-ivory/85 sm:text-base" style={{ animationDelay: "80ms" }}>
+            <p className="showcase-rise mt-2 max-w-md text-[15px] leading-relaxed text-white/85 sm:text-base" style={{ animationDelay: "80ms" }}>
               {current.text}
             </p>
           ) : null}
           {current.href ? (
             <Link
               href={current.href}
-              className="showcase-rise mt-5 inline-block rounded-full bg-gold px-7 py-3 text-sm font-bold uppercase tracking-[0.12em] text-ink transition-transform hover:-translate-y-0.5"
+              className="showcase-rise mt-5 inline-block rounded-full bg-white px-7 py-3 text-sm font-bold uppercase tracking-[0.12em] text-plum transition-all hover:-translate-y-0.5 hover:bg-lavender-soft"
               style={{ animationDelay: "160ms" }}
             >
               {current.cta || site.servicesPage.exploreLabel}
@@ -161,7 +161,7 @@ export default function ShowcaseSlider({ items, variant = "page", isolate = fals
             type="button"
             onClick={() => go(-1)}
             aria-label={site.a11y.sliderPrev}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold/70 bg-black/40 text-xl text-gold-soft backdrop-blur-sm transition-all hover:scale-105 hover:bg-gold hover:text-ink active:scale-95"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-lavender/70 bg-plum-deep/50 text-xl text-lavender-soft backdrop-blur-sm transition-all hover:scale-105 hover:bg-white hover:text-plum active:scale-95"
           >
             <span aria-hidden="true">‹</span>
           </button>
@@ -169,7 +169,7 @@ export default function ShowcaseSlider({ items, variant = "page", isolate = fals
             type="button"
             onClick={() => go(1)}
             aria-label={site.a11y.sliderNext}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold/70 bg-black/40 text-xl text-gold-soft backdrop-blur-sm transition-all hover:scale-105 hover:bg-gold hover:text-ink active:scale-95"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-lavender/70 bg-plum-deep/50 text-xl text-lavender-soft backdrop-blur-sm transition-all hover:scale-105 hover:bg-white hover:text-plum active:scale-95"
           >
             <span aria-hidden="true">›</span>
           </button>

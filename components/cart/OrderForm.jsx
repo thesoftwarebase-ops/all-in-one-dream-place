@@ -10,7 +10,7 @@ import { useMediaBase } from "@/components/MediaBaseProvider";
 import { useCart } from "./CartProvider";
 
 const inputCls =
-  "w-full rounded-xl border border-teal-mid/30 bg-ivory/60 px-4 py-3 text-base text-ink shadow-[inset_0_2px_6px_rgba(11,59,60,0.06)] placeholder:text-ink/40 transition-all focus:border-gold focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold/40";
+  "w-full rounded-xl border border-plum/30 bg-mist/60 px-4 py-3 text-base text-ink shadow-[inset_0_2px_6px_rgba(51,11,69,0.06)] placeholder:text-ink/60 transition-all focus:border-orchid focus:bg-white focus:outline-none focus:ring-2 focus:ring-orchid/40";
 const labelCls = "mb-1.5 block text-sm font-bold text-ink";
 
 export default function OrderForm() {
@@ -49,19 +49,19 @@ export default function OrderForm() {
 
   if (sent) {
     return (
-      <div className="mx-auto max-w-xl rounded-3xl border border-gold/50 bg-white p-8 text-center shadow-[0_24px_60px_-28px_rgba(11,59,60,0.4)] sm:p-10">
-        <span className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-teal-deep text-gold-soft ring-2 ring-gold">
+      <div className="mx-auto max-w-xl rounded-3xl border border-lavender/50 bg-white p-8 text-center shadow-[0_24px_60px_-28px_rgba(51,11,69,0.4)] sm:p-10">
+        <span className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-plum text-white ring-2 ring-lavender/70">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" className="h-7 w-7">
             <path d="m5 12.5 4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </span>
         <p className="mt-4 font-tagline text-4xl font-bold text-plum">{t.successTitle}</p>
         <p className="mt-2 text-base leading-relaxed text-ink/80">{t.successBody}</p>
-        <p className="mt-3 rounded-xl bg-ivory px-4 py-3 text-sm leading-relaxed text-ink/65">{t.successNote}</p>
+        <p className="mt-3 rounded-xl bg-mist px-4 py-3 text-sm leading-relaxed text-ink/65">{t.successNote}</p>
         <button
           type="button"
           onClick={() => window.open(lastUrl, "_blank", "noopener,noreferrer")}
-          className="mt-6 w-full rounded-full bg-gold px-8 py-3.5 text-base font-bold text-ink shadow-[0_12px_32px_-10px_rgba(212,167,60,0.9)] transition-all hover:-translate-y-0.5 sm:w-auto"
+          className="mt-6 w-full rounded-full bg-plum px-8 py-3.5 text-base font-bold text-white shadow-[0_12px_32px_-10px_rgba(74,21,95,0.5)] transition-all hover:-translate-y-0.5 sm:w-auto"
         >
           {t.reopen}
         </button>
@@ -69,7 +69,7 @@ export default function OrderForm() {
           <button
             type="button"
             onClick={() => setSent(false)}
-            className="w-full rounded-full border border-teal-deep/25 px-6 py-2.5 text-sm font-bold text-ink transition-colors hover:border-gold sm:w-auto"
+            className="w-full rounded-full border border-lavender px-6 py-2.5 text-sm font-bold text-plum transition-colors hover:border-orchid hover:bg-lavender/10 sm:w-auto"
           >
             {t.editOrder}
           </button>
@@ -90,9 +90,9 @@ export default function OrderForm() {
 
   if (!items.length) {
     return (
-      <div className="mx-auto max-w-xl rounded-3xl border border-dashed border-gold bg-white/60 p-10 text-center">
+      <div className="mx-auto max-w-xl rounded-3xl border border-dashed border-lavender bg-white/60 p-10 text-center">
         <p className="font-tagline text-4xl font-bold text-plum">{t.orderEmpty}</p>
-        <Link href={site.servicesPage.href} className="mt-6 inline-block rounded-full bg-teal-deep px-8 py-3.5 text-base font-semibold text-ivory transition-transform hover:-translate-y-0.5">
+        <Link href={site.servicesPage.href} className="mt-6 inline-block rounded-full bg-plum px-8 py-3.5 text-base font-semibold text-white transition-transform hover:-translate-y-0.5">
           {t.orderEmptyCta}
         </Link>
       </div>
@@ -102,15 +102,15 @@ export default function OrderForm() {
   return (
     <form onSubmit={confirm} className="grid grid-cols-1 gap-6 lg:grid-cols-5">
       <section aria-label={t.orderTitle} className="lg:col-span-3">
-        <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.18em] text-ink/50">
+        <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.18em] text-ink/60">
           {items.length} {t.picks}
         </p>
         <ul className="flex flex-col gap-3">
           {items.map((item) => {
             const key = lineKey(item);
             return (
-              <li key={key} className="flex items-center gap-4 rounded-2xl border border-gold/40 bg-white p-3">
-                <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-gold/30 bg-sand/40">
+              <li key={key} className="flex items-center gap-4 rounded-2xl border border-lavender/40 bg-white p-3">
+                <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-lavender/30 bg-mist/40">
                   {item.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={mediaImage(item.image, base)} alt="" aria-hidden="true" className="h-full w-full object-cover" />
@@ -121,7 +121,7 @@ export default function OrderForm() {
                     {item.kind === "subtopic" ? item.subtopicTitle : item.serviceTitle}
                   </span>
                   {item.kind === "subtopic" ? (
-                    <span className="block truncate text-[12px] font-medium text-ink/55">{item.serviceTitle}</span>
+                    <span className="block truncate text-[12px] font-medium text-ink/60">{item.serviceTitle}</span>
                   ) : null}
                 </span>
                 <button
@@ -137,7 +137,7 @@ export default function OrderForm() {
         </ul>
       </section>
 
-      <section aria-label={t.orderIntro} className="flex flex-col gap-4 rounded-3xl border border-gold/50 bg-white p-5 lg:col-span-2 sm:p-6">
+      <section aria-label={t.orderIntro} className="flex flex-col gap-4 rounded-3xl border border-lavender/50 bg-white p-5 lg:col-span-2 sm:p-6">
         <div>
           <label htmlFor="order-name" className={labelCls}>{t.nameLabel} *</label>
           <input id="order-name" name="name" autoComplete="name" required value={values.name} onChange={onChange} suppressHydrationWarning placeholder={t.namePlaceholder} className={inputCls} />
@@ -155,14 +155,14 @@ export default function OrderForm() {
           <input id="order-location" name="location" required value={values.location} onChange={onChange} suppressHydrationWarning placeholder={t.eventLocationPlaceholder} className={inputCls} />
         </div>
         {error ? (
-          <p role="alert" className="rounded-xl border border-plum/40 bg-ivory px-4 py-3 text-sm text-plum">
+          <p role="alert" className="rounded-xl border border-orchid/50 bg-lavender-soft/60 px-4 py-3 text-sm font-medium text-plum-deep">
             {error}
           </p>
         ) : null}
-        <button type="submit" className="rounded-full bg-gold px-8 py-4 text-center text-base font-bold text-ink shadow-[0_12px_32px_-10px_rgba(212,167,60,0.9)] transition-all hover:-translate-y-0.5">
+        <button type="submit" className="rounded-full bg-plum px-8 py-4 text-center text-base font-bold text-white shadow-[0_12px_32px_-10px_rgba(74,21,95,0.5)] transition-all hover:-translate-y-0.5">
           {t.confirm}
         </button>
-        <button type="button" onClick={clear} className="rounded-full border border-plum/30 px-6 py-2.5 text-sm font-semibold text-plum transition-colors hover:border-plum">
+        <button type="button" onClick={clear} className="rounded-full border border-lavender px-6 py-2.5 text-sm font-semibold text-plum transition-colors hover:border-orchid hover:bg-lavender/10">
           {t.clear}
         </button>
       </section>

@@ -34,18 +34,18 @@ export default async function ClientDetailPage({ params }) {
 
   return (
     <>
-      <div className="bg-ivory pb-12 pt-24 sm:pb-16 sm:pt-32">
+      <div className="bg-paper pb-12 pt-24 sm:pb-16 sm:pt-32">
         <article className="mx-auto max-w-6xl px-4 sm:px-6">
           <nav aria-label={site.a11y.breadcrumb}>
             <p className="text-sm font-medium text-ink/60">
-              <Link href={site.homeHref} className="rounded transition-colors hover:text-teal-bright">
+              <Link href={site.homeHref} className="rounded transition-colors hover:text-orchid">
                 {site.servicesPage.breadcrumbHome}
               </Link>
-              <span aria-hidden="true" className="mx-2 text-gold">/</span>
-              <Link href={site.clients.href} className="rounded transition-colors hover:text-teal-bright">
+              <span aria-hidden="true" className="mx-2 text-orchid">/</span>
+              <Link href={site.clients.href} className="rounded transition-colors hover:text-orchid">
                 {site.clients.label}
               </Link>
-              <span aria-hidden="true" className="mx-2 text-gold">/</span>
+              <span aria-hidden="true" className="mx-2 text-orchid">/</span>
               <span aria-current="page" className="text-ink/80">{s.title}</span>
             </p>
           </nav>
@@ -54,7 +54,7 @@ export default async function ClientDetailPage({ params }) {
             <h1 className="max-w-3xl font-tagline text-4xl font-bold leading-tight text-plum sm:text-5xl">{s.title}</h1>
             <Link
               href={site.clients.href}
-              className="group inline-flex items-center gap-2 rounded-full border border-gold/60 px-4 py-2 text-sm font-bold text-teal-bright transition-all hover:-translate-y-0.5 hover:border-gold hover:text-teal-deep"
+              className="group inline-flex items-center gap-2 rounded-full border border-lavender/60 px-4 py-2 text-sm font-bold text-orchid transition-all hover:-translate-y-0.5 hover:border-orchid hover:text-plum-deep"
             >
               <span aria-hidden="true" className="transition-transform group-hover:-translate-x-0.5">←</span>
               {site.clients.backLabel}

@@ -7,15 +7,16 @@ import { site } from "@/data/site";
 import { mediaImage } from "@/lib/media";
 import { useMediaBase } from "@/components/MediaBaseProvider";
 import { uploadImage, adminToken, authHeaders } from "./upload";
+import { InstagramIcon } from "../ui/SocialIcons";
 
 const inputCls =
-  "w-full rounded-xl border border-teal-mid/30 bg-white px-4 py-2.5 text-[15px] text-ink focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/40";
+  "w-full rounded-xl border border-plum/30 bg-white px-4 py-2.5 text-[15px] text-ink focus:border-orchid focus:outline-none focus:ring-2 focus:ring-orchid/40";
 const miniBtn =
-  "rounded-full border border-gold/60 px-4 py-2 text-sm font-bold text-ink transition-all hover:-translate-y-0.5 hover:border-gold disabled:opacity-60";
+  "rounded-full border border-lavender/60 px-4 py-2 text-sm font-bold text-ink transition-all hover:-translate-y-0.5 hover:border-lavender disabled:opacity-60";
 const dangerBtn =
   "rounded-full border border-plum/30 px-4 py-2 text-sm font-semibold text-plum transition-colors hover:border-plum";
 const saveBtn =
-  "rounded-full bg-gold px-6 py-2.5 text-sm font-bold text-ink transition-transform hover:-translate-y-0.5 disabled:opacity-60";
+  "rounded-full bg-plum px-6 py-2.5 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60";
 
 function useContent(key) {
   const [value, setValue] = useState(null);
@@ -88,7 +89,7 @@ export function BrandManager() {
   if (loading) return <p className="mt-6 text-ink/60">{site.dashboard.loading}</p>;
   if (!value) return null;
   return (
-    <div className="mt-6 flex max-w-2xl flex-col gap-4 rounded-2xl border border-gold/50 bg-white p-5 sm:p-6">
+    <div className="mt-6 flex max-w-2xl flex-col gap-4 rounded-2xl border border-lavender/50 bg-white p-5 sm:p-6">
       <Field label={m.brandHeading}>
         <input value={value.heading || ""} onChange={(e) => setValue({ ...value, heading: e.target.value })} suppressHydrationWarning className={inputCls} />
       </Field>
@@ -104,7 +105,7 @@ export function BrandManager() {
         </Field>
       </div>
       <span>
-        <button type="button" onClick={() => save()} disabled={saving} className="rounded-full bg-gold px-6 py-2.5 text-sm font-bold text-ink transition-transform hover:-translate-y-0.5 disabled:opacity-60">
+        <button type="button" onClick={() => save()} disabled={saving} className="rounded-full bg-plum px-6 py-2.5 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60">
           {m.save}
         </button>
       </span>
@@ -138,12 +139,12 @@ export function OwnerManager() {
   if (loading) return <p className="mt-6 text-ink/60">{site.dashboard.loading}</p>;
   if (!value) return null;
   return (
-    <div className="mt-6 flex max-w-2xl flex-col gap-4 rounded-2xl border border-gold/50 bg-white p-5 sm:p-6">
+    <div className="mt-6 flex max-w-2xl flex-col gap-4 rounded-2xl border border-lavender/50 bg-white p-5 sm:p-6">
       <div>
         <p className="mb-1.5 text-sm font-bold text-ink">{m.ownerImageLabel}</p>
         <p className="mb-2 text-[13px] text-ink/60">{m.ownerImageNote}</p>
         <div className="flex items-center gap-4">
-          <span className="relative block h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-gold/40 bg-sand/40">
+          <span className="relative block h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-lavender/40 bg-mist/40">
             {value.image ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={mediaImage(value.image, base)} alt="" aria-hidden="true" className="h-full w-full object-cover" />
@@ -189,7 +190,7 @@ export function StepsManager() {
   return (
     <div className="mt-6 flex flex-col gap-5">
       {(value || []).map((s, i) => (
-        <div key={s.n + i} className="relative overflow-hidden rounded-3xl border border-gold/50 bg-white shadow-[0_18px_44px_-24px_rgba(11,59,60,0.4)]">
+        <div key={s.n + i} className="relative overflow-hidden rounded-3xl border border-lavender/50 bg-white shadow-[0_18px_44px_-24px_rgba(51,11,69,0.4)]">
           <button
             type="button"
             onClick={() => setValue(value.filter((_, k) => k !== i))}
@@ -198,8 +199,8 @@ export function StepsManager() {
           >
             <span aria-hidden="true">×</span>
           </button>
-          <div className="flex items-center gap-4 border-b border-gold/30 bg-ivory/60 px-5 py-4 sm:px-6">
-            <span aria-hidden="true" className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-teal-deep font-tagline text-xl font-bold text-gold-soft ring-2 ring-gold">
+          <div className="flex items-center gap-4 border-b border-lavender/30 bg-mist/60 px-5 py-4 sm:px-6">
+            <span aria-hidden="true" className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-plum-deep font-tagline text-xl font-bold text-lavender-soft ring-2 ring-orchid">
               {String(i + 1).padStart(2, "0")}
             </span>
             <p className="min-w-0 flex-1 truncate pr-10 font-tagline text-2xl font-bold text-ink">
@@ -223,15 +224,15 @@ export function StepsManager() {
             <Field label={m.stepPoints}>
               <span className="flex flex-col gap-2">
                 {(s.points || []).map((pt, j) => (
-                  <span key={j} className="flex items-center gap-2 rounded-xl bg-ivory/70 p-1.5 pl-3">
-                    <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" />
+                  <span key={j} className="flex items-center gap-2 rounded-xl bg-mist/60 p-1.5 pl-3">
+                    <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 bg-orchid" />
                     <input
                       value={pt}
                       onChange={(e) =>
                         set(i, { points: (s.points || []).map((x, k) => (k === j ? e.target.value : x)) })
                       }
                       suppressHydrationWarning
-                      className="w-full rounded-lg bg-transparent px-2 py-1.5 text-[15px] text-ink focus:outline-none focus:ring-2 focus:ring-gold/40"
+                      className="w-full rounded-lg bg-transparent px-2 py-1.5 text-[15px] text-ink focus:outline-none focus:ring-2 focus:ring-orchid/40"
                     />
                     <button
                       type="button"
@@ -247,9 +248,9 @@ export function StepsManager() {
                   <button
                     type="button"
                     onClick={() => set(i, { points: [...(s.points || []), ""] })}
-                    className="mt-1 inline-flex items-center gap-2 rounded-full border border-dashed border-gold/70 px-4 py-2 text-sm font-bold text-plum transition-all hover:-translate-y-0.5 hover:border-gold hover:bg-gold/10"
+                    className="mt-1 inline-flex items-center gap-2 rounded-full border border-dashed border-lavender/70 px-4 py-2 text-sm font-bold text-plum transition-all hover:-translate-y-0.5 hover:border-lavender hover:bg-lavender/10"
                   >
-                    <span aria-hidden="true" className="text-lg font-bold leading-none text-gold">+</span>
+                    <span aria-hidden="true" className="text-lg font-bold leading-none text-orchid">+</span>
                     {m.addLine}
                   </button>
                 </span>
@@ -262,7 +263,7 @@ export function StepsManager() {
                 {(s.rich || []).map((seg, j) => {
                   const styleKey = seg.b ? "bold" : seg.c || "plain";
                   return (
-                    <span key={j} className="flex items-center gap-2 rounded-xl bg-ivory/70 p-1.5 pl-3">
+                    <span key={j} className="flex items-center gap-2 rounded-xl bg-mist/60 p-1.5 pl-3">
                       <input
                         value={seg.t || ""}
                         onChange={(e) => {
@@ -270,7 +271,7 @@ export function StepsManager() {
                           set(i, { rich });
                         }}
                         suppressHydrationWarning
-                        className="w-full rounded-lg bg-transparent px-2 py-1.5 text-[15px] text-ink focus:outline-none focus:ring-2 focus:ring-gold/40"
+                        className="w-full rounded-lg bg-transparent px-2 py-1.5 text-[15px] text-ink focus:outline-none focus:ring-2 focus:ring-orchid/40"
                       />
                       <select
                         value={styleKey}
@@ -284,7 +285,7 @@ export function StepsManager() {
                           set(i, { rich });
                         }}
                         aria-label={m.richStyle}
-                        className="w-24 shrink-0 rounded-lg border border-teal-mid/30 bg-white px-2 py-2 text-sm font-bold text-ink focus:border-gold focus:outline-none"
+                        className="w-24 shrink-0 rounded-lg border border-plum/30 bg-white px-2 py-2 text-sm font-bold text-ink focus:border-orchid focus:outline-none"
                       >
                         {Object.entries(m.richStyles).map(([v, label]) => (
                           <option key={v} value={v}>
@@ -307,9 +308,9 @@ export function StepsManager() {
                   <button
                     type="button"
                     onClick={() => set(i, { rich: [...(s.rich || []), { t: "" }] })}
-                    className="mt-1 inline-flex items-center gap-2 rounded-full border border-dashed border-gold/70 px-4 py-2 text-sm font-bold text-plum transition-all hover:-translate-y-0.5 hover:border-gold hover:bg-gold/10"
+                    className="mt-1 inline-flex items-center gap-2 rounded-full border border-dashed border-lavender/70 px-4 py-2 text-sm font-bold text-plum transition-all hover:-translate-y-0.5 hover:border-lavender hover:bg-lavender/10"
                   >
-                    <span aria-hidden="true" className="text-lg font-bold leading-none text-gold">+</span>
+                    <span aria-hidden="true" className="text-lg font-bold leading-none text-orchid">+</span>
                     {m.addSegment}
                   </button>
                 </span>
@@ -322,15 +323,15 @@ export function StepsManager() {
       <button
         type="button"
         onClick={() => setValue([...(value || []), { n: "", title: "", text: "", art: "", rich: null, points: [] }])}
-        className="flex items-center justify-center gap-3 rounded-3xl border-2 border-dashed border-gold/60 bg-gold/5 px-6 py-8 transition-all hover:-translate-y-0.5 hover:border-gold hover:bg-gold/10"
+        className="flex items-center justify-center gap-3 rounded-3xl border-2 border-dashed border-lavender/60 bg-lavender/5 px-6 py-8 transition-all hover:-translate-y-0.5 hover:border-lavender hover:bg-lavender/10"
       >
-        <span aria-hidden="true" className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-gold font-tagline text-3xl font-bold leading-none text-ink shadow-[0_10px_24px_-8px_rgba(212,167,60,0.9)]">
+        <span aria-hidden="true" className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-plum font-tagline text-3xl font-bold leading-none text-white shadow-[0_10px_24px_-8px_rgba(74,21,95,0.9)]">
           +
         </span>
         <span className="font-tagline text-3xl font-bold text-plum">{m.addStep}</span>
       </button>
       <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={() => save()} disabled={saving} className="rounded-full bg-gold px-6 py-2.5 text-sm font-bold text-ink transition-transform hover:-translate-y-0.5 disabled:opacity-60">
+        <button type="button" onClick={() => save()} disabled={saving} className="rounded-full bg-plum px-6 py-2.5 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60">
           {m.save}
         </button>
       </div>
@@ -401,31 +402,31 @@ export function WorkNote({ onGoServices }) {
   }
 
   return (
-    <div className="mt-6 max-w-3xl rounded-2xl border border-gold/50 bg-white p-5 sm:p-6">
+    <div className="mt-6 max-w-3xl rounded-2xl border border-lavender/50 bg-white p-5 sm:p-6">
       <p className="text-[15px] leading-relaxed text-ink/80">{m.workNote}</p>
       {loading ? (
         <p className="mt-4 text-ink/60">{site.dashboard.loading}</p>
       ) : shots.length === 0 ? (
-        <p className="mt-4 rounded-xl bg-ivory px-4 py-3 text-center text-[15px] font-medium text-ink/70">
+        <p className="mt-4 rounded-xl bg-paper px-4 py-3 text-center text-[15px] font-medium text-ink/70">
           {m.workEmpty}
         </p>
       ) : (
         <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
           {shots.map((w, i) => (
-            <li key={`${w.slug}-${i}`} className="group relative overflow-hidden rounded-xl border border-gold/40 bg-sand/40">
+            <li key={`${w.slug}-${i}`} className="group relative overflow-hidden rounded-xl border border-lavender/40 bg-mist/40">
               {w.src ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={mediaImage(w.src, base)} alt="" aria-hidden="true" loading="lazy" className="aspect-square h-auto w-full object-cover" />
               ) : null}
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-2 pt-6">
-                <span className="block truncate text-[13px] font-bold text-ivory">{w.caption || w.service}</span>
-                <span className="block truncate text-xs text-gold-soft">{w.service}</span>
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-plum-deep/70 to-transparent p-2 pt-6">
+                <span className="block truncate text-[13px] font-bold text-white">{w.caption || w.service}</span>
+                <span className="block truncate text-xs text-lavender-soft">{w.service}</span>
               </span>
               <button
                 type="button"
                 onClick={() => unstar(i)}
                 aria-label={m.remove}
-                className="absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-gold text-base font-bold leading-none text-ink shadow transition-transform hover:scale-110"
+                className="absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-plum text-base font-bold leading-none text-white shadow transition-transform hover:scale-110"
               >
                 <span aria-hidden="true">★</span>
               </button>
@@ -433,46 +434,127 @@ export function WorkNote({ onGoServices }) {
           ))}
         </ul>
       )}
-      <button type="button" onClick={onGoServices} className="mt-5 rounded-full bg-teal-deep px-6 py-2.5 text-sm font-bold text-ivory transition-transform hover:-translate-y-0.5">
+      <button type="button" onClick={onGoServices} className="mt-5 rounded-full bg-plum-deep px-6 py-2.5 text-sm font-bold text-white transition-transform hover:-translate-y-0.5">
         {m.workCta}
       </button>
     </div>
   );
 }
 
+async function readImageSize(file) {
+  try {
+    if (typeof createImageBitmap === "function") {
+      const bitmap = await createImageBitmap(file);
+      const size = { w: bitmap.width || 1080, h: bitmap.height || 1200 };
+      bitmap.close?.();
+      return size;
+    }
+  } catch {
+    // fall through to a safe default
+  }
+  return { w: 1080, h: 1200 };
+}
+
 export function TestimonialsManager() {
   const m = site.dashboard.homeMgr;
+  const base = useMediaBase();
   const { value, setValue, loading, saving, save } = useContent("testimonials");
+  const [busyIdx, setBusyIdx] = useState(-1);
+  const fileRefs = useRef([]);
+  const items = value || [];
+  const fallbackHandle = site.instagramHandle.replace(/^@/, "");
+
+  async function replace(file, i) {
+    if (!file) return;
+    setBusyIdx(i);
+    showBusy(m.uploading);
+    try {
+      const [path, size] = await Promise.all([
+        uploadImage(file, "all-in-one-dream-place/testimonials", adminToken()),
+        readImageSize(file)
+      ]);
+      setValue((v) => (v || []).map((x, k) => (k === i ? { ...x, image: path, w: size.w, h: size.h } : x)));
+      toast.success(m.uploaded);
+    } catch (err) {
+      toast.error(err.message);
+    } finally {
+      hideBusy();
+      setBusyIdx(-1);
+    }
+  }
+
   if (loading) return <p className="mt-6 text-ink/60">{site.dashboard.loading}</p>;
   if (!value) return null;
   return (
     <div className="mt-6 flex flex-col gap-4">
-      {(value || []).map((t, i) => (
-        <div key={i} className="rounded-2xl border border-gold/50 bg-white p-5">
-          <Field label={m.quoteLabel}>
-            <textarea value={t.quote || ""} onChange={(e) => setValue(value.map((x, k) => (k === i ? { ...x, quote: e.target.value } : x)))} rows={3} suppressHydrationWarning className={`${inputCls} resize-y max-h-44 overflow-y-auto`} />
-          </Field>
-          <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Field label={m.nameLabel}>
-              <input value={t.name || ""} onChange={(e) => setValue(value.map((x, k) => (k === i ? { ...x, name: e.target.value } : x)))} suppressHydrationWarning className={inputCls} />
-            </Field>
-            <Field label={m.detailLabel}>
-              <input value={t.detail || ""} onChange={(e) => setValue(value.map((x, k) => (k === i ? { ...x, detail: e.target.value } : x)))} suppressHydrationWarning className={inputCls} />
-            </Field>
-            <Field label={m.instaLabel}>
-              <input value={t.insta || ""} onChange={(e) => setValue(value.map((x, k) => (k === i ? { ...x, insta: e.target.value } : x)))} suppressHydrationWarning className={inputCls} placeholder={m.instaPlaceholder} />
-            </Field>
+      <p className="max-w-2xl text-sm leading-relaxed text-ink/70">{m.photoNote}</p>
+      {items.map((t, i) => (
+        <div key={i} className="rounded-2xl border border-lavender/50 bg-white p-5">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+            <div className="flex flex-col items-start gap-2">
+              <p className="text-sm font-bold text-ink">{m.photoLabel}</p>
+              <span className="relative block h-44 w-32 shrink-0 overflow-hidden rounded-xl border border-lavender/40 bg-mist/40">
+                {t.image ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={mediaImage(t.image, base)} alt="" aria-hidden="true" className="h-full w-full object-cover object-top" />
+                ) : (
+                  <span className="flex h-full w-full items-center justify-center px-2 text-center text-[12px] font-semibold text-ink/50">
+                    {m.noPhoto}
+                  </span>
+                )}
+              </span>
+              <button
+                type="button"
+                disabled={busyIdx !== -1}
+                onClick={() => fileRefs.current[i]?.click()}
+                className={miniBtn}
+              >
+                {busyIdx === i ? m.uploading : t.image ? m.replaceImage : m.uploadPhoto}
+              </button>
+              <input
+                ref={(el) => {
+                  fileRefs.current[i] = el;
+                }}
+                type="file"
+                accept="image/*"
+                tabIndex={-1}
+                aria-hidden="true"
+                suppressHydrationWarning
+                className="hidden"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  e.target.value = "";
+                  replace(file, i);
+                }}
+              />
+            </div>
+            <div className="min-w-0 flex-1">
+              <Field label={m.instaLabel}>
+                <input
+                  value={t.insta || ""}
+                  onChange={(e) => setValue(items.map((x, k) => (k === i ? { ...x, insta: e.target.value } : x)))}
+                  suppressHydrationWarning
+                  className={inputCls}
+                  placeholder={m.instaPlaceholder}
+                />
+              </Field>
+              <p className="mt-1 text-[12px] text-ink/60">{m.instaHint}</p>
+              <span className="mt-2 inline-flex max-w-full items-center gap-2 rounded-full border border-lavender/50 bg-mist/50 px-3 py-1.5 text-[12px] font-semibold text-plum">
+                <InstagramIcon className="h-3.5 w-3.5 shrink-0 text-orchid" />
+                <span className="truncate">@{String(t.insta || "").replace(/^@/, "").replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/\/+$/, "") || fallbackHandle}</span>
+              </span>
+              <button type="button" onClick={() => setValue(items.filter((_, k) => k !== i))} className={`${dangerBtn} mt-4`}>
+                {m.remove}
+              </button>
+            </div>
           </div>
-          <button type="button" onClick={() => setValue(value.filter((_, k) => k !== i))} className={`${dangerBtn} mt-3`}>
-            {m.remove}
-          </button>
         </div>
       ))}
       <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={() => setValue([...(value || []), { quote: "", name: "", detail: "", insta: "" }])} className={miniBtn}>
+        <button type="button" onClick={() => setValue([...items, { image: "", insta: "", w: 1080, h: 1200 }])} className={miniBtn}>
           {m.addQuote}
         </button>
-        <button type="button" onClick={() => save()} disabled={saving} className="rounded-full bg-gold px-6 py-2.5 text-sm font-bold text-ink transition-transform hover:-translate-y-0.5 disabled:opacity-60">
+        <button type="button" onClick={() => save()} disabled={saving || busyIdx !== -1} className={saveBtn}>
           {m.save}
         </button>
       </div>
@@ -488,7 +570,7 @@ export function FaqManager() {
   return (
     <div className="mt-6 flex flex-col gap-4">
       {(value || []).map((f, i) => (
-        <div key={i} className="rounded-2xl border border-gold/50 bg-white p-5">
+        <div key={i} className="rounded-2xl border border-lavender/50 bg-white p-5">
           <Field label={m.qLabel}>
             <input value={f.q || ""} onChange={(e) => setValue(value.map((x, k) => (k === i ? { ...x, q: e.target.value } : x)))} suppressHydrationWarning className={inputCls} />
           </Field>
@@ -506,7 +588,7 @@ export function FaqManager() {
         <button type="button" onClick={() => setValue([...(value || []), { q: "", a: "" }])} className={miniBtn}>
           {m.addQa}
         </button>
-        <button type="button" onClick={() => save()} disabled={saving} className="rounded-full bg-gold px-6 py-2.5 text-sm font-bold text-ink transition-transform hover:-translate-y-0.5 disabled:opacity-60">
+        <button type="button" onClick={() => save()} disabled={saving} className="rounded-full bg-plum px-6 py-2.5 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60">
           {m.save}
         </button>
       </div>
@@ -523,12 +605,12 @@ export function ClientsManager() {
   if (loading) return <p className="mt-6 text-ink/60">{site.dashboard.loading}</p>;
   if (!value) return null;
   return (
-    <div className="mt-6 flex max-w-2xl flex-col gap-4 rounded-2xl border border-gold/50 bg-white p-5 sm:p-6">
+    <div className="mt-6 flex max-w-2xl flex-col gap-4 rounded-2xl border border-lavender/50 bg-white p-5 sm:p-6">
       <div>
         <p className="font-tagline text-3xl font-bold text-plum">{m.title}</p>
         <p className="mt-1 text-sm leading-relaxed text-ink/70">{m.intro}</p>
       </div>
-      <label className="flex items-center justify-between gap-4 rounded-xl border border-teal-mid/30 bg-white px-4 py-3">
+      <label className="flex items-center justify-between gap-4 rounded-xl border border-plum/30 bg-white px-4 py-3">
         <span>
           <span className="block text-sm font-bold text-ink">{m.visibleLabel}</span>
           <span className="block text-[13px] text-ink/60">{m.note}</span>
@@ -538,7 +620,7 @@ export function ClientsManager() {
           checked={Boolean(value.visible)}
           onChange={(e) => setValue({ ...value, visible: e.target.checked })}
           suppressHydrationWarning
-          className="h-5 w-5 shrink-0 accent-[#D4A73C]"
+          className="h-5 w-5 shrink-0 accent-[#9C5BB5]"
         />
       </label>
       <div>

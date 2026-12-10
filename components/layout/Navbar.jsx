@@ -24,7 +24,7 @@ function CartBadge({ count }) {
   return (
     <span
       key={count}
-      className="cart-pop absolute -right-1 -top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-plum px-1 text-[11px] font-bold leading-none text-ivory"
+      className="cart-pop absolute -right-1 -top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-plum px-1 text-[11px] font-bold leading-none text-white"
     >
       {count}
     </span>
@@ -82,9 +82,9 @@ export default function Navbar({ navLinks = site.nav, services: serviceList = []
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       {/* Utility strip */}
-      <div className="hidden bg-teal-deep text-ivory sm:block">
+      <div className="hidden bg-plum-deep text-white sm:block">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-2 text-[13px] font-medium leading-none tracking-wide">
-          <a href={waHref} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded text-ivory/90 transition-colors hover:text-gold-soft">
+          <a href={waHref} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded text-white/90 transition-colors hover:text-lavender-soft">
             <WhatsAppIcon />
             {site.footer.whatsappLabel} · {site.addressParts.locality}
           </a>
@@ -92,7 +92,7 @@ export default function Navbar({ navLinks = site.nav, services: serviceList = []
             href={site.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 rounded text-ivory/90 transition-colors hover:text-gold-soft"
+            className="flex items-center gap-2 rounded text-white/90 transition-colors hover:text-lavender-soft"
           >
             <InstagramIcon className="h-5 w-5" />
             {site.instagramHandle}
@@ -100,16 +100,16 @@ export default function Navbar({ navLinks = site.nav, services: serviceList = []
         </div>
       </div>
 
-      {/* Main bar — ivory, gold rules */}
+      {/* Main bar — white, lavender rules */}
       <div
-        className={`bg-ivory/95 backdrop-blur transition-shadow duration-300 ${
-          scrolled ? "shadow-[0_10px_36px_-14px_rgba(11,59,60,0.5)]" : ""
+        className={`bg-paper/95 backdrop-blur transition-shadow duration-300 ${
+          scrolled ? "shadow-[0_10px_36px_-14px_rgba(51,11,69,0.5)]" : ""
         }`}
       >
-        <div aria-hidden="true" className="h-[3px] bg-gradient-to-r from-gold/20 via-gold to-gold/20" />
+        <div aria-hidden="true" className="h-[3px] bg-gradient-to-r from-lavender/20 via-orchid to-lavender/20" />
         <nav aria-label={site.a11y.primaryNav} className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2 sm:px-6">
           <Link href={site.homeHref} className="group flex shrink-0 items-center" aria-label={`${site.name} — home`}>
-            <span className="inline-flex rounded-full shadow-[0_6px_20px_-6px_rgba(11,59,60,0.55)] ring-[3px] ring-gold ring-offset-2 ring-offset-ivory transition-transform duration-300 group-hover:scale-[1.04]">
+            <span className="inline-flex rounded-full shadow-[0_6px_20px_-6px_rgba(51,11,69,0.55)] ring-[3px] ring-gold ring-offset-2 ring-offset-paper transition-transform duration-300 group-hover:scale-[1.04]">
               <img
                 src={site.logoSm}
                 alt={site.logoAlt}
@@ -123,15 +123,15 @@ export default function Navbar({ navLinks = site.nav, services: serviceList = []
 
           <button
             type="button"
-            className="inline-flex items-center gap-2.5 rounded-full bg-teal-deep px-5 py-2.5 text-sm font-semibold text-ivory ring-1 ring-gold/60 transition-transform hover:-translate-y-0.5 md:hidden"
+            className="inline-flex items-center gap-2.5 rounded-full bg-plum-deep px-5 py-2.5 text-sm font-semibold text-white ring-1 ring-lavender/50 transition-transform hover:-translate-y-0.5 md:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen(true)}
           >
             <span aria-hidden="true" className="flex flex-col gap-1">
-              <span className="h-0.5 w-5 bg-gold-soft" />
-              <span className="h-0.5 w-5 bg-gold-soft" />
-              <span className="h-0.5 w-3.5 bg-gold-soft" />
+              <span className="h-0.5 w-5 bg-lavender-soft" />
+              <span className="h-0.5 w-5 bg-lavender-soft" />
+              <span className="h-0.5 w-3.5 bg-lavender-soft" />
             </span>
             {site.menuClosedLabel}
           </button>
@@ -145,19 +145,19 @@ export default function Navbar({ navLinks = site.nav, services: serviceList = []
                     href={l.href}
                     aria-current={isActive ? "page" : undefined}
                     className={`group relative rounded py-1 font-tagline text-2xl font-bold transition-colors ${
-                      isActive ? "text-teal-bright" : "text-ink hover:text-teal-bright"
+                      isActive ? "text-orchid" : "text-ink hover:text-orchid"
                     }`}
                   >
                     {l.label}
                     <span
                       aria-hidden="true"
-                      className={`absolute -bottom-1 left-0 h-[2px] w-full origin-left rounded bg-gold transition-transform duration-300 ${
+                      className={`absolute -bottom-1 left-0 h-[2px] w-full origin-left rounded bg-orchid transition-transform duration-300 ${
                         isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                       }`}
                     />
                     <span
                       aria-hidden="true"
-                      className="absolute -bottom-[7px] left-1/2 h-1.5 w-1.5 -translate-x-1/2 rotate-45 bg-gold transition-opacity duration-300"
+                      className="absolute -bottom-[7px] left-1/2 h-1.5 w-1.5 -translate-x-1/2 rotate-45 bg-orchid transition-opacity duration-300"
                       style={{ opacity: isActive ? 1 : 0 }}
                     />
                   </Link>
@@ -167,7 +167,7 @@ export default function Navbar({ navLinks = site.nav, services: serviceList = []
             <li className="ml-1">
               <Link
                 href={site.navCta.href}
-                className="rounded-full bg-gold px-7 py-2.5 text-[13px] font-bold uppercase tracking-[0.14em] text-ink shadow-[0_6px_18px_-6px_rgba(212,167,60,0.9)] transition-all hover:-translate-y-0.5 hover:shadow-[0_10px_26px_-6px_rgba(212,167,60,1)]"
+                className="rounded-full bg-plum px-7 py-2.5 text-[13px] font-bold uppercase tracking-[0.14em] text-white shadow-[0_6px_18px_-6px_rgba(74,21,95,0.6)] transition-all hover:-translate-y-0.5 hover:shadow-[0_10px_26px_-6px_rgba(74,21,95,0.7)]"
               >
                 {site.navCta.label}
               </Link>
@@ -177,7 +177,7 @@ export default function Navbar({ navLinks = site.nav, services: serviceList = []
                 type="button"
                 onClick={openCart}
                 aria-label={site.cart.openCart}
-                className="relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-teal-deep/25 text-ink transition-all hover:-translate-y-0.5 hover:border-gold hover:bg-gold/10"
+                className="relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-lavender text-plum transition-all hover:-translate-y-0.5 hover:border-orchid hover:bg-lavender/15"
               >
                 <CartIcon className="h-5 w-5" />
                 <CartBadge count={count} />
@@ -185,7 +185,7 @@ export default function Navbar({ navLinks = site.nav, services: serviceList = []
             </li>
           </ul>
         </nav>
-        <div aria-hidden="true" className="h-px bg-gold/50" />
+        <div aria-hidden="true" className="h-px bg-lavender/50" />
       </div>
 
       {/* Hamburger menu — 70% width panel, admin-sidebar style */}
@@ -197,38 +197,38 @@ export default function Navbar({ navLinks = site.nav, services: serviceList = []
         <div
           onClick={() => setOpen(false)}
           aria-hidden="true"
-          className={`absolute inset-0 bg-ink/50 backdrop-blur-[2px] transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}
+          className={`absolute inset-0 bg-plum-deep/50 backdrop-blur-[2px] transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}
         />
         <div
-          className={`absolute inset-y-0 left-0 flex w-[70vw] max-w-[320px] flex-col overflow-hidden rounded-r-3xl border-r border-gold/40 bg-gradient-to-b from-white/95 to-ivory shadow-[20px_0_60px_-30px_rgba(11,59,60,0.6)] transition-transform duration-300 ${
+          className={`absolute inset-y-0 left-0 flex w-[70vw] max-w-[320px] flex-col overflow-hidden rounded-r-3xl border-r border-lavender/60 bg-gradient-to-b from-white/95 to-mist shadow-[20px_0_60px_-30px_rgba(51,11,69,0.45)] transition-transform duration-300 ${
             open ? "translate-x-0" : "-translate-x-full"
           }`}
         >
-          <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-gold/20 via-gold to-gold/20" />
+          <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-lavender/20 via-orchid to-lavender/20" />
 
           <div className="flex items-start justify-between gap-3 px-4 pt-5">
             <div className="flex min-w-0 items-center gap-2.5">
-              <span className="inline-flex shrink-0 rounded-full ring-2 ring-gold ring-offset-1 ring-offset-ivory">
+              <span className="inline-flex shrink-0 rounded-full ring-2 ring-gold ring-offset-1 ring-offset-paper">
                 <img src={site.logoSm} alt={site.logoAlt} width={64} height={64} loading="eager" className="h-10 w-10 rounded-full object-cover" />
               </span>
               <div className="min-w-0 leading-tight">
                 <p className="line-clamp-2 font-tagline text-lg font-bold leading-tight text-plum">{site.name}</p>
-                <p className="mt-0.5 truncate text-[8px] font-bold uppercase tracking-[0.18em] text-ink/45">{site.navMeta}</p>
+                <p className="mt-0.5 truncate text-[8px] font-bold uppercase tracking-[0.18em] text-ink/60">{site.navMeta}</p>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label={site.menuOpenLabel}
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-teal-deep/25 text-2xl leading-none text-ink transition-colors hover:border-gold hover:bg-gold/10"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-lavender text-2xl leading-none text-plum transition-colors hover:border-orchid hover:bg-lavender/20"
             >
               <span aria-hidden="true">×</span>
             </button>
           </div>
-          <div aria-hidden="true" className="mx-4 mt-3 h-px bg-gradient-to-r from-gold/50 to-transparent" />
+          <div aria-hidden="true" className="mx-4 mt-3 h-px bg-gradient-to-r from-lavender/50 to-transparent" />
 
           <nav aria-label={site.a11y.mobileNav} data-lenis-prevent className="no-scrollbar flex-1 overflow-y-auto px-3 py-4 overscroll-contain">
-            <p className="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.22em] text-ink/40">Explore</p>
+            <p className="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.22em] text-ink/60">Explore</p>
             <ul className="flex flex-col gap-1">
               {navLinks.map((l) => {
                 if (l.href === site.servicesPage.href) {
@@ -237,12 +237,12 @@ export default function Navbar({ navLinks = site.nav, services: serviceList = []
                     <li key={l.href}>
                       <div
                         className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-[14px] font-bold transition-colors ${
-                          active ? "bg-gold/20 text-ink" : "text-ink/65"
+                          active ? "bg-lavender/30 text-plum" : "text-ink/65"
                         }`}
                       >
                         <span
                           className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
-                            active ? "bg-gold text-ink" : "bg-gold/10 text-teal-bright"
+                            active ? "bg-plum text-white" : "bg-lavender/30 text-orchid"
                           }`}
                         >
                           <MenuIcon href={l.href} />
@@ -254,20 +254,20 @@ export default function Navbar({ navLinks = site.nav, services: serviceList = []
                           className="flex flex-1 items-center justify-between gap-2 text-left"
                         >
                           {l.label}
-                          <span aria-hidden="true" className={`text-gold transition-transform duration-300 ${servicesOpen ? "rotate-90" : ""}`}>
+                          <span aria-hidden="true" className={`text-orchid transition-transform duration-300 ${servicesOpen ? "rotate-90" : ""}`}>
                             ›
                           </span>
                         </button>
                       </div>
                       <div className={`grid transition-all duration-300 ${servicesOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                         <div className="overflow-hidden">
-                          <ul className="ml-[1.45rem] flex flex-col gap-0.5 border-l border-gold/25 py-1 pl-2">
+                          <ul className="ml-[1.45rem] flex flex-col gap-0.5 border-l border-lavender/25 py-1 pl-2">
                             <li>
                               <Link
                                 href={l.href}
                                 tabIndex={open ? 0 : -1}
                                 onClick={() => setOpen(false)}
-                                className="block rounded-lg px-3 py-1.5 text-[12px] font-bold uppercase tracking-[0.12em] text-teal-bright hover:bg-gold/10"
+                                className="block rounded-lg px-3 py-1.5 text-[12px] font-bold uppercase tracking-[0.12em] text-orchid hover:bg-lavender/10"
                               >
                                 {site.servicesPage.viewAll}
                               </Link>
@@ -278,7 +278,7 @@ export default function Navbar({ navLinks = site.nav, services: serviceList = []
                                   href={serviceHref(s.slug)}
                                   tabIndex={open ? 0 : -1}
                                   onClick={() => setOpen(false)}
-                                  className="min-w-0 flex-1 truncate rounded-lg px-3 py-1.5 text-[12px] font-semibold text-ink/70 transition-colors hover:bg-gold/10 hover:text-ink"
+                                  className="min-w-0 flex-1 truncate rounded-lg px-3 py-1.5 text-[12px] font-semibold text-ink/70 transition-colors hover:bg-lavender/10 hover:text-ink"
                                 >
                                   {s.tileLabel || s.title}
                                 </Link>
@@ -304,18 +304,18 @@ export default function Navbar({ navLinks = site.nav, services: serviceList = []
                       aria-current={isActive ? "page" : undefined}
                       onClick={() => setOpen(false)}
                       className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-[14px] font-bold transition-colors ${
-                        isActive ? "bg-gold text-ink shadow-[0_10px_24px_-14px_rgba(212,167,60,0.9)]" : "text-ink/65 hover:bg-gold/10 hover:text-ink"
+                        isActive ? "bg-plum text-white shadow-[0_10px_24px_-14px_rgba(74,21,95,0.6)]" : "text-ink/65 hover:bg-lavender/15 hover:text-plum"
                       }`}
                     >
                       <span
                         className={`inline-flex h-7 w-7 items-center justify-center rounded-lg ${
-                          isActive ? "bg-ink/10 text-ink" : "bg-gold/10 text-teal-bright"
+                          isActive ? "bg-white/15 text-white" : "bg-lavender/30 text-orchid"
                         }`}
                       >
                         <MenuIcon href={l.href} />
                       </span>
                       <span className="flex-1">{l.label}</span>
-                      {isActive ? <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-ink/40" /> : null}
+                      {isActive ? <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-white/70" /> : null}
                     </Link>
                   </li>
                 );
@@ -323,12 +323,12 @@ export default function Navbar({ navLinks = site.nav, services: serviceList = []
             </ul>
           </nav>
 
-          <div className="mt-auto border-t border-gold/20 px-4 pb-6 pt-4">
+          <div className="mt-auto border-t border-lavender/30 px-4 pb-6 pt-4">
             <Link
               href={site.navCta.href}
               tabIndex={open ? 0 : -1}
               onClick={() => setOpen(false)}
-              className="block rounded-full bg-gold px-4 py-3 text-center text-[11px] font-bold uppercase tracking-[0.16em] text-ink shadow-[0_8px_22px_-10px_rgba(212,167,60,0.9)]"
+              className="block rounded-full bg-plum px-4 py-3 text-center text-[11px] font-bold uppercase tracking-[0.16em] text-white shadow-[0_8px_22px_-10px_rgba(74,21,95,0.6)]"
             >
               {site.navCta.label}
             </Link>

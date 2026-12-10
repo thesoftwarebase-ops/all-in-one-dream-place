@@ -21,16 +21,16 @@ export default async function ServicesPage() {
   const waHref = `https://wa.me/${getWaNumber()}?text=${encodeURIComponent(site.whatsappGreeting)}`;
 
   return (
-    <div className="bg-ivory pt-24 sm:pt-32">
+    <div className="bg-paper pt-24 sm:pt-32">
       {/* Compact mobile hero — products first, no dead space */}
       <section aria-labelledby="services-page-heading" className="mx-auto max-w-3xl px-4 text-center sm:px-6">
         <Reveal>
           <nav aria-label={site.a11y.breadcrumb}>
             <p className="text-sm font-medium text-ink/60">
-              <Link href={site.homeHref} className="rounded transition-colors hover:text-teal-bright">
+              <Link href={site.homeHref} className="rounded transition-colors hover:text-orchid">
                 {cta.breadcrumbHome}
               </Link>
-              <span aria-hidden="true" className="mx-2 text-gold">/</span>
+              <span aria-hidden="true" className="mx-2 text-orchid">/</span>
               <span aria-current="page" className="text-ink">{t.heading}</span>
             </p>
           </nav>
@@ -47,14 +47,14 @@ export default async function ServicesPage() {
       {/* Product grid */}
       <section aria-label={t.heading} className="mx-auto max-w-6xl px-4 pb-10 pt-6 sm:px-6 sm:pb-14 sm:pt-10">
         <div className="mb-3 flex items-center justify-between gap-3 sm:mb-6">
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-ink/50">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-ink/60">
             {services.length} {cta.countSuffix}
           </p>
           <a
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border border-gold/60 bg-white px-3.5 py-1.5 text-[12px] font-bold text-ink transition-all hover:-translate-y-0.5 hover:border-gold hover:bg-gold/10"
+            className="inline-flex items-center gap-1.5 rounded-full border border-lavender/60 bg-white px-3.5 py-1.5 text-[12px] font-bold text-plum transition-all hover:-translate-y-0.5 hover:border-orchid hover:bg-lavender/10"
           >
             <WhatsAppIcon className="h-4 w-4" />
             {cta.askUs}

@@ -5,14 +5,14 @@ import { usePathname } from "next/navigation";
 import { site } from "@/data/site";
 
 const PETALS = [
-  "#D4A73C",
-  "#14706A",
-  "#5B2A4B",
-  "#F1D78A",
-  "#D4A73C",
-  "#14706A",
-  "#e8a2b8",
-  "#F1D78A"
+  "#E6CDE9",
+  "#9C5BB5",
+  "#4A155F",
+  "#F4EAF7",
+  "#E6CDE9",
+  "#9C5BB5",
+  "#F4EAF7",
+  "#4A155F"
 ];
 
 // Full-screen brand loader. Pure CSS animation (transform/opacity only),
@@ -79,7 +79,7 @@ export default function SiteLoader() {
     <div
       role="status"
       aria-label={site.loader.note}
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-ivory transition-opacity duration-500 ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-paper transition-opacity duration-500 ${
         leaving ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
@@ -95,7 +95,7 @@ export default function SiteLoader() {
             }}
           />
         ))}
-        <span className="loader-core absolute left-1/2 top-1/2 h-7 w-7 rounded-full bg-gold shadow-[0_0_20px_rgba(212,167,60,0.8)]" />
+        <span className="loader-core absolute left-1/2 top-1/2 h-7 w-7 rounded-full bg-gold shadow-[0_0_20px_rgba(74,21,95,0.5)]" />
       </div>
 
       <p className="mt-6 px-6 text-center font-tagline text-4xl font-bold text-plum">
@@ -104,7 +104,7 @@ export default function SiteLoader() {
       <p className="mt-1 px-6 text-center font-tagline text-2xl text-ink/70">
         {site.tagline}
       </p>
-      <p className="mt-4 text-sm font-medium tracking-wide text-ink/50">
+      <p className="mt-4 text-sm font-medium tracking-wide text-ink/60">
         {site.loader.note}
         <span className="loader-dot" style={{ animationDelay: "0ms" }}>.</span>
         <span className="loader-dot" style={{ animationDelay: "200ms" }}>.</span>

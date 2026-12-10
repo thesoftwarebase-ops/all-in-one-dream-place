@@ -9,9 +9,9 @@ import { useMediaBase } from "@/components/MediaBaseProvider";
 import { uploadImage, adminToken, authHeaders } from "./upload";
 
 const inputCls =
-  "w-full rounded-xl border border-teal-mid/30 bg-white px-4 py-2.5 text-[15px] text-ink focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/40";
+  "w-full rounded-xl border border-plum/30 bg-white px-4 py-2.5 text-[15px] text-ink focus:border-orchid focus:outline-none focus:ring-2 focus:ring-orchid/40";
 const miniBtn =
-  "rounded-full border border-gold/60 px-4 py-2 text-sm font-bold text-ink transition-all hover:-translate-y-0.5 hover:border-gold disabled:opacity-60";
+  "rounded-full border border-lavender/60 px-4 py-2 text-sm font-bold text-ink transition-all hover:-translate-y-0.5 hover:border-lavender disabled:opacity-60";
 
 export default function AboutManager() {
   const base = useMediaBase();
@@ -82,7 +82,7 @@ export default function AboutManager() {
   const set = (patch) => setValue({ ...value, ...patch });
 
   return (
-    <div className="mt-6 flex max-w-2xl flex-col gap-4 rounded-2xl border border-gold/50 bg-white p-5 sm:p-6">
+    <div className="mt-6 flex max-w-2xl flex-col gap-4 rounded-2xl border border-lavender/50 bg-white p-5 sm:p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
         {value.ownerImage ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -90,7 +90,7 @@ export default function AboutManager() {
             src={mediaImage(value.ownerImage, base)}
             alt=""
             aria-hidden="true"
-            className="h-28 w-24 shrink-0 rounded-2xl border border-gold/50 object-cover object-top"
+            className="h-28 w-24 shrink-0 rounded-2xl border border-lavender/50 object-cover object-top"
           />
         ) : null}
         <div>
@@ -196,7 +196,7 @@ export default function AboutManager() {
           type="button"
           onClick={save}
           disabled={saving}
-          className="rounded-full bg-gold px-6 py-2.5 text-sm font-bold text-ink transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+          className="rounded-full bg-plum px-6 py-2.5 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60"
         >
           {m.save}
         </button>

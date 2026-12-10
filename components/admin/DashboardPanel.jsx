@@ -239,17 +239,17 @@ export default function DashboardPanel() {
     "inline-flex items-center rounded-full px-3 py-1 text-[13px] font-bold ";
   const pillTone = (s) =>
     s === "new"
-      ? "bg-gold/20 text-[#8a6a1f]"
+      ? "bg-lavender/20 text-plum"
       : s === "contacted"
-        ? "bg-teal-deep/10 text-teal-bright"
+        ? "bg-plum-deep/10 text-orchid"
         : "bg-green-100 text-green-800";
 
   const inputCls =
-    "w-full rounded-xl border border-teal-mid/30 bg-white px-4 py-3 text-base text-ink placeholder:text-ink/40 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/40";
+    "w-full rounded-xl border border-plum/30 bg-white px-4 py-3 text-base text-ink placeholder:text-ink/60 focus:border-orchid focus:outline-none focus:ring-2 focus:ring-orchid/40";
 
   if (!ready) {
     return (
-      <div className="flex min-h-svh items-center justify-center bg-ivory">
+      <div className="flex min-h-svh items-center justify-center bg-paper">
         <p className="text-ink/60">{t.loading}</p>
       </div>
     );
@@ -266,7 +266,7 @@ export default function DashboardPanel() {
           {email ? <p className="mt-1 truncate text-xs font-medium text-ink/60">{email}</p> : null}
         </div>
       </div>
-      <div aria-hidden="true" className="mt-4 h-px bg-gradient-to-r from-gold/50 to-transparent" />
+      <div aria-hidden="true" className="mt-4 h-px bg-gradient-to-r from-lavender/50 to-transparent" />
       <nav
         aria-label={t.title}
         data-lenis-prevent
@@ -275,13 +275,13 @@ export default function DashboardPanel() {
         {TABS.map((k) => (
           <Fragment key={k}>
             {k === "enquiries" ? (
-              <p className="mb-1 mt-1 px-3 text-[10px] font-bold uppercase tracking-[0.22em] text-ink/35">Workspace</p>
+              <p className="mb-1 mt-1 px-3 text-[10px] font-bold uppercase tracking-[0.22em] text-ink/60">Workspace</p>
             ) : null}
             {k === "home" ? (
-              <p className="mb-1 mt-3 px-3 text-[10px] font-bold uppercase tracking-[0.22em] text-ink/35">Site content</p>
+              <p className="mb-1 mt-3 px-3 text-[10px] font-bold uppercase tracking-[0.22em] text-ink/60">Site content</p>
             ) : null}
             {k === "settings" ? (
-              <p className="mb-1 mt-3 px-3 text-[10px] font-bold uppercase tracking-[0.22em] text-ink/35">System</p>
+              <p className="mb-1 mt-3 px-3 text-[10px] font-bold uppercase tracking-[0.22em] text-ink/60">System</p>
             ) : null}
             {k === "home" ? (
               <div>
@@ -290,27 +290,27 @@ export default function DashboardPanel() {
                   onClick={() => setHomeOpen((v) => !v)}
                   aria-expanded={homeOpen}
                   className={`relative flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-[14px] font-bold transition-colors ${
-                    tab.startsWith("home-") ? "bg-gold/20 text-ink" : "text-ink/65 hover:bg-gold/10 hover:text-ink"
+                    tab.startsWith("home-") ? "bg-lavender/30 text-plum" : "text-ink/65 hover:bg-lavender/10 hover:text-ink"
                   }`}
                 >
                   {tab.startsWith("home-") ? (
-                    <span aria-hidden="true" className="absolute left-0 top-1/2 h-6 w-[3px] -translate-y-1/2 rounded-full bg-gold" />
+                    <span aria-hidden="true" className="absolute left-0 top-1/2 h-6 w-[3px] -translate-y-1/2 rounded-full bg-orchid" />
                   ) : null}
                   <span
                     className={`inline-flex h-7 w-7 items-center justify-center rounded-lg ${
-                      tab.startsWith("home-") ? "bg-gold text-ink" : "bg-gold/10 text-teal-bright"
+                      tab.startsWith("home-") ? "bg-plum text-white" : "bg-lavender/10 text-orchid"
                     }`}
                   >
                     <TabIcon name="home" />
                   </span>
                   <span className="flex-1">{t.homeLabel}</span>
-                  <span aria-hidden="true" className={`text-gold transition-transform duration-300 ${homeOpen ? "rotate-90" : ""}`}>
+                  <span aria-hidden="true" className={`text-orchid transition-transform duration-300 ${homeOpen ? "rotate-90" : ""}`}>
                     ›
                   </span>
                 </button>
                 <div className={`grid transition-all duration-300 ${homeOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                   <div className="overflow-hidden">
-                    <div className="ml-[1.45rem] flex flex-col gap-0.5 border-l border-gold/25 py-1 pl-2">
+                    <div className="ml-[1.45rem] flex flex-col gap-0.5 border-l border-lavender/25 py-1 pl-2">
                       {site.dashboard.homeOrder.map((h) => {
                         const id = `home-${h}`;
                         const isActive = tab === id;
@@ -324,7 +324,7 @@ export default function DashboardPanel() {
                             }}
                             aria-current={isActive ? "page" : undefined}
                             className={`rounded-lg px-3 py-1.5 text-left text-[13px] font-semibold transition-colors ${
-                              isActive ? "bg-gold text-ink" : "text-ink/60 hover:bg-gold/10 hover:text-ink"
+                              isActive ? "bg-plum text-white" : "text-ink/60 hover:bg-lavender/10 hover:text-ink"
                             }`}
                           >
                             {t.homeTabs[h]}
@@ -345,22 +345,22 @@ export default function DashboardPanel() {
                 aria-current={tab === k ? "page" : undefined}
                 className={`relative flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-[14px] font-bold transition-colors ${
                   tab === k
-                    ? "bg-gold text-ink shadow-[0_10px_24px_-14px_rgba(212,167,60,0.9)]"
-                    : "text-ink/65 hover:bg-gold/10 hover:text-ink"
+                    ? "bg-plum text-white shadow-[0_10px_24px_-14px_rgba(74,21,95,0.6)]"
+                    : "text-ink/65 hover:bg-lavender/10 hover:text-ink"
                 }`}
               >
                 {tab === k ? (
-                  <span aria-hidden="true" className="absolute left-0 top-1/2 h-6 w-[3px] -translate-y-1/2 rounded-full bg-plum/70" />
+                  <span aria-hidden="true" className="absolute left-0 top-1/2 h-6 w-[3px] -translate-y-1/2 rounded-full bg-lavender" />
                 ) : null}
                 <span
                   className={`inline-flex h-7 w-7 items-center justify-center rounded-lg ${
-                    tab === k ? "bg-ink/10 text-ink" : "bg-gold/10 text-teal-bright"
+                    tab === k ? "bg-white/15 text-white" : "bg-lavender/10 text-orchid"
                   }`}
                 >
                   <TabIcon name={k} />
                 </span>
                 <span className="flex-1 truncate">{t.tabs[k]}</span>
-                {tab === k ? <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-ink/40" /> : null}
+                {tab === k ? <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-white/70" /> : null}
               </button>
             )}
           </Fragment>
@@ -368,9 +368,9 @@ export default function DashboardPanel() {
       </nav>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-[6.4rem] h-8 bg-gradient-to-t from-ivory to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-[6.4rem] h-8 bg-gradient-to-t from-white to-transparent"
       />
-      <div className="mt-auto border-t border-gold/20 pt-3">
+      <div className="mt-auto border-t border-lavender/20 pt-3">
         <button
           type="button"
           onClick={logout}
@@ -380,7 +380,7 @@ export default function DashboardPanel() {
         </button>
         <Link
           href={site.homeHref}
-          className="group mt-1.5 flex items-center justify-center gap-2 rounded-xl bg-teal-deep px-4 py-2.5 text-center text-[13px] font-bold text-ivory transition-all hover:-translate-y-0.5"
+          className="group mt-1.5 flex items-center justify-center gap-2 rounded-xl bg-plum-deep px-4 py-2.5 text-center text-[13px] font-bold text-white transition-all hover:-translate-y-0.5"
         >
           {t.viewLive}
           <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
@@ -390,20 +390,20 @@ export default function DashboardPanel() {
   );
 
   return (
-    <div className="relative min-h-svh overflow-clip bg-ivory lg:pl-64">
+    <div className="relative min-h-svh overflow-clip bg-paper lg:pl-64">
       <img src={site.flower} alt="" aria-hidden="true" draggable={false} loading="lazy" className="pointer-events-none fixed left-0 top-0 z-0 h-auto w-40 rotate-180 select-none opacity-40 [mask-image:radial-gradient(farthest-side_at_0%_0%,black_55%,transparent)] sm:w-56" />
       <img src={site.flower} alt="" aria-hidden="true" draggable={false} loading="lazy" className="pointer-events-none fixed right-0 top-0 z-0 h-auto w-40 -rotate-90 select-none opacity-40 [mask-image:radial-gradient(farthest-side_at_100%_0%,black_55%,transparent)] sm:w-56" />
       <img src={site.flower} alt="" aria-hidden="true" draggable={false} loading="lazy" className="pointer-events-none fixed bottom-0 left-0 z-0 h-auto w-40 rotate-90 select-none opacity-40 [mask-image:radial-gradient(farthest-side_at_0%_100%,black_55%,transparent)] sm:w-56" />
       <img src={site.flower} alt="" aria-hidden="true" draggable={false} loading="lazy" className="pointer-events-none fixed bottom-0 right-0 z-0 h-auto w-40 select-none opacity-40 [mask-image:radial-gradient(farthest-side_at_100%_100%,black_55%,transparent)] sm:w-56" />
 
       {/* Sidebar — desktop */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col overflow-hidden border-r border-gold/40 bg-gradient-to-b from-white/95 to-ivory/85 px-4 py-5 shadow-[10px_0_40px_-30px_rgba(11,59,60,0.45)] backdrop-blur lg:flex">
-        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-gold/20 via-gold to-gold/20" />
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col overflow-hidden border-r border-lavender/40 bg-gradient-to-b from-white/95 to-white/85 px-4 py-5 shadow-[10px_0_40px_-30px_rgba(51,11,69,0.45)] backdrop-blur lg:flex">
+        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-lavender/20 via-orchid to-lavender/20" />
         {nav}
       </aside>
 
       {/* Top bar + drawer — mobile */}
-      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-gold/40 bg-ivory/95 px-4 py-3 backdrop-blur lg:hidden">
+      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-lavender/40 bg-paper/95 px-4 py-3 backdrop-blur lg:hidden">
         <p className="font-tagline text-2xl font-bold text-plum">{t.title}</p>
         <button
           type="button"
@@ -411,12 +411,12 @@ export default function DashboardPanel() {
           aria-label={site.menuClosedLabel}
           aria-expanded={drawer}
           aria-controls="dash-drawer"
-          className="inline-flex items-center gap-2 rounded-full bg-teal-deep px-5 py-2.5 text-sm font-bold text-ivory"
+          className="inline-flex items-center gap-2 rounded-full bg-plum-deep px-5 py-2.5 text-sm font-bold text-white"
         >
           <span aria-hidden="true" className="flex flex-col gap-1">
-            <span className="h-0.5 w-5 bg-gold-soft" />
-            <span className="h-0.5 w-5 bg-gold-soft" />
-            <span className="h-0.5 w-3.5 bg-gold-soft" />
+            <span className="h-0.5 w-5 bg-lavender-soft" />
+            <span className="h-0.5 w-5 bg-lavender-soft" />
+            <span className="h-0.5 w-3.5 bg-lavender-soft" />
           </span>
           {site.menuClosedLabel}
         </button>
@@ -428,13 +428,13 @@ export default function DashboardPanel() {
           drawer ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >
-        <div aria-hidden="true" className="absolute inset-0 bg-ink/50" onClick={() => setDrawer(false)} />
-        <div className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-ivory px-5 py-6 shadow-2xl">
+        <div aria-hidden="true" className="absolute inset-0 bg-plum-deep/50" onClick={() => setDrawer(false)} />
+        <div className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-paper px-5 py-6 shadow-2xl">
           <button
             type="button"
             onClick={() => setDrawer(false)}
             aria-label={t.logout}
-            className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold/60 text-2xl leading-none text-plum"
+            className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-lavender/60 text-2xl leading-none text-plum"
           >
             <span aria-hidden="true">×</span>
           </button>
@@ -452,7 +452,7 @@ export default function DashboardPanel() {
             {loading ? (
               <p className="mt-6 text-ink/60">{t.loading}</p>
             ) : rows.length === 0 ? (
-              <p className="mt-6 rounded-2xl border border-gold/40 bg-white p-6 text-center text-ink/70">
+              <p className="mt-6 rounded-2xl border border-lavender/40 bg-white p-6 text-center text-ink/70">
                 {t.empty}
               </p>
             ) : (
@@ -460,34 +460,34 @@ export default function DashboardPanel() {
                 {rows.map((r) => {
                   const next = ORDER[(ORDER.indexOf(r.status) + 1) % ORDER.length];
                   return (
-                    <li key={r.id} className="rounded-2xl border border-gold/50 bg-white p-5">
+                    <li key={r.id} className="rounded-2xl border border-lavender/50 bg-white p-5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <p className="font-tagline text-2xl font-bold text-ink">{r.name}</p>
                         <span className={pill + pillTone(r.status)}>{t.status[r.status] || r.status}</span>
                       </div>
                       <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-1 text-[15px] text-ink/80 sm:grid-cols-2">
-                        <div><dt className="sr-only">{site.form.phoneLabel}</dt><dd><a className="font-semibold text-teal-bright" href={`tel:${r.phone}`}>{r.phone}</a></dd></div>
+                        <div><dt className="sr-only">{site.form.phoneLabel}</dt><dd><a className="font-semibold text-orchid" href={`tel:${r.phone}`}>{r.phone}</a></dd></div>
                         <div><dt className="sr-only">{site.form.dateLabel}</dt><dd>{r.date}</dd></div>
                         <div><dt className="sr-only">{site.form.locationLabel}</dt><dd>{r.location}</dd></div>
                         <div><dt className="sr-only">{site.form.functionLabel}</dt><dd>{r.functionType}</dd></div>
                         {r.budget ? <div><dt className="sr-only">{site.form.budgetLabel}</dt><dd>{r.budget}</dd></div> : null}
                         {r.createdAt ? <div><dt className="sr-only">{t.received}</dt><dd className="text-ink/60">{new Date(r.createdAt).toLocaleString()}</dd></div> : null}
                       </dl>
-                      <p className="mt-3 rounded-xl bg-ivory px-4 py-3 text-[15px] leading-relaxed text-ink/85">
+                      <p className="mt-3 rounded-xl bg-mist px-4 py-3 text-[15px] leading-relaxed text-ink/85">
                         {r.requirement}
                       </p>
                       <div className="mt-4 flex flex-wrap gap-2">
                         <button
                           type="button"
                           onClick={() => advance(r)}
-                          className="rounded-full bg-gold px-5 py-2 text-sm font-bold text-ink transition-transform hover:-translate-y-0.5"
+                          className="rounded-full bg-plum px-5 py-2 text-sm font-bold text-white transition-transform hover:-translate-y-0.5"
                         >
                           {t.next} {t.status[next]}
                         </button>
                         <button
                           type="button"
                           onClick={() => remove(r)}
-                          className="rounded-full border border-plum/30 px-5 py-2 text-sm font-semibold text-plum transition-colors hover:border-plum"
+                          className="rounded-full border border-lavender px-5 py-2 text-sm font-semibold text-plum transition-colors hover:border-orchid hover:bg-lavender/10"
                         >
                           {t.remove}
                         </button>
@@ -523,11 +523,11 @@ export default function DashboardPanel() {
         ) : tab === "settings" ? (
           <SettingsManager />
         ) : (
-          <form onSubmit={saveAccount} className="max-w-md rounded-2xl border border-gold/50 bg-white p-6">
+          <form onSubmit={saveAccount} className="max-w-md rounded-2xl border border-lavender/50 bg-white p-6">
             <p className="font-tagline text-3xl font-bold text-plum">{t.accountTitle}</p>
             <p className="mt-1 text-sm text-ink/70">{t.accountIntro}</p>
             {email ? (
-              <p className="mt-3 rounded-xl bg-ivory px-4 py-2.5 text-sm font-bold text-teal-bright">
+              <p className="mt-3 rounded-xl bg-paper px-4 py-2.5 text-sm font-bold text-orchid">
                 {email}
               </p>
             ) : null}
@@ -570,7 +570,7 @@ export default function DashboardPanel() {
             />
             <button
               type="submit"
-              className="mt-5 w-full rounded-full bg-teal-deep px-6 py-3 text-base font-bold text-ivory transition-transform hover:-translate-y-0.5"
+              className="mt-5 w-full rounded-full bg-plum-deep px-6 py-3 text-base font-bold text-white transition-transform hover:-translate-y-0.5"
             >
               {t.save}
             </button>

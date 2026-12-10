@@ -31,8 +31,8 @@ export default function AddToCartButton({ item, compact = false, className = "" 
         onClick={handle}
         className={`group/add relative inline-flex h-8 w-full items-center justify-center gap-1 whitespace-nowrap rounded-full border text-[10px] font-semibold transition-colors duration-200 active:scale-[0.98] ${
           added
-            ? "border-teal-deep bg-teal-deep text-ivory"
-            : "border-teal-deep/25 bg-white text-ink hover:border-gold hover:bg-gold/5"
+            ? "border-plum bg-plum text-white"
+            : "border-lavender bg-white text-plum hover:border-orchid hover:bg-lavender/10"
         } ${className}`}
       >
         <span key={added ? "on" : "off"} className="cart-pop inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center">
@@ -59,8 +59,8 @@ export default function AddToCartButton({ item, compact = false, className = "" 
       onClick={handle}
       className={`inline-flex items-center justify-center gap-2 rounded-full border px-4 py-2 text-sm font-bold transition-all hover:-translate-y-0.5 active:scale-[0.98] ${
         added
-          ? "border-teal-deep bg-teal-deep text-ivory"
-          : "border-gold bg-gold/15 text-ink hover:border-gold hover:bg-gold/25"
+          ? "border-plum bg-plum text-white"
+          : "border-lavender bg-lavender/15 text-plum hover:border-orchid hover:bg-lavender/25"
       } ${className}`}
     >
       <span aria-hidden="true">{added ? "✓" : "+"}</span>

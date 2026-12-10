@@ -23,12 +23,12 @@ export default function FloatingCart() {
       type="button"
       onClick={openCart}
       aria-label={`${site.cart.openCart} — ${count}`}
-      className="cart-rise fixed bottom-[5.5rem] right-5 z-50 inline-flex h-14 w-14 items-center justify-center rounded-full bg-gold text-ink shadow-[0_12px_30px_-8px_rgba(212,167,60,0.95)] transition-transform hover:scale-105 active:scale-95 md:hidden"
+      className="cart-rise fixed bottom-[5.5rem] right-5 z-50 inline-flex h-14 w-14 items-center justify-center rounded-full bg-plum text-white shadow-[0_12px_30px_-8px_rgba(74,21,95,0.6)] transition-transform hover:scale-105 active:scale-95 md:hidden"
     >
       <CartIcon className="h-6 w-6" />
       <span
         key={count}
-        className="cart-pop absolute -right-1 -top-1 inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-plum px-1.5 text-xs font-bold leading-none text-ivory"
+        className="cart-pop absolute -right-1 -top-1 inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-white px-1.5 text-xs font-bold leading-none text-plum-deep shadow-[0_2px_8px_rgba(51,11,69,0.35)]"
       >
         {count}
       </span>

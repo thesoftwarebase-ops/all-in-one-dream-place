@@ -1,15 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-teal-deep: #0B3B3C;
-  --color-teal-mid: #0F4F4D;
-  --color-teal-bright: #14706A;
+  /* Lavender & white — matched to the visiting card palette. */
+  --color-plum-deep: #330B45;
+  --color-plum: #4A155F;
+  --color-orchid: #9C5BB5;
+  --color-lavender: #E6CDE9;
+  --color-lavender-soft: #F4EAF7;
+  --color-mist: #FAF5FC;
+  --color-paper: #FFFFFF;
+  --color-ink: #2B1436;
+  /* Brand metal: logo, star ratings and the owner plaque only. */
   --color-gold: #D4A73C;
-  --color-gold-soft: #F1D78A;
-  --color-ivory: #FBF7EC;
-  --color-plum: #5B2A4B;
-  --color-ink: #16302F;
-  --color-sand: #E6DCC0;
   --color-whatsapp: #25D366;
 
   --font-tagline: "Dancing Script", "Segoe Script", cursive;
@@ -62,19 +64,19 @@ section[id] {
 }
 
 body {
-  background-color: var(--color-ivory);
+  background-color: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--color-gold-soft);
+  background: var(--color-lavender-soft);
   color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-gold);
+  outline: 3px solid var(--color-orchid);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -82,7 +84,7 @@ body {
 /* Slim themed scrollbar for scrollable panels */
 .nice-scroll {
   scrollbar-width: thin;
-  scrollbar-color: var(--color-gold) transparent;
+  scrollbar-color: var(--color-orchid) transparent;
 }
 
 .nice-scroll::-webkit-scrollbar {
@@ -90,7 +92,7 @@ body {
 }
 
 .nice-scroll::-webkit-scrollbar-thumb {
-  background: var(--color-gold);
+  background: var(--color-orchid);
   border-radius: 999px;
 }
 

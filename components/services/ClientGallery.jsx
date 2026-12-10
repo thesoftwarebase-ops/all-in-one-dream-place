@@ -49,7 +49,7 @@ export default function ClientGallery({ items, title }) {
                 setOpen(true);
               }}
               aria-label={`${g.caption || title} — ${i + 1}`}
-              className="group/photo relative block w-full overflow-hidden rounded-2xl border border-gold/40 bg-sand/40 text-left shadow-[0_10px_26px_-18px_rgba(11,59,60,0.4)] transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_20px_40px_-20px_rgba(11,59,60,0.5)] active:scale-[0.98]"
+              className="group/photo relative block w-full overflow-hidden rounded-2xl border border-lavender/40 bg-mist/40 text-left shadow-[0_10px_26px_-18px_rgba(51,11,69,0.4)] transition-all duration-300 hover:-translate-y-1 hover:border-lavender hover:shadow-[0_20px_40px_-20px_rgba(51,11,69,0.5)] active:scale-[0.98]"
             >
               <span className="relative block aspect-square overflow-hidden">
                 <Image
@@ -62,7 +62,7 @@ export default function ClientGallery({ items, title }) {
                 />
               </span>
               {g.caption ? (
-                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 to-transparent px-3 pb-2 pt-10 font-tagline text-lg font-bold leading-tight text-ivory">
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-plum-deep/75 to-transparent px-3 pb-2 pt-10 font-tagline text-lg font-bold leading-tight text-white">
                   {g.caption}
                 </span>
               ) : null}
@@ -73,22 +73,22 @@ export default function ClientGallery({ items, title }) {
 
       {open ? (
         <div role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6">
-          <div aria-hidden="true" onClick={() => setOpen(false)} className="absolute inset-0 bg-ink/85 backdrop-blur-sm" />
-          <div className="cart-rise relative flex w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-gold/50 bg-ivory shadow-2xl">
-            <div className="flex items-center justify-between gap-3 border-b border-gold/40 px-4 py-3">
+          <div aria-hidden="true" onClick={() => setOpen(false)} className="absolute inset-0 bg-plum-deep/85 backdrop-blur-sm" />
+          <div className="cart-rise relative flex w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-lavender/50 bg-paper shadow-2xl">
+            <div className="flex items-center justify-between gap-3 border-b border-lavender/40 px-4 py-3">
               <p className="min-w-0 truncate font-tagline text-2xl font-bold text-plum">{current?.caption || title}</p>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label={site.cart.close}
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-teal-deep/25 text-2xl leading-none text-ink transition-colors hover:border-gold hover:bg-gold/10"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-lavender text-2xl leading-none text-plum transition-colors hover:border-orchid hover:bg-lavender/15"
               >
                 <span aria-hidden="true">×</span>
               </button>
             </div>
 
             <div
-              className="relative aspect-[4/3] w-full overflow-hidden bg-ink"
+              className="relative aspect-[4/3] w-full overflow-hidden bg-plum-deep"
               onTouchStart={(e) => setTouchX(e.touches?.[0]?.clientX ?? null)}
               onTouchEnd={(e) => {
                 if (touchX == null) return;
@@ -106,7 +106,7 @@ export default function ClientGallery({ items, title }) {
                     type="button"
                     onClick={() => go(-1)}
                     aria-label={site.a11y.sliderPrev}
-                    className="absolute left-2 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gold/60 bg-black/40 text-xl text-gold-soft backdrop-blur-sm transition-transform hover:scale-105 hover:bg-gold hover:text-ink"
+                    className="absolute left-2 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-lavender/60 bg-plum-deep/50 text-xl text-lavender-soft backdrop-blur-sm transition-all hover:scale-105 hover:bg-white hover:text-plum"
                   >
                     <span aria-hidden="true">‹</span>
                   </button>
@@ -114,21 +114,21 @@ export default function ClientGallery({ items, title }) {
                     type="button"
                     onClick={() => go(1)}
                     aria-label={site.a11y.sliderNext}
-                    className="absolute right-2 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gold/60 bg-black/40 text-xl text-gold-soft backdrop-blur-sm transition-transform hover:scale-105 hover:bg-gold hover:text-ink"
+                    className="absolute right-2 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-lavender/60 bg-plum-deep/50 text-xl text-lavender-soft backdrop-blur-sm transition-all hover:scale-105 hover:bg-white hover:text-plum"
                   >
                     <span aria-hidden="true">›</span>
                   </button>
-                  <span className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-black/50 px-3 py-1 text-xs font-bold text-ivory backdrop-blur-sm">
+                  <span className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-plum-deep/60 px-3 py-1 text-xs font-bold text-white backdrop-blur-sm">
                     {idx + 1} / {count}
                   </span>
                 </>
               ) : null}
             </div>
 
-            {current?.text ? <p className="border-t border-gold/40 px-5 py-3 text-sm leading-relaxed text-ink/75">{current.text}</p> : null}
+            {current?.text ? <p className="border-t border-lavender/40 px-5 py-3 text-sm leading-relaxed text-ink/75">{current.text}</p> : null}
 
             {count > 1 ? (
-              <div className="flex items-center justify-center gap-2 border-t border-gold/40 px-4 py-3">
+              <div className="flex items-center justify-center gap-2 border-t border-lavender/40 px-4 py-3">
                 {list.map((g, i) => (
                   <button
                     key={`${g.src}-t${i}`}
@@ -137,7 +137,7 @@ export default function ClientGallery({ items, title }) {
                     aria-label={`${g.caption || title} — ${i + 1}`}
                     aria-pressed={i === idx}
                     className={`relative h-12 w-12 overflow-hidden rounded-lg border transition-all ${
-                      i === idx ? "border-gold ring-2 ring-gold/40" : "border-gold/30 opacity-70 hover:opacity-100"
+                      i === idx ? "border-lavender ring-2 ring-orchid/40" : "border-lavender/30 opacity-70 hover:opacity-100"
                     }`}
                   >
                     <Image src={mediaImage(g.src, base)} alt="" aria-hidden="true" fill sizes="48px" className="object-cover" />

@@ -7,13 +7,13 @@ import { site } from "@/data/site";
 import { authHeaders } from "./upload";
 
 const inputCls =
-  "w-full rounded-xl border border-teal-mid/30 bg-white px-4 py-2.5 text-[15px] text-ink focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/40";
+  "w-full rounded-xl border border-plum/30 bg-white px-4 py-2.5 text-[15px] text-ink focus:border-orchid focus:outline-none focus:ring-2 focus:ring-orchid/40";
 const miniBtn =
-  "rounded-full border border-gold/60 px-4 py-2 text-sm font-bold text-ink transition-all hover:-translate-y-0.5 hover:border-gold disabled:opacity-60";
+  "rounded-full border border-lavender/60 px-4 py-2 text-sm font-bold text-ink transition-all hover:-translate-y-0.5 hover:border-lavender disabled:opacity-60";
 const dangerBtn =
   "rounded-full border border-plum/30 px-4 py-2 text-sm font-semibold text-plum transition-colors hover:border-plum";
 const saveBtn =
-  "rounded-full bg-gold px-6 py-2.5 text-sm font-bold text-ink transition-transform hover:-translate-y-0.5 disabled:opacity-60";
+  "rounded-full bg-plum px-6 py-2.5 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60";
 
 // Dashboard → Email. Stores the client's free Web3Forms access key
 // (created at web3forms.com with their inbox) plus the business Gmail
@@ -152,14 +152,14 @@ export default function EmailManager() {
   if (loading) return <p className="mt-6 text-ink/60">{site.dashboard.loading}</p>;
 
   return (
-    <div className="mt-6 flex max-w-2xl flex-col gap-4 rounded-2xl border border-gold/50 bg-white p-5 sm:p-6">
+    <div className="mt-6 flex max-w-2xl flex-col gap-4 rounded-2xl border border-lavender/50 bg-white p-5 sm:p-6">
       <div>
         <p className="font-tagline text-3xl font-bold text-plum">{t.title}</p>
         <p className="mt-1 text-sm leading-relaxed text-ink/70">{t.intro}</p>
       </div>
 
       {hasKey ? (
-        <p className="inline-flex w-fit items-center gap-2 rounded-full bg-gold/15 px-4 py-1.5 text-sm font-bold text-[#8a6a1f]">
+        <p className="inline-flex w-fit items-center gap-2 rounded-full bg-lavender/15 px-4 py-1.5 text-sm font-bold text-plum">
           {t.onFile}
           <span aria-hidden="true">·</span>
           {keyPreview}

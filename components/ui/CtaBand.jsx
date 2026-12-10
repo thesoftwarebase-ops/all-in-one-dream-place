@@ -9,7 +9,7 @@ export default function CtaBand() {
   const c = site.cta;
   const waHref = `https://wa.me/${getWaNumber()}?text=${encodeURIComponent(site.whatsappGreeting)}`;
   return (
-    <section aria-label={c.heading} className="border-y border-gold/50 bg-sand/50">
+    <section aria-label={c.heading} className="border-y border-lavender/60 bg-mist">
       <div className="mx-auto max-w-3xl px-4 py-14 text-center sm:px-6 sm:py-20">
         <Reveal>
           <SectionDivider align="center" />
@@ -22,7 +22,7 @@ export default function CtaBand() {
           <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               href={site.navCta.href}
-              className="w-full rounded-full bg-gold px-8 py-3.5 text-center text-base font-bold text-ink transition-transform hover:-translate-y-0.5 sm:w-auto"
+              className="w-full rounded-full bg-plum px-8 py-3.5 text-center text-base font-bold text-white transition-transform hover:-translate-y-0.5 sm:w-auto"
             >
               {site.navCta.label}
             </Link>
@@ -30,7 +30,7 @@ export default function CtaBand() {
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-teal-deep px-8 py-3.5 text-center text-base font-semibold text-ivory transition-transform hover:-translate-y-0.5 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-plum-deep px-8 py-3.5 text-center text-base font-semibold text-white transition-transform hover:-translate-y-0.5 sm:w-auto"
             >
               <WhatsAppIcon className="h-5 w-5" />
               {site.footer.whatsappLabel}

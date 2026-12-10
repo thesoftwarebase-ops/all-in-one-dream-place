@@ -16,7 +16,7 @@ const corners = [
 
 export default function LoginPage() {
   return (
-    <div className="relative flex min-h-svh items-center justify-center overflow-clip bg-ivory px-4 py-28 sm:py-36">
+    <div className="relative flex min-h-svh items-center justify-center overflow-clip bg-paper px-4 py-28 sm:py-36">
       {corners.map((pos) => (
         <div
           key={pos}
@@ -28,7 +28,7 @@ export default function LoginPage() {
       ))}
 
       <div className="relative flex w-full max-w-sm flex-col items-center">
-        <span className="inline-flex rounded-full shadow-[0_10px_30px_-10px_rgba(11,59,60,0.5)] ring-[3px] ring-gold ring-offset-4 ring-offset-ivory">
+        <span className="inline-flex rounded-full shadow-[0_10px_30px_-10px_rgba(51,11,69,0.5)] ring-[3px] ring-gold ring-offset-4 ring-offset-paper">
           <Image
             src={site.logo}
             alt={site.logoAlt}

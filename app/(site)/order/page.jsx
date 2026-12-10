@@ -9,7 +9,7 @@ export const metadata = {
 // Cart review + WhatsApp confirm. Nothing is stored server-side.
 export default function OrderPage() {
   return (
-    <div className="bg-ivory pb-16 pt-28 sm:pb-24 sm:pt-40">
+    <div className="bg-paper pb-16 pt-28 sm:pb-24 sm:pt-40">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="text-center">
           <h1 className="font-tagline text-5xl font-bold text-plum sm:text-6xl">{site.cart.orderTitle}</h1>
