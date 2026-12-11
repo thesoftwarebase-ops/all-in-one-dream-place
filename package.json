@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "migrate:media": "node scripts/migrate-cloudinary-to-imagekit.cjs"
+    "migrate:media": "node scripts/migrate-cloudinary-to-imagekit.cjs",
+    "seo:services": "node --env-file=.env.local scripts/generate-service-seo.cjs"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.0",

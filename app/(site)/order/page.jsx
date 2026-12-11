@@ -1,13 +1,17 @@
 import OrderForm from "@/components/cart/OrderForm";
-import { site } from "@/data/site";
+import { getPublicSite } from "@/lib/public-site";
 
-export const metadata = {
-  title: site.cart.orderTitle,
-  robots: { index: false, follow: false }
-};
+export async function generateMetadata() {
+  const site = await getPublicSite();
+  return {
+    title: site.cart.orderTitle,
+    robots: { index: false, follow: false }
+  };
+}
 
 // Cart review + WhatsApp confirm. Nothing is stored server-side.
-export default function OrderPage() {
+export default async function OrderPage() {
+  const site = await getPublicSite();
   return (
     <div className="bg-paper pb-16 pt-28 sm:pb-24 sm:pt-40">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">

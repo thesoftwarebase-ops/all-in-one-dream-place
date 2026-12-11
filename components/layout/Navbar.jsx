@@ -3,10 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { site, serviceHref, getWaNumber } from "@/data/site";
+import { serviceHref, getWaNumber } from "@/data/site";
 import { serviceItem } from "@/lib/cart";
 import { useCart } from "@/components/cart/CartProvider";
 import AddToCartButton from "@/components/cart/AddToCartButton";
+import { useLanguage } from "@/components/language/LanguageProvider";
+import { pick } from "@/lib/i18n";
+import LanguageToggle from "@/components/language/LanguageToggle";
 import { InstagramIcon, WhatsAppIcon } from "../ui/SocialIcons";
 
 function CartIcon({ className = "" }) {
@@ -48,7 +51,8 @@ function MenuIcon({ href, className = "h-4 w-4" }) {
 
 // navLinks arrives filtered from the server layout so CMS-hidden
 // sections (e.g. Clients) never flash in the menu on either platform.
-export default function Navbar({ navLinks = site.nav, services: serviceList = [] } = {}) {
+export default function Navbar({ navLinks = [], services: serviceList = [] } = {}) {
+  const { site, lang } = useLanguage();
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -108,7 +112,7 @@ export default function Navbar({ navLinks = site.nav, services: serviceList = []
       >
         <div aria-hidden="true" className="h-[3px] bg-gradient-to-r from-lavender/20 via-orchid to-lavender/20" />
         <nav aria-label={site.a11y.primaryNav} className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2 sm:px-6">
-          <Link href={site.homeHref} className="group flex shrink-0 items-center" aria-label={`${site.name} — home`}>
+          <Link href={site.homeHref} className="group flex shrink-0 items-center" aria-label={`${site.name} — ${site.a11y.home}`}>
             <span className="inline-flex rounded-full shadow-[0_6px_20px_-6px_rgba(51,11,69,0.55)] ring-[3px] ring-gold ring-offset-2 ring-offset-paper transition-transform duration-300 group-hover:scale-[1.04]">
               <img
                 src={site.logoSm}
@@ -123,7 +127,7 @@ export default function Navbar({ navLinks = site.nav, services: serviceList = []
 
           <button
             type="button"
-            className="inline-flex items-center gap-2.5 rounded-full bg-plum-deep px-5 py-2.5 text-sm font-semibold text-white ring-1 ring-lavender/50 transition-transform hover:-translate-y-0.5 md:hidden"
+            className="inline-flex items-center gap-2.5 rounded-full bg-plum-deep px-5 py-2.5 text-sm font-semibold text-white ring-1 ring-lavender/50 transition-transform hover:-translate-y-0.5 lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen(true)}
@@ -136,7 +140,7 @@ export default function Navbar({ navLinks = site.nav, services: serviceList = []
             {site.menuClosedLabel}
           </button>
 
-          <ul className="hidden items-center gap-10 md:flex">
+          <ul className="hidden items-center gap-5 lg:flex xl:gap-8">
             {navLinks.map((l) => {
               const isActive = pathname === l.href;
               return (
@@ -144,9 +148,9 @@ export default function Navbar({ navLinks = site.nav, services: serviceList = []
                   <Link
                     href={l.href}
                     aria-current={isActive ? "page" : undefined}
-                    className={`group relative rounded py-1 font-tagline text-2xl font-bold transition-colors ${
-                      isActive ? "text-orchid" : "text-ink hover:text-orchid"
-                    }`}
+                    className={`group relative rounded py-1 font-tagline font-bold transition-colors ${
+                      lang === "ta" ? "text-base xl:text-xl" : "text-lg xl:text-2xl"
+                    } ${isActive ? "text-orchid" : "text-ink hover:text-orchid"}`}
                   >
                     {l.label}
                     <span
@@ -167,10 +171,13 @@ export default function Navbar({ navLinks = site.nav, services: serviceList = []
             <li className="ml-1">
               <Link
                 href={site.navCta.href}
-                className="rounded-full bg-plum px-7 py-2.5 text-[13px] font-bold uppercase tracking-[0.14em] text-white shadow-[0_6px_18px_-6px_rgba(74,21,95,0.6)] transition-all hover:-translate-y-0.5 hover:shadow-[0_10px_26px_-6px_rgba(74,21,95,0.7)]"
+                className="rounded-full bg-plum px-5 py-2.5 text-[13px] font-bold uppercase tracking-[0.14em] text-white shadow-[0_6px_18px_-6px_rgba(74,21,95,0.6)] transition-all hover:-translate-y-0.5 hover:shadow-[0_10px_26px_-6px_rgba(74,21,95,0.7)] xl:px-7"
               >
                 {site.navCta.label}
               </Link>
+            </li>
+            <li className="ml-1">
+              <LanguageToggle />
             </li>
             <li className="ml-1">
               <button
@@ -192,7 +199,7 @@ export default function Navbar({ navLinks = site.nav, services: serviceList = []
       <div
         id="mobile-menu"
         aria-hidden={!open}
-        className={`fixed inset-0 z-[60] md:hidden ${open ? "visible" : "invisible"} transition-[visibility] duration-300`}
+        className={`fixed inset-0 z-[60] lg:hidden ${open ? "visible" : "invisible"} transition-[visibility] duration-300`}
       >
         <div
           onClick={() => setOpen(false)}
@@ -228,7 +235,7 @@ export default function Navbar({ navLinks = site.nav, services: serviceList = []
           <div aria-hidden="true" className="mx-4 mt-3 h-px bg-gradient-to-r from-lavender/50 to-transparent" />
 
           <nav aria-label={site.a11y.mobileNav} data-lenis-prevent className="no-scrollbar flex-1 overflow-y-auto px-3 py-4 overscroll-contain">
-            <p className="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.22em] text-ink/60">Explore</p>
+            <p className="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.22em] text-ink/60">{site.footer.exploreTitle}</p>
             <ul className="flex flex-col gap-1">
               {navLinks.map((l) => {
                 if (l.href === site.servicesPage.href) {
@@ -280,7 +287,7 @@ export default function Navbar({ navLinks = site.nav, services: serviceList = []
                                   onClick={() => setOpen(false)}
                                   className="min-w-0 flex-1 truncate rounded-lg px-3 py-1.5 text-[12px] font-semibold text-ink/70 transition-colors hover:bg-lavender/10 hover:text-ink"
                                 >
-                                  {s.tileLabel || s.title}
+                                  {pick(lang, s.title, s.titleTa)}
                                 </Link>
                                 <AddToCartButton
                                   item={serviceItem(s)}
@@ -324,6 +331,9 @@ export default function Navbar({ navLinks = site.nav, services: serviceList = []
           </nav>
 
           <div className="mt-auto border-t border-lavender/30 px-4 pb-6 pt-4">
+            <div className="mb-3 flex justify-center">
+              <LanguageToggle />
+            </div>
             <Link
               href={site.navCta.href}
               tabIndex={open ? 0 : -1}

@@ -1,4 +1,5 @@
-import { site, services as seedServices } from "@/data/site";
+import { services as seedServices } from "@/data/site";
+import { getPublicSite } from "@/lib/public-site";
 import Reveal from "../ui/Reveal";
 import SectionHeading from "../ui/SectionHeading";
 import ServiceCard from "../ui/ServiceCard";
@@ -6,7 +7,8 @@ import ServiceCard from "../ui/ServiceCard";
 // Home "Our Services": all services, always (no featured filtering).
 // Mobile renders every service as a compact box (no vertical product
 // scrolling); desktop keeps the full card grid.
-export default function Services({ services = seedServices }) {
+export default async function Services({ services = seedServices }) {
+  const site = await getPublicSite();
   const t = site.sections.services;
   return (
     <section id="services" aria-labelledby="services-heading" className="bg-mist py-8 sm:py-24">

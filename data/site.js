@@ -207,7 +207,8 @@ export const site = {
   flower: "/flower.png",
 
   loader: {
-    note: "Preparing something beautiful…"
+    note: "Preparing something beautiful…",
+    switching: "Switching language…"
   },
 
   // In-page anchors. Ids without "#".
@@ -217,8 +218,69 @@ export const site = {
     title: "Dashboard",
     uploading: "Uploading…",
     working: "Working…",
-    tabs: { enquiries: "Enquiries", email: "Email", hero: "Hero Slides", services: "Services", clients: "Clients", account: "Account", about: "About Us", settings: "Settings" },
-    tabOrder: ["enquiries", "email", "home", "services", "clients", "about", "settings", "account"],
+    tabs: { enquiries: "Enquiries", email: "Email", hero: "Hero Slides", services: "Services", seo: "Service SEO", clients: "Clients", account: "Account", about: "About Us", website: "Website text", settings: "Settings" },
+    tabOrder: ["enquiries", "email", "home", "services", "seo", "clients", "about", "website", "settings", "account"],
+    seoMgr: {
+      title: "Service SEO",
+      intro: "Title tags, descriptions, keywords, canonical URLs and structured data are generated live from the current service and subtopic names. Renaming anything updates the public tags on the next fresh render (within a minute). Run the script after edits to audit every service.",
+      run: "Run SEO script",
+      running: "Generating SEO…",
+      updated: "SEO report refreshed.",
+      loading: "Reading services…",
+      empty: "No services found.",
+      summaryServices: "services",
+      summarySubtopics: "subtopics",
+      summaryImages: "missing images",
+      summaryDescriptions: "missing descriptions",
+      summaryCustom: "with custom keywords",
+      titleLabel: "Title tag",
+      descriptionLabel: "Meta description",
+      keywordsLabel: "Keywords",
+      keywordHint: "Generated keywords update automatically with service and subtopic names. Add your own terms, edit any chip, or remove ones you do not want.",
+      keywordPlaceholder: "Add a keyword…",
+      addKeyword: "Add keyword",
+      editKeyword: "Edit keyword",
+      saveKeyword: "Save",
+      cancel: "Cancel",
+      removeKeyword: "Remove keyword",
+      resetKeywords: "Reset to auto",
+      resetConfirm: "Remove all custom keyword changes for this service and go back to the generated list?",
+      keywordSaved: "Keywords updated.",
+      keywordsReset: "Keywords reset to the generated list.",
+      canonicalLabel: "Canonical URL",
+      checksLabel: "Checks",
+      imageOk: "Image set",
+      imageMissing: "No image",
+      blurbOk: "Description set",
+      blurbMissing: "No description",
+      subtopics: "subtopics",
+      viewPage: "Open page",
+      copyTitle: "Copy title",
+      copyDescription: "Copy description",
+      copied: "Copied.",
+      copyFailed: "Could not copy.",
+      chars: "characters",
+      note: "The public site uses this same generator, so Google always sees the latest names. The script is for checking coverage, missing images or empty descriptions after a content change."
+    },
+    bilingual: {
+      label: "Tamil (optional)",
+      short: "Tamil",
+      hint: "Leave empty to show the English text.",
+      placeholder: "தமிழ் உரை"
+    },
+    websiteMgr: {
+      title: "Website text",
+      intro: "Every label, button, form message, footer line and WhatsApp template used across the public site. Leave a Tamil box empty to show the English text.",
+      search: "Search website text…",
+      all: "All groups",
+      back: "All groups",
+      items: "fields",
+      empty: "No matching text.",
+      english: "English",
+      tamil: "Tamil",
+      save: "Save website text",
+      saved: "Website text saved."
+    },
     homeLabel: "Home",
     homeTabs: {
       hero: "Hero Slides",
@@ -486,6 +548,7 @@ export const site = {
   // Accessibility labels. Content copy for assistive tech — still data.
   a11y: {
     skip: "Skip to content",
+    home: "home",
     hero: "Welcome",
     primaryNav: "Primary",
     mobileNav: "Mobile",
@@ -511,6 +574,20 @@ export const site = {
     empty: "-"
   },
 
+  // WhatsApp order message template (cart -> /order -> WhatsApp).
+  // {name} is replaced with the studio name; the picks are added below.
+  waOrder: {
+    intro: "Hello {name}! 👋",
+    line: "I'd like to place an order from your website.",
+    picksTitle: "*What I've picked*",
+    fullService: " — full service plus:",
+    detailsTitle: "*My details*",
+    date: "Event date",
+    location: "Location",
+    closing: "Kindly share the availability and quotation for the above.",
+    thanks: "Thank you."
+  },
+
   meta: {
     title: "All in One Dream Place — Event Decoration & Gifting in Chennai",
     description: "Your Celebration, Our Creation. Plates, hampers, stalls, garlands, ring platters, stage and home decoration in Chennai.",
@@ -527,6 +604,11 @@ export const site = {
   navMeta: "Event Atelier · Chennai",
   menuOpenLabel: "Close",
   menuClosedLabel: "Menu",
+  language: {
+    label: "Language",
+    switchToTamil: "View in Tamil",
+    switchToEnglish: "View in English"
+  },
 
   hero: {
     // Local placeholders for now — replace from the dashboard later.
@@ -630,6 +712,7 @@ export const site = {
     budgetPlaceholder: "e.g. under Rs. 20,000",
     requirementLabel: "Requirement",
     requirementPlaceholder: "Tell us what you need — plates, hampers, stage, stalls…",
+    honeypot: "Company website",
     submit: "Send enquiry",
     sending: "Sending…",
     success: "Thank you! We have your enquiry. We will call you back shortly.",
@@ -667,6 +750,8 @@ export const site = {
     review: "Review order",
     close: "Close",
     clear: "Clear cart",
+    itemOne: "item",
+    itemMany: "items",
     itemService: "Service",
     itemSubtopic: "Subtopic",
     orderTitle: "Your order",

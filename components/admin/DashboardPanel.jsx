@@ -12,6 +12,8 @@ import ServicesManager from "./ServicesManager";
 import AboutManager from "./AboutManager";
 import EmailManager from "./EmailManager";
 import SettingsManager from "./SettingsManager";
+import WebsiteTextManager from "./WebsiteTextManager";
+import SeoManager from "./SeoManager";
 import {
   BrandManager,
   OwnerManager,
@@ -31,8 +33,10 @@ const TAB_ICONS = {
   email: "M4 6h16v12H4zM4 7l8 6 8-6",
   home: "m4 11 8-7 8 7M6.5 9.5V20h11V9.5",
   services: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  seo: "M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15ZM16 16l5 5M8 10.5l1.8 1.8 3.4-3.6",
   clients: "M8 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm-6 9a6 6 0 0 1 12 0M17 11a3 3 0 1 0-2-5.2M22 20a5.5 5.5 0 0 0-4-5.3",
   about: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 11v5M12 7.5h.01",
+  website: "M4 5h16M4 10h16M4 15h10M4 20h7",
   settings: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1",
   account: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"
 };
@@ -518,8 +522,12 @@ export default function DashboardPanel() {
           <ClientsManager />
         ) : tab === "services" ? (
           <ServicesManager />
+        ) : tab === "seo" ? (
+          <SeoManager />
         ) : tab === "about" ? (
           <AboutManager />
+        ) : tab === "website" ? (
+          <WebsiteTextManager />
         ) : tab === "settings" ? (
           <SettingsManager />
         ) : (

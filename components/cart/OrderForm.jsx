@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { site, getWaNumber } from "@/data/site";
+import { getWaNumber } from "@/data/site";
 import { buildOrderMessage } from "@/lib/whatsapp";
 import { lineKey } from "@/lib/cart";
 import { mediaImage } from "@/lib/media";
 import { useMediaBase } from "@/components/MediaBaseProvider";
+import { useLanguage } from "@/components/language/LanguageProvider";
+import { pick } from "@/lib/i18n";
 import { useCart } from "./CartProvider";
 
 const inputCls =
@@ -14,6 +16,7 @@ const inputCls =
 const labelCls = "mb-1.5 block text-sm font-bold text-ink";
 
 export default function OrderForm() {
+  const { site, lang } = useLanguage();
   const t = site.cart;
   const base = useMediaBase();
   const { items, remove, clear, ready } = useCart();
@@ -21,6 +24,10 @@ export default function OrderForm() {
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
   const [lastUrl, setLastUrl] = useState("");
+  const titleOf = (item) =>
+    item.kind === "subtopic"
+      ? pick(lang, item.subtopicTitle, item.subtopicTitleTa)
+      : pick(lang, item.serviceTitle, item.serviceTitleTa);
 
   function onChange(e) {
     setValues((v) => ({ ...v, [e.target.name]: e.target.value }));
@@ -35,7 +42,7 @@ export default function OrderForm() {
       setError(t.fieldsRequired);
       return;
     }
-    const msg = buildOrderMessage(items, { name, phone, date: values.date, location });
+    const msg = buildOrderMessage(items, { name, phone, date: values.date, location }, site, lang);
     const url = `https://wa.me/${getWaNumber()}?text=${encodeURIComponent(msg)}`;
     window.open(url, "_blank", "noopener,noreferrer");
     setError("");
@@ -55,7 +62,7 @@ export default function OrderForm() {
             <path d="m5 12.5 4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </span>
-        <p className="mt-4 font-tagline text-4xl font-bold text-plum">{t.successTitle}</p>
+        <p className={`mt-4 text-balance font-tagline font-bold text-plum ${lang === "ta" ? "text-xl sm:text-3xl" : "text-4xl"}`}>{t.successTitle}</p>
         <p className="mt-2 text-base leading-relaxed text-ink/80">{t.successBody}</p>
         <p className="mt-3 rounded-xl bg-mist px-4 py-3 text-sm leading-relaxed text-ink/65">{t.successNote}</p>
         <button
@@ -91,7 +98,7 @@ export default function OrderForm() {
   if (!items.length) {
     return (
       <div className="mx-auto max-w-xl rounded-3xl border border-dashed border-lavender bg-white/60 p-10 text-center">
-        <p className="font-tagline text-4xl font-bold text-plum">{t.orderEmpty}</p>
+        <p className={`text-balance font-tagline font-bold text-plum ${lang === "ta" ? "text-xl sm:text-3xl" : "text-4xl"}`}>{t.orderEmpty}</p>
         <Link href={site.servicesPage.href} className="mt-6 inline-block rounded-full bg-plum px-8 py-3.5 text-base font-semibold text-white transition-transform hover:-translate-y-0.5">
           {t.orderEmptyCta}
         </Link>
@@ -118,10 +125,12 @@ export default function OrderForm() {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-tagline text-xl font-bold leading-snug text-ink">
-                    {item.kind === "subtopic" ? item.subtopicTitle : item.serviceTitle}
+                    {titleOf(item)}
                   </span>
                   {item.kind === "subtopic" ? (
-                    <span className="block truncate text-[12px] font-medium text-ink/60">{item.serviceTitle}</span>
+                    <span className="block truncate text-[12px] font-medium text-ink/60">
+                      {pick(lang, item.serviceTitle, item.serviceTitleTa)}
+                    </span>
                   ) : null}
                 </span>
                 <button

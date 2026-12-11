@@ -2,18 +2,24 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
-import { site } from "@/data/site";
 import { lineKey } from "@/lib/cart";
 import { mediaImage } from "@/lib/media";
 import { useMediaBase } from "@/components/MediaBaseProvider";
+import { useLanguage } from "@/components/language/LanguageProvider";
+import { pick } from "@/lib/i18n";
 import { useCart } from "./CartProvider";
 
 // Cart quick view: bottom sheet on mobile, right drawer on desktop.
 // "Review order" hands over to the full /order page.
 export default function CartSheet() {
+  const { site, lang } = useLanguage();
   const t = site.cart;
   const base = useMediaBase();
   const { items, count, remove, clear, isOpen, closeCart } = useCart();
+  const titleOf = (item) =>
+    item.kind === "subtopic"
+      ? pick(lang, item.subtopicTitle, item.subtopicTitleTa)
+      : pick(lang, item.serviceTitle, item.serviceTitleTa);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -48,7 +54,7 @@ export default function CartSheet() {
           <div>
             <p className="font-tagline text-3xl font-bold text-plum">{t.sheetTitle}</p>
             <p className="text-[13px] font-medium text-ink/60">
-              {count} {count === 1 ? "item" : "items"}
+              {count} {count === 1 ? t.itemOne : t.itemMany}
             </p>
           </div>
           <button
@@ -87,16 +93,18 @@ export default function CartSheet() {
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-tagline text-lg font-bold leading-snug text-ink">
-                        {item.kind === "subtopic" ? item.subtopicTitle : item.serviceTitle}
+                        {titleOf(item)}
                       </span>
                       {item.kind === "subtopic" ? (
-                        <span className="block truncate text-[12px] font-medium text-ink/60">{item.serviceTitle}</span>
+                        <span className="block truncate text-[12px] font-medium text-ink/60">
+                          {pick(lang, item.serviceTitle, item.serviceTitleTa)}
+                        </span>
                       ) : null}
                     </span>
                     <button
                       type="button"
                       onClick={() => remove(key)}
-                      aria-label={`${t.remove} — ${item.kind === "subtopic" ? item.subtopicTitle : item.serviceTitle}`}
+                      aria-label={`${t.remove} — ${titleOf(item)}`}
                       className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-plum/30 text-lg text-plum transition-colors hover:border-plum"
                     >
                       <span aria-hidden="true">×</span>

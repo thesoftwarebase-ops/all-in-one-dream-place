@@ -7,6 +7,7 @@ import { site } from "@/data/site";
 import { mediaImage } from "@/lib/media";
 import { useMediaBase } from "@/components/MediaBaseProvider";
 import { uploadImage, adminToken, authHeaders } from "./upload";
+import { TaField } from "./Bilingual";
 
 const inputCls =
   "w-full rounded-xl border border-plum/30 bg-white px-4 py-2.5 text-[15px] text-ink focus:border-orchid focus:outline-none focus:ring-2 focus:ring-orchid/40";
@@ -121,6 +122,12 @@ export default function AboutManager() {
             suppressHydrationWarning
             className={inputCls}
           />
+          <TaField
+            label={m.ownerRoleLabel}
+            value={value.ownerRoleTa || ""}
+            onChange={(e) => set({ ownerRoleTa: e.target.value })}
+            placeholder={site.dashboard.bilingual.placeholder}
+          />
         </div>
       </div>
 
@@ -132,6 +139,12 @@ export default function AboutManager() {
           suppressHydrationWarning
           className={inputCls}
         />
+        <TaField
+          label={m.headingLabel}
+          value={value.headingTa || ""}
+          onChange={(e) => set({ headingTa: e.target.value })}
+          placeholder={site.dashboard.bilingual.placeholder}
+        />
       </div>
 
       <div>
@@ -141,6 +154,12 @@ export default function AboutManager() {
           onChange={(e) => set({ intro: e.target.value })}
           suppressHydrationWarning
           className={inputCls}
+        />
+        <TaField
+          label={m.introLabel}
+          value={value.introTa || ""}
+          onChange={(e) => set({ introTa: e.target.value })}
+          placeholder={site.dashboard.bilingual.placeholder}
         />
       </div>
 
@@ -153,27 +172,56 @@ export default function AboutManager() {
             suppressHydrationWarning
             className={`${inputCls} resize-y max-h-64 overflow-y-auto`}
           />
+          <TaField
+            label={m.ledeLabel}
+            textarea
+            rows={3}
+            value={value.ledeTa || ""}
+            onChange={(e) => set({ ledeTa: e.target.value })}
+            placeholder={site.dashboard.bilingual.placeholder}
+          />
       </div>
 
       <div>
         <p className="mb-1.5 text-sm font-bold text-ink">{m.textLabel}</p>
-        <span className="flex flex-col gap-2">
+        <span className="flex flex-col gap-3">
           {(value.paragraphs || []).map((p, i) => (
             <span key={i} className="flex items-start gap-2">
-              <textarea
-                value={p}
-                onChange={(e) =>
-                  set({ paragraphs: (value.paragraphs || []).map((x, k) => (k === i ? e.target.value : x)) })
-                }
-                rows={5}
-                suppressHydrationWarning
-                className={`${inputCls} resize-y max-h-64 overflow-y-auto`}
-              />
+              <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+                <textarea
+                  value={p}
+                  onChange={(e) =>
+                    set({ paragraphs: (value.paragraphs || []).map((x, k) => (k === i ? e.target.value : x)) })
+                  }
+                  rows={5}
+                  suppressHydrationWarning
+                  className={`${inputCls} resize-y max-h-64 overflow-y-auto`}
+                />
+                <TaField
+                  label={m.textLabel}
+                  textarea
+                  rows={5}
+                  value={(value.paragraphsTa || [])[i] || ""}
+                  onChange={(e) =>
+                    set({
+                      paragraphsTa: (value.paragraphs || []).map((_, k) =>
+                        k === i ? e.target.value : (value.paragraphsTa || [])[k] || ""
+                      )
+                    })
+                  }
+                  placeholder={site.dashboard.bilingual.placeholder}
+                />
+              </span>
               <button
                 type="button"
-                onClick={() => set({ paragraphs: (value.paragraphs || []).filter((_, k) => k !== i) })}
+                onClick={() =>
+                  set({
+                    paragraphs: (value.paragraphs || []).filter((_, k) => k !== i),
+                    paragraphsTa: (value.paragraphsTa || []).filter((_, k) => k !== i)
+                  })
+                }
                 aria-label={m.remove}
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-plum/30 text-lg text-plum transition-colors hover:border-plum"
+                className="mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-plum/30 text-lg text-plum transition-colors hover:border-plum"
               >
                 <span aria-hidden="true">×</span>
               </button>
@@ -182,7 +230,12 @@ export default function AboutManager() {
           <span>
             <button
               type="button"
-              onClick={() => set({ paragraphs: [...(value.paragraphs || []), ""] })}
+              onClick={() =>
+                set({
+                  paragraphs: [...(value.paragraphs || []), ""],
+                  paragraphsTa: [...(value.paragraphsTa || []), ""]
+                })
+              }
               className={miniBtn}
             >
               {m.addPara}

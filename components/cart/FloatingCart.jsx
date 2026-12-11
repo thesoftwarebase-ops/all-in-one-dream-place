@@ -1,6 +1,6 @@
 "use client";
 
-import { site } from "@/data/site";
+import { useLanguage } from "@/components/language/LanguageProvider";
 import { useCart } from "./CartProvider";
 
 function CartIcon({ className = "" }) {
@@ -16,6 +16,7 @@ function CartIcon({ className = "" }) {
 // Floating cart bubble — mobile only, above the WhatsApp float,
 // visible only while the cart has items.
 export default function FloatingCart() {
+  const { site } = useLanguage();
   const { count, openCart } = useCart();
   if (!count) return null;
   return (

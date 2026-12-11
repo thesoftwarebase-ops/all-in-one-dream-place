@@ -14,8 +14,8 @@
   --color-gold: #D4A73C;
   --color-whatsapp: #25D366;
 
-  --font-tagline: "Dancing Script", "Segoe Script", cursive;
-  --font-card: "Cormorant Garamond", Georgia, serif;
+  --font-tagline: "Dancing Script", "Hind Madurai", "Segoe Script", cursive;
+  --font-card: "Cormorant Garamond", "Hind Madurai", Georgia, serif;
   --font-body: "Hind Madurai", system-ui, -apple-system, sans-serif;
 }
 
@@ -68,6 +68,58 @@ body {
   color: var(--color-ink);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
+}
+
+/* Tamil script reads larger than Latin at the same pixel size, and Tamil
+   words are longer than their English labels. Keep words intact where
+   possible, balance heading lines (no orphaned punctuation) and use a
+   calmer display scale so headings don't crowd cards and buttons. */
+[data-lang="ta"] {
+  overflow-wrap: break-word;
+}
+
+/* The root skip link sits outside the language provider, so swap its
+   label using the html lang the public layout sets from the cookie. */
+.skip-ta {
+  display: none;
+}
+
+html[lang="ta"] .skip-ta {
+  display: inline;
+}
+
+html[lang="ta"] .skip-en {
+  display: none;
+}
+
+[data-lang="ta"] :is(h1, h2) {
+  text-wrap: balance;
+}
+
+[data-lang="ta"] h1 {
+  font-size: 1.875rem;
+  line-height: 1.2;
+}
+
+[data-lang="ta"] h2 {
+  font-size: 1.75rem;
+  line-height: 1.3;
+}
+
+/* One very long Tamil word (வாடிக்கையாளர்கள்) would split on narrow
+   phones; a slightly smaller size keeps it on one line. */
+[data-lang="ta"] h1.clients-heading {
+  font-size: 1.625rem;
+}
+
+@media (min-width: 640px) {
+  [data-lang="ta"] h1 {
+    font-size: 3.25rem;
+  }
+
+  [data-lang="ta"] h2 {
+    font-size: 2.25rem;
+  }
 }
 
 ::selection {

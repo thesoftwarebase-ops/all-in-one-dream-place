@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { verifySession, bearerToken } from "@/lib/admin-auth";
-import { getServices, setServices } from "@/lib/content";
+import { getServicesForAdmin, setServices } from "@/lib/content";
 import { site } from "@/data/site";
 
 async function authed(request) {
@@ -14,7 +14,7 @@ function denied() {
 export async function GET(request) {
   if (!(await authed(request))) return denied();
   try {
-    return NextResponse.json({ ok: true, services: await getServices() });
+    return NextResponse.json({ ok: true, services: await getServicesForAdmin() });
   } catch (e) {
     console.error("admin services read error:", e);
     return NextResponse.json({ ok: false, error: "Could not load services." }, { status: 500 });

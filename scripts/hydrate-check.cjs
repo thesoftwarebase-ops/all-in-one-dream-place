@@ -51,6 +51,8 @@ const ALLOW = [
   ["components\\ui\\SmoothScroll.jsx", "window.scrollTo", "inside route-change effect only"],
   ["components\\ui\\SmoothScroll.jsx", "window.matchMedia", "inside init effect only (verified by read)"],
   ["components\\admin\\SettingsManager.jsx", "window.dispatchEvent", "inside save/forget handlers only; never rendered"],
+  ["components\\admin\\SeoManager.jsx", "navigator.clipboard", "inside copy handler only; never rendered"],
+  ["components\\admin\\SeoManager.jsx", "window.confirm", "inside reset handler only; never rendered"],
   ["components\\admin\\SettingsManager.jsx", "window.confirm", "inside forget handler only; never rendered"],
   ["components\\MediaBaseProvider.jsx", "window.addEventListener", "inside mount effect only; never rendered"],
   ["components\\MediaBaseProvider.jsx", "window.removeEventListener", "inside effect cleanup only; never rendered"],
@@ -63,7 +65,11 @@ const ALLOW = [
   ["components\\services\\SubtopicCard.jsx", "document.body.style", "inside lightbox effect only; never rendered"],
   ["components\\services\\ClientGallery.jsx", "document.addEventListener", "inside lightbox effect only; never rendered"],
   ["components\\services\\ClientGallery.jsx", "document.removeEventListener", "inside effect cleanup only; never rendered"],
-  ["components\\services\\ClientGallery.jsx", "document.body.style", "inside lightbox effect only; never rendered"]
+  ["components\\services\\ClientGallery.jsx", "document.body.style", "inside lightbox effect only; never rendered"],
+  ["components\\language\\LanguageProvider.jsx", "document.documentElement.lang", "inside mount effect only; never rendered"],
+  ["components\\language\\LanguageProvider.jsx", "document.cookie", "inside setLang handler only; never rendered"],
+  ["components\\language\\LanguageProvider.jsx", "document.body.style", "inside pending-lock effect only; never rendered"],
+  ["app\\(site)\\layout.jsx", "document.cookie.match", "pre-hydration <script> string only; never rendered by React"]
 ];
 
 // Server-only modules emit no client HTML — time/proofs there are safe.
@@ -110,8 +116,12 @@ for (const d of ["components", "app"]) {
   }
 }
 
-// usePathname consumers must render under layout's Suspense boundary.
-const layoutSrc = fs.readFileSync(path.join(ROOT, "app", "layout.jsx"), "utf8");
+// usePathname consumers must render under a Suspense boundary. Public
+// routes use the (site) layout; admin/login keep the root boundary.
+const layoutSrc = [
+  fs.readFileSync(path.join(ROOT, "app", "layout.jsx"), "utf8"),
+  fs.readFileSync(path.join(ROOT, "app", "(site)", "layout.jsx"), "utf8")
+].join("\n");
 const hasSuspense = /<Suspense[\s>]/.test(layoutSrc);
 const users = [];
 for (const d of ["components", "app"]) {

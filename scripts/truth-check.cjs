@@ -24,12 +24,13 @@ function walk(dir, out = []) {
   return out;
 }
 
-// 1. data/ must contain exactly one module: site.js
+// 1. data/ holds the English source plus the optional Tamil draft copy.
 const dataFiles = fs.readdirSync(path.join(ROOT, "data")).filter((f) => f.endsWith(".js"));
-if (dataFiles.length !== 1 || dataFiles[0] !== "site.js") {
-  flag("data/ should contain only site.js, found: " + dataFiles.join(", "));
+const allowedData = new Set(["site.js", "site-ta.js"]);
+if (!dataFiles.includes("site.js") || !dataFiles.every((f) => allowedData.has(f))) {
+  flag("data/ should contain site.js (and optional site-ta.js), found: " + dataFiles.join(", "));
 } else {
-  console.log("[truth] data/ contains only site.js");
+  console.log("[truth] data/ contains site.js and its Tamil translation module");
 }
 
 // 2. Nobody may import any other data module.
@@ -82,6 +83,8 @@ const PASS_THROUGH = new Set([
   "components\\ui\\SocialIcons.jsx",
   "components\\MediaBaseProvider.jsx",
   "components\\cart\\CartProvider.jsx",
+  "components\\language\\LanguageProvider.jsx",
+  "components\\language\\LanguageLoader.jsx",
   "components\\services\\SubtopicCard.jsx"
 ]);
 for (const f of srcFiles) {
@@ -90,10 +93,17 @@ for (const f of srcFiles) {
   if (rel.startsWith("lib" + path.sep)) continue; // infrastructure, no UI copy
   if (rel.startsWith("app" + path.sep + "api")) continue; // JSON-only routes
   if (PASS_THROUGH.has(rel)) continue;
-  if (!/from ["']@\/data\/site["']/.test(fs.readFileSync(f, "utf8"))) {
-    flag(`${rel} renders UI without importing @/data/site`);
+  const src = fs.readFileSync(f, "utf8");
+  // Updated for bilingual rendering: UI reads either the English seed,
+  // the server-localized config, or the language context.
+  const readsSite =
+    /from ["']@\/data\/site["']/.test(src) ||
+    /from ["']@\/lib\/public-site["']/.test(src) ||
+    /useLanguage\(\)/.test(src);
+  if (!readsSite) {
+    flag(`${rel} renders UI without reading site copy`);
   }
 }
 
-console.log(problems === 0 ? "TRUTH AUDIT: site.js is the single source" : `TRUTH AUDIT: ${problems} problem(s)`);
+console.log(problems === 0 ? "TRUTH AUDIT: site copy has one source" : `TRUTH AUDIT: ${problems} problem(s)`);
 process.exit(problems === 0 ? 0 : 1);

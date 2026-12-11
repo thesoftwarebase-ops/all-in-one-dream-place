@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { site, getWaNumber } from "@/data/site";
+import { site as seedSite, getWaNumber } from "@/data/site";
 import { buildEnquiryMessage } from "@/lib/whatsapp";
+import { useLanguage } from "@/components/language/LanguageProvider";
 import Reveal from "../ui/Reveal";
 import SectionHeading from "../ui/SectionHeading";
 import { InstagramIcon, WhatsAppIcon } from "../ui/SocialIcons";
@@ -55,6 +56,7 @@ function AlertIcon() {
 }
 
 export default function EnquiryForm({ contactEmail = "" } = {}) {
+  const { site, lang } = useLanguage();
   const [values, setValues] = useState(initial);
   const [status, setStatus] = useState("idle");
   const [message, setMessage] = useState("");
@@ -81,7 +83,7 @@ export default function EnquiryForm({ contactEmail = "" } = {}) {
       const res = await fetch("/api/enquire", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, company_website: honeypot })
+        body: JSON.stringify({ ...values, company_website: honeypot, lang })
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) {
@@ -98,8 +100,8 @@ export default function EnquiryForm({ contactEmail = "" } = {}) {
         const received = new Date().toLocaleString("en-IN", { dateStyle: "long", timeStyle: "short" });
         const body = {
           subject: `New enquiry — ${values.name || "Website form"}`,
-          from_name: site.name,
-          message: [buildEnquiryMessage(values), `Received: ${received}`, "Source: website enquiry form"].join("\n")
+          from_name: seedSite.name,
+          message: [buildEnquiryMessage(values, seedSite), `Received: ${received}`, "Source: website enquiry form"].join("\n")
         };
         notifyKeys.forEach((accessKey) => {
           fetch("https://api.web3forms.com/submit", {
@@ -148,7 +150,7 @@ export default function EnquiryForm({ contactEmail = "" } = {}) {
           {/* Direct-contact panel */}
           <Reveal className="lg:col-span-2">
             <aside className="flex h-full flex-col gap-4 rounded-3xl border border-lavender/50 bg-plum-deep p-6 text-white sm:p-7">
-              <p className="font-tagline text-3xl font-bold text-lavender-soft">{f.sideHeading}</p>
+              <p className={`text-balance font-tagline font-bold text-lavender-soft ${lang === "ta" ? "text-xl" : "text-3xl"}`}>{f.sideHeading}</p>
               <a
                 href={waHref}
                 target="_blank"
@@ -175,7 +177,7 @@ export default function EnquiryForm({ contactEmail = "" } = {}) {
                       <path d="m5.5 8.5 6.5 5.5 6.5-5.5" stroke="#EA4335" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </span>
-                  <span className="min-w-0">
+                  <span className="min-w-0 flex-1">
                     <span className="block text-sm font-medium text-white/70">{f.emailInstead}</span>
                     <span className="block break-all text-lg font-bold text-white">{contactEmail}</span>
                   </span>
@@ -246,7 +248,7 @@ export default function EnquiryForm({ contactEmail = "" } = {}) {
 
             <div className="honeypot" aria-hidden="true">
               <label>
-                Company website
+                {f.honeypot}
                 <input
                   type="text"
                   name="company_website"

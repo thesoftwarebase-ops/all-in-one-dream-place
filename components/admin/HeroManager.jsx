@@ -7,12 +7,14 @@ import { site } from "@/data/site";
 import { mediaImage } from "@/lib/media";
 import { useMediaBase } from "@/components/MediaBaseProvider";
 import { uploadImage, adminToken, authHeaders } from "./upload";
+import { TaField } from "./Bilingual";
 
 export default function HeroManager() {
   const base = useMediaBase();
   const m = site.dashboard.heroMgr;
   const [slides, setSlides] = useState([]);
   const [note, setNote] = useState("");
+  const [noteTa, setNoteTa] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [busyIdx, setBusyIdx] = useState(-1);
@@ -27,6 +29,7 @@ export default function HeroManager() {
         if (live) {
           setSlides(data.slides || []);
           setNote(typeof data.note === "string" ? data.note : "");
+          setNoteTa(typeof data.noteTa === "string" ? data.noteTa : "");
         }
       })
       .catch((err) => toast.error(err.message))
@@ -40,6 +43,10 @@ export default function HeroManager() {
 
   function setAlt(i, alt) {
     setSlides((ss) => ss.map((s, k) => (k === i ? { ...s, alt } : s)));
+  }
+
+  function setAltTa(i, altTa) {
+    setSlides((ss) => ss.map((s, k) => (k === i ? { ...s, altTa } : s)));
   }
 
   async function replace(i, file) {
@@ -65,12 +72,13 @@ export default function HeroManager() {
       const res = await fetch("/api/admin/hero", {
         method: "PUT",
         headers: authHeaders(),
-        body: JSON.stringify({ slides, note })
+        body: JSON.stringify({ slides, note, noteTa })
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error(data.error || "Save failed.");
       setSlides(data.slides || slides);
       if (typeof data.note === "string") setNote(data.note);
+      if (typeof data.noteTa === "string") setNoteTa(data.noteTa);
       toast.success(m.saved);
     } catch (err) {
       toast.error(err.message);
@@ -100,6 +108,13 @@ export default function HeroManager() {
           placeholder={m.notePlaceholder}
           className="w-full rounded-xl border border-plum/30 bg-white px-4 py-2.5 text-[15px] text-ink focus:border-orchid focus:outline-none focus:ring-2 focus:ring-orchid/40"
         />
+        <TaField
+          label={m.noteLabel}
+          value={noteTa}
+          onChange={(e) => setNoteTa(e.target.value)}
+          maxLength={120}
+          placeholder={site.dashboard.bilingual.placeholder}
+        />
       </div>
 
       <ul className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -117,7 +132,7 @@ export default function HeroManager() {
               <span aria-hidden="true" className="absolute left-3 top-3 rounded-full bg-plum-deep/50 px-2.5 py-1 font-tagline text-lg font-bold leading-none text-white backdrop-blur-sm">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <span className="absolute inset-x-0 bottom-0 p-3">
+              <span className="absolute inset-x-0 bottom-0 flex flex-col gap-1.5 p-3">
                 <input
                   value={s.alt || ""}
                   onChange={(e) => setAlt(i, e.target.value)}
@@ -125,6 +140,14 @@ export default function HeroManager() {
                   aria-label={m.alt}
                   placeholder={m.alt}
                   className="w-full rounded-xl border border-white/40 bg-plum-deep/45 px-3 py-2 text-sm font-medium text-white backdrop-blur-sm placeholder:text-white/60 focus:border-orchid focus:outline-none"
+                />
+                <input
+                  value={s.altTa || ""}
+                  onChange={(e) => setAltTa(i, e.target.value)}
+                  suppressHydrationWarning
+                  aria-label={`${m.alt} — ${site.dashboard.bilingual.label}`}
+                  placeholder={site.dashboard.bilingual.placeholder}
+                  className="w-full rounded-xl border border-dashed border-white/50 bg-plum-deep/55 px-3 py-2 text-sm font-medium text-white backdrop-blur-sm placeholder:text-white/60 focus:border-orchid focus:outline-none"
                 />
               </span>
             </span>
@@ -166,7 +189,7 @@ export default function HeroManager() {
         <li>
           <button
             type="button"
-            onClick={() => setSlides((ss) => [...ss, { src: "/random.jpg", alt: "" }])}
+            onClick={() => setSlides((ss) => [...ss, { src: "/random.jpg", alt: "", altTa: "" }])}
             className="flex h-full min-h-[260px] w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-lavender/60 text-plum transition-all hover:-translate-y-1 hover:border-lavender hover:bg-lavender/5"
           >
             <span aria-hidden="true" className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-plum font-tagline text-3xl font-bold leading-none text-white">

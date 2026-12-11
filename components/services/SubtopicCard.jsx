@@ -2,16 +2,21 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { site } from "@/data/site";
 import { mediaImage } from "@/lib/media";
 import { useMediaBase } from "@/components/MediaBaseProvider";
+import { useLanguage } from "@/components/language/LanguageProvider";
+import { pick } from "@/lib/i18n";
 import { subtopicItem } from "@/lib/cart";
 import AddToCartButton from "@/components/cart/AddToCartButton";
 
 // Subtopic product card. Tapping the photo opens a photo viewer with a
 // carousel (when there are multiple images), ×, arrows and swipe support.
 export default function SubtopicCard({ service, subtopic }) {
+  const { site, lang } = useLanguage();
   const base = useMediaBase();
+  const title = pick(lang, subtopic.title, subtopic.titleTa);
+  const text = pick(lang, subtopic.text, subtopic.textTa);
+  const serviceTitle = pick(lang, service.title, service.titleTa);
   const images = [...new Set([subtopic.image, ...(subtopic.gallery || [])].filter(Boolean))];
   const [open, setOpen] = useState(false);
   const [idx, setIdx] = useState(0);
@@ -45,7 +50,7 @@ export default function SubtopicCard({ service, subtopic }) {
           setIdx(0);
           setOpen(true);
         }}
-        aria-label={`${subtopic.title} — ${site.cart.viewPhotos}`}
+        aria-label={`${title} — ${site.cart.viewPhotos}`}
         className="group/photo flex flex-1 flex-col text-left"
       >
         <span className="relative block aspect-square w-full overflow-hidden bg-mist/50">
@@ -72,9 +77,9 @@ export default function SubtopicCard({ service, subtopic }) {
           </span>
         </span>
         <span className="flex flex-1 flex-col gap-1.5 p-3 pb-0 sm:p-4 sm:pb-0">
-          <span className="line-clamp-3 font-tagline text-lg font-bold leading-snug text-plum sm:text-xl">{subtopic.title}</span>
-          {subtopic.text ? (
-            <span className="text-[13px] leading-relaxed text-ink/75 sm:text-sm">{subtopic.text}</span>
+          <span className="line-clamp-3 font-tagline text-lg font-bold leading-snug text-plum sm:text-xl">{title}</span>
+          {text ? (
+            <span className="text-[13px] leading-relaxed text-ink/75 sm:text-sm">{text}</span>
           ) : null}
           <span className="mt-auto inline-flex items-center gap-1.5 pt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-orchid">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="h-3.5 w-3.5">
@@ -94,13 +99,13 @@ export default function SubtopicCard({ service, subtopic }) {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={subtopic.title}
+          aria-label={title}
           className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6"
         >
           <div aria-hidden="true" onClick={() => setOpen(false)} className="absolute inset-0 bg-plum-deep/85 backdrop-blur-sm" />
           <div className="cart-rise relative flex w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-lavender/50 bg-paper shadow-2xl">
             <div className="flex items-center justify-between gap-3 border-b border-lavender/40 px-4 py-3">
-              <p className="min-w-0 truncate font-tagline text-2xl font-bold text-plum">{subtopic.title}</p>
+              <p className="min-w-0 truncate font-tagline text-2xl font-bold text-plum">{title}</p>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
@@ -124,7 +129,7 @@ export default function SubtopicCard({ service, subtopic }) {
               {images[idx] ? (
                 <Image
                   src={mediaImage(images[idx], base)}
-                  alt={subtopic.title}
+                  alt={title}
                   fill
                   sizes="(max-width: 768px) 100vw, 672px"
                   className="object-contain"
@@ -162,7 +167,7 @@ export default function SubtopicCard({ service, subtopic }) {
                     key={`${src}-${i}`}
                     type="button"
                     onClick={() => setIdx(i)}
-                    aria-label={`${subtopic.title} — ${i + 1}`}
+                    aria-label={`${title} — ${i + 1}`}
                     aria-pressed={i === idx}
                     className={`relative h-12 w-12 overflow-hidden rounded-lg border transition-all ${
                       i === idx ? "border-lavender ring-2 ring-orchid/40" : "border-lavender/30 opacity-70 hover:opacity-100"
@@ -175,7 +180,7 @@ export default function SubtopicCard({ service, subtopic }) {
             ) : null}
 
             <div className="flex items-center justify-between gap-3 border-t border-lavender/40 px-4 py-3">
-              <span className="min-w-0 truncate text-sm font-medium text-ink/60">{service.title}</span>
+              <span className="min-w-0 truncate text-sm font-medium text-ink/60">{serviceTitle}</span>
               <AddToCartButton item={subtopicItem(service, subtopic)} />
             </div>
           </div>

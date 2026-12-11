@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { site } from "@/data/site";
 import { mediaImage } from "@/lib/media";
 import { useMediaBase } from "@/components/MediaBaseProvider";
+import { useLanguage } from "@/components/language/LanguageProvider";
 import Reveal from "../ui/Reveal";
 import SectionHeading from "../ui/SectionHeading";
 import { InstagramIcon } from "../ui/SocialIcons";
@@ -12,6 +12,7 @@ import { InstagramIcon } from "../ui/SocialIcons";
 // Photo-only review carousel. Each slide is the review screenshot the owner
 // uploaded, with its editable Instagram link in a bar below the photo.
 export default function Testimonials({ items }) {
+  const { site } = useLanguage();
   const t = site.testimonials;
   const base = useMediaBase();
   const list = (items ?? t.items).filter((x) => x?.image);

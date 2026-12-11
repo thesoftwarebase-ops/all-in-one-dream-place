@@ -7,6 +7,7 @@ import { site } from "@/data/site";
 import { mediaImage } from "@/lib/media";
 import { useMediaBase } from "@/components/MediaBaseProvider";
 import { uploadImage, adminToken, authHeaders } from "./upload";
+import { TaField, TaLabel, taInputCls } from "./Bilingual";
 
 const inputCls =
   "w-full rounded-xl border border-plum/30 bg-white px-4 py-2.5 text-[15px] text-ink focus:border-orchid focus:outline-none focus:ring-2 focus:ring-orchid/40";
@@ -92,6 +93,40 @@ export default function ServicesManager() {
   const removeFromList = (i, key, idx) =>
     setServices((ss) => ss.map((s, k) => (k === i ? { ...s, [key]: (s[key] || []).filter((_, j) => j !== idx) } : s)));
 
+  // Paired English + Tamil lists stay index-aligned: adding or removing
+  // a line always touches both arrays.
+  const patchPairedTa = (i, key, taKey, idx, value) =>
+    setServices((ss) =>
+      ss.map((s, k) => {
+        if (k !== i) return s;
+        const ta = (s[key] || []).map((_, j) => (s[taKey] || [])[j] || "");
+        ta[idx] = value;
+        return { ...s, [taKey]: ta };
+      })
+    );
+
+  const addPaired = (i, key, taKey, value) =>
+    setServices((ss) =>
+      ss.map((s, k) =>
+        k === i
+          ? { ...s, [key]: [...(s[key] || []), value], [taKey]: [...(s[taKey] || []), ""] }
+          : s
+      )
+    );
+
+  const removePaired = (i, key, taKey, idx) =>
+    setServices((ss) =>
+      ss.map((s, k) =>
+        k === i
+          ? {
+              ...s,
+              [key]: (s[key] || []).filter((_, j) => j !== idx),
+              [taKey]: (s[taKey] || []).filter((_, j) => j !== idx)
+            }
+          : s
+      )
+    );
+
   const patchShot = (i, j, value) =>
     setServices((ss) =>
       ss.map((s, k) =>
@@ -119,7 +154,13 @@ export default function ServicesManager() {
     setServices((ss) =>
       ss.map((s, k) =>
         k === i && (s.subtopics || []).length < 5
-          ? { ...s, subtopics: [...(s.subtopics || []), { title: "", text: "", image: "" }] }
+          ? {
+              ...s,
+              subtopics: [
+                ...(s.subtopics || []),
+                { title: "", titleTa: "", text: "", textTa: "", image: "" }
+              ]
+            }
           : s
       )
     );
@@ -230,11 +271,17 @@ export default function ServicesManager() {
       {
         slug: `new-service-${ss.length + 1}`,
         title: "New Service",
+        titleTa: "",
+        tileLabel: "",
+        tileLabelTa: "",
         blurb: "",
+        blurbTa: "",
         icon: "gift",
         image: "/random.jpg",
         details: [],
+        detailsTa: [],
         whyUs: [],
+        whyUsTa: [],
         gallery: [],
         clients: [],
         subtopics: []
@@ -256,12 +303,16 @@ export default function ServicesManager() {
       ...s,
       gallery: (s.gallery || []).map((g) => ({
         ...g,
-        caption: trim4(g.caption)
+        caption: trim4(g.caption),
+        captionTa: trim4(g.captionTa)
       })),
       clients: (s.clients || []).map((g) => ({
+        ...g,
         src: String(g.src || ""),
         caption: trim4(g.caption),
-        text: String(g.text || "").trim().slice(0, 220)
+        captionTa: trim4(g.captionTa),
+        text: String(g.text || "").trim().slice(0, 220),
+        textTa: String(g.textTa || "").trim().slice(0, 220)
       }))
     }));
   }
@@ -407,6 +458,20 @@ export default function ServicesManager() {
             </div>
             <Row label={t.blurbLabel}>
               <input value={s.blurb || ""} onChange={(e) => patch(i, "blurb", e.target.value)} suppressHydrationWarning className={inputCls} />
+              <TaField
+                label={t.blurbLabel}
+                value={s.blurbTa || ""}
+                onChange={(e) => patch(i, "blurbTa", e.target.value)}
+                placeholder={site.dashboard.bilingual.placeholder}
+              />
+            </Row>
+            <Row label={t.titleLabel}>
+              <TaField
+                label={t.titleLabel}
+                value={s.titleTa || ""}
+                onChange={(e) => patch(i, "titleTa", e.target.value)}
+                placeholder={site.dashboard.bilingual.placeholder}
+              />
             </Row>
             <Row label={t.tileLabelLabel}>
               <p className="-mt-1 mb-2 text-[13px] text-ink/60">{t.tileLabelNote}</p>
@@ -416,6 +481,13 @@ export default function ServicesManager() {
                 suppressHydrationWarning
                 placeholder={s.title || t.titleLabel}
                 className={inputCls}
+              />
+              <TaField
+                label={t.tileLabelLabel}
+                value={s.tileLabelTa || ""}
+                onChange={(e) => patch(i, "tileLabelTa", e.target.value)}
+                maxLength={40}
+                placeholder={site.dashboard.bilingual.placeholder}
               />
             </Row>
             <Row label={t.imageLabel}>
@@ -442,15 +514,25 @@ export default function ServicesManager() {
             </Row>
 
             <Row label={t.detailsLabel}>
-              <span className="flex flex-col gap-2">
+              <span className="flex flex-col gap-3">
                 {(s.details || []).map((d, j) => (
-                  <span key={j} className="flex items-center gap-2">
-                    <input value={d} onChange={(e) => patchList(i, "details", j, e.target.value)} suppressHydrationWarning className={inputCls} />
-                    <XButton onClick={() => removeFromList(i, "details", j)} label={t.remove} />
+                  <span key={j} className="flex items-start gap-2">
+                    <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+                      <input value={d} onChange={(e) => patchList(i, "details", j, e.target.value)} suppressHydrationWarning className={inputCls} />
+                      <input
+                        value={(s.detailsTa || [])[j] || ""}
+                        onChange={(e) => patchPairedTa(i, "details", "detailsTa", j, e.target.value)}
+                        suppressHydrationWarning
+                        aria-label={`${t.detailsLabel} — ${site.dashboard.bilingual.label}`}
+                        placeholder={site.dashboard.bilingual.placeholder}
+                        className={taInputCls}
+                      />
+                    </span>
+                    <XButton onClick={() => removePaired(i, "details", "detailsTa", j)} label={t.remove} />
                   </span>
                 ))}
                 <span>
-                  <button type="button" onClick={() => addToList(i, "details", "")} className={miniBtn}>
+                  <button type="button" onClick={() => addPaired(i, "details", "detailsTa", "")} className={miniBtn}>
                     {t.addLine}
                   </button>
                 </span>
@@ -458,15 +540,25 @@ export default function ServicesManager() {
             </Row>
 
             <Row label={t.whyUsLabel}>
-              <span className="flex flex-col gap-2">
+              <span className="flex flex-col gap-3">
                 {(s.whyUs || []).map((d, j) => (
-                  <span key={j} className="flex items-center gap-2">
-                    <input value={d} onChange={(e) => patchList(i, "whyUs", j, e.target.value)} suppressHydrationWarning className={inputCls} />
-                    <XButton onClick={() => removeFromList(i, "whyUs", j)} label={t.remove} />
+                  <span key={j} className="flex items-start gap-2">
+                    <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+                      <input value={d} onChange={(e) => patchList(i, "whyUs", j, e.target.value)} suppressHydrationWarning className={inputCls} />
+                      <input
+                        value={(s.whyUsTa || [])[j] || ""}
+                        onChange={(e) => patchPairedTa(i, "whyUs", "whyUsTa", j, e.target.value)}
+                        suppressHydrationWarning
+                        aria-label={`${t.whyUsLabel} — ${site.dashboard.bilingual.label}`}
+                        placeholder={site.dashboard.bilingual.placeholder}
+                        className={taInputCls}
+                      />
+                    </span>
+                    <XButton onClick={() => removePaired(i, "whyUs", "whyUsTa", j)} label={t.remove} />
                   </span>
                 ))}
                 <span>
-                  <button type="button" onClick={() => addToList(i, "whyUs", "")} className={miniBtn}>
+                  <button type="button" onClick={() => addPaired(i, "whyUs", "whyUsTa", "")} className={miniBtn}>
                     {t.addLine}
                   </button>
                 </span>
@@ -522,7 +614,23 @@ export default function ServicesManager() {
                     </span>
                     <span className="flex min-w-0 flex-1 flex-col gap-2">
                       <input value={st.title || ""} placeholder={t.subtopicTitle} onChange={(e) => patchSubtopic(i, j, { title: e.target.value })} suppressHydrationWarning className={inputCls} />
+                      <input
+                        value={st.titleTa || ""}
+                        aria-label={`${t.subtopicTitle} — ${site.dashboard.bilingual.label}`}
+                        placeholder={site.dashboard.bilingual.placeholder}
+                        onChange={(e) => patchSubtopic(i, j, { titleTa: e.target.value })}
+                        suppressHydrationWarning
+                        className={taInputCls}
+                      />
                       <input value={st.text || ""} placeholder={t.subtopicText} onChange={(e) => patchSubtopic(i, j, { text: e.target.value })} suppressHydrationWarning className={inputCls} />
+                      <input
+                        value={st.textTa || ""}
+                        aria-label={`${t.subtopicText} — ${site.dashboard.bilingual.label}`}
+                        placeholder={site.dashboard.bilingual.placeholder}
+                        onChange={(e) => patchSubtopic(i, j, { textTa: e.target.value })}
+                        suppressHydrationWarning
+                        className={taInputCls}
+                      />
                       <span>
                         <span className="mb-1 block text-[12px] font-bold text-ink/70">{t.subtopicGallery}</span>
                         <span className="flex flex-wrap gap-1.5">
@@ -663,6 +771,17 @@ export default function ServicesManager() {
                     />
                     <span className={`px-2 pb-1 text-xs font-semibold ${(g.caption || "").trim().split(/\s+/).filter(Boolean).length > 4 ? "text-plum" : "text-ink/60"}`}>
                       {(g.caption || "").trim().split(/\s+/).filter(Boolean).length}/4 {t.captionWords}                    </span>
+                    <span className="block px-2 pb-2">
+                      <TaLabel label={t.captionLabel} />
+                      <input
+                        value={g.captionTa || ""}
+                        placeholder={site.dashboard.bilingual.placeholder}
+                        onChange={(e) => patchShot(i, j, { captionTa: e.target.value })}
+                        suppressHydrationWarning
+                        aria-label={`${t.captionLabel} — ${site.dashboard.bilingual.label}`}
+                        className={taInputCls}
+                      />
+                    </span>
                   </span>
                 ))}
                 {(s.gallery || []).length >= 16 ? (
@@ -670,7 +789,7 @@ export default function ServicesManager() {
                 ) : (
                 <button
                   type="button"
-                  onClick={() => addToList(i, "gallery", { src: "/random.jpg", caption: "", featured: false })}
+                  onClick={() => addToList(i, "gallery", { src: "/random.jpg", caption: "", captionTa: "", featured: false })}
                   className="flex min-h-[120px] items-center justify-center rounded-xl border border-dashed border-lavender/60 text-3xl text-orchid transition-colors hover:border-lavender hover:bg-lavender/5"
                   aria-label={t.addShot}
                 >
@@ -747,6 +866,27 @@ export default function ServicesManager() {
                       spellCheck="false"
                       className="mt-0.5 block w-full resize-none rounded-lg border border-lavender/60 bg-white px-2 py-1.5 text-[13px] leading-snug text-ink focus:border-orchid focus:outline-none"
                     />
+                    <span className="block px-2 pb-2">
+                      <TaLabel label={t.captionLabel} />
+                      <input
+                        value={g.captionTa || ""}
+                        placeholder={site.dashboard.bilingual.placeholder}
+                        onChange={(e) => patchClient(i, j, { captionTa: e.target.value })}
+                        suppressHydrationWarning
+                        aria-label={`${t.captionLabel} — ${site.dashboard.bilingual.label}`}
+                        className={taInputCls}
+                      />
+                      <textarea
+                        value={g.textTa || ""}
+                        placeholder={site.dashboard.bilingual.placeholder}
+                        onChange={(e) => patchClient(i, j, { textTa: e.target.value })}
+                        rows={2}
+                        suppressHydrationWarning
+                        aria-label={`${t.clientDescLabel} — ${site.dashboard.bilingual.label}`}
+                        spellCheck="false"
+                        className={`${taInputCls} mt-1.5 resize-none`}
+                      />
+                    </span>
                   </span>
                 ))}
                 {(s.clients || []).length >= 15 ? (
@@ -754,7 +894,7 @@ export default function ServicesManager() {
                 ) : (
                   <button
                     type="button"
-                    onClick={() => addToList(i, "clients", { src: "/random.jpg", caption: "" })}
+                    onClick={() => addToList(i, "clients", { src: "/random.jpg", caption: "", captionTa: "", text: "", textTa: "" })}
                     className="flex min-h-[120px] items-center justify-center rounded-xl border border-dashed border-lavender/60 text-3xl text-orchid transition-colors hover:border-lavender hover:bg-lavender/5"
                     aria-label={t.addShot}
                   >
@@ -898,11 +1038,17 @@ export default function ServicesManager() {
       {
         slug: `new-service-${ss.length + 1}`,
         title: "New Service",
+        titleTa: "",
+        tileLabel: "",
+        tileLabelTa: "",
         blurb: "",
+        blurbTa: "",
         icon: "gift",
         image: "/random.jpg",
         details: [],
+        detailsTa: [],
         whyUs: [],
+        whyUsTa: [],
         gallery: [],
         clients: [],
         subtopics: []

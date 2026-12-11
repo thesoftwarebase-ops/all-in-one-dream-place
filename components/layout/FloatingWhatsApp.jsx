@@ -1,6 +1,8 @@
-import { site, getWaNumber, floatingAriaLabel } from "@/data/site";
+import { getWaNumber } from "@/data/site";
+import { getPublicSite } from "@/lib/public-site";
 
-export default function FloatingWhatsApp() {
+export default async function FloatingWhatsApp() {
+  const site = await getPublicSite();
   const waNumber = getWaNumber();
   const href = `https://wa.me/${waNumber}?text=${encodeURIComponent(site.whatsappGreeting)}`;
   return (
@@ -8,7 +10,7 @@ export default function FloatingWhatsApp() {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={floatingAriaLabel}
+      aria-label={`${site.footer.whatsappLabel} — ${site.name}`}
       className="fixed bottom-5 right-5 z-50 inline-flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-lg transition-transform hover:scale-105"
     >
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-7 w-7">

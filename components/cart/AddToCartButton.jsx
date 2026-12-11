@@ -1,13 +1,14 @@
 "use client";
 
 import { toast } from "sonner";
-import { site } from "@/data/site";
+import { useLanguage } from "@/components/language/LanguageProvider";
 import { lineKey } from "@/lib/cart";
 import { useCart } from "./CartProvider";
 
 // Toggles one cart line. `item` comes from serviceItem()/subtopicItem().
 // Adding gives instant feedback: badge pop + toast with a cart shortcut.
 export default function AddToCartButton({ item, compact = false, className = "" }) {
+  const { site, lang } = useLanguage();
   const { has, toggle, openCart } = useCart();
   const added = has(lineKey(item));
 
@@ -51,20 +52,27 @@ export default function AddToCartButton({ item, compact = false, className = "" 
     );
   }
 
+  // Tamil's "add to cart" is long enough to wrap a narrow product card
+  // into three lines; use the short label on the button and keep the full
+  // wording in the accessible name.
+  const label = lang === "ta"
+    ? (added ? site.cart.addedShort : site.cart.addShort)
+    : (added ? site.cart.added : site.cart.add);
+
   return (
     <button
       type="button"
       aria-pressed={added}
       aria-label={added ? site.cart.added : site.cart.add}
       onClick={handle}
-      className={`inline-flex items-center justify-center gap-2 rounded-full border px-4 py-2 text-sm font-bold transition-all hover:-translate-y-0.5 active:scale-[0.98] ${
+      className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-bold transition-all hover:-translate-y-0.5 active:scale-[0.98] ${
         added
           ? "border-plum bg-plum text-white"
           : "border-lavender bg-lavender/15 text-plum hover:border-orchid hover:bg-lavender/25"
       } ${className}`}
     >
       <span aria-hidden="true">{added ? "✓" : "+"}</span>
-      {added ? site.cart.added : site.cart.add}
+      {label}
     </button>
   );
 }

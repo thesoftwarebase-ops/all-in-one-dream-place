@@ -2,15 +2,19 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { site } from "@/data/site";
 import { mediaImage } from "@/lib/media";
 import { useMediaBase } from "@/components/MediaBaseProvider";
+import { useLanguage } from "@/components/language/LanguageProvider";
+import { pick } from "@/lib/i18n";
 
 // Client photo gallery: square tiles; tapping opens a carousel lightbox
 // with ×, arrows, swipe, keyboard controls and per-photo captions.
 export default function ClientGallery({ items, title }) {
+  const { site, lang } = useLanguage();
   const base = useMediaBase();
   const list = (items || []).filter((g) => g?.src);
+  const captionOf = (g) => pick(lang, g?.caption, g?.captionTa);
+  const textOf = (g) => pick(lang, g?.text, g?.textTa);
   const [open, setOpen] = useState(false);
   const [idx, setIdx] = useState(0);
   const [touchX, setTouchX] = useState(null);
@@ -48,22 +52,22 @@ export default function ClientGallery({ items, title }) {
                 setIdx(i);
                 setOpen(true);
               }}
-              aria-label={`${g.caption || title} — ${i + 1}`}
+              aria-label={`${captionOf(g) || title} — ${i + 1}`}
               className="group/photo relative block w-full overflow-hidden rounded-2xl border border-lavender/40 bg-mist/40 text-left shadow-[0_10px_26px_-18px_rgba(51,11,69,0.4)] transition-all duration-300 hover:-translate-y-1 hover:border-lavender hover:shadow-[0_20px_40px_-20px_rgba(51,11,69,0.5)] active:scale-[0.98]"
             >
               <span className="relative block aspect-square overflow-hidden">
                 <Image
                   src={mediaImage(g.src, base)}
-                  alt={g.caption || title}
+                  alt={captionOf(g) || title}
                   fill
                   loading="lazy"
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 30vw"
                   className="object-cover transition-transform duration-300 group-hover/photo:scale-105"
                 />
               </span>
-              {g.caption ? (
+              {captionOf(g) ? (
                 <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-plum-deep/75 to-transparent px-3 pb-2 pt-10 font-tagline text-lg font-bold leading-tight text-white">
-                  {g.caption}
+                  {captionOf(g)}
                 </span>
               ) : null}
             </button>
@@ -76,7 +80,7 @@ export default function ClientGallery({ items, title }) {
           <div aria-hidden="true" onClick={() => setOpen(false)} className="absolute inset-0 bg-plum-deep/85 backdrop-blur-sm" />
           <div className="cart-rise relative flex w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-lavender/50 bg-paper shadow-2xl">
             <div className="flex items-center justify-between gap-3 border-b border-lavender/40 px-4 py-3">
-              <p className="min-w-0 truncate font-tagline text-2xl font-bold text-plum">{current?.caption || title}</p>
+              <p className="min-w-0 truncate font-tagline text-2xl font-bold text-plum">{captionOf(current) || title}</p>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
@@ -98,7 +102,7 @@ export default function ClientGallery({ items, title }) {
               }}
             >
               {current?.src ? (
-                <Image src={mediaImage(current.src, base)} alt={current.caption || title} fill sizes="(max-width: 768px) 100vw, 672px" className="object-contain" />
+                <Image src={mediaImage(current.src, base)} alt={captionOf(current) || title} fill sizes="(max-width: 768px) 100vw, 672px" className="object-contain" />
               ) : null}
               {count > 1 ? (
                 <>
@@ -125,7 +129,7 @@ export default function ClientGallery({ items, title }) {
               ) : null}
             </div>
 
-            {current?.text ? <p className="border-t border-lavender/40 px-5 py-3 text-sm leading-relaxed text-ink/75">{current.text}</p> : null}
+            {textOf(current) ? <p className="border-t border-lavender/40 px-5 py-3 text-sm leading-relaxed text-ink/75">{textOf(current)}</p> : null}
 
             {count > 1 ? (
               <div className="flex items-center justify-center gap-2 border-t border-lavender/40 px-4 py-3">
@@ -134,7 +138,7 @@ export default function ClientGallery({ items, title }) {
                     key={`${g.src}-t${i}`}
                     type="button"
                     onClick={() => setIdx(i)}
-                    aria-label={`${g.caption || title} — ${i + 1}`}
+                    aria-label={`${captionOf(g) || title} — ${i + 1}`}
                     aria-pressed={i === idx}
                     className={`relative h-12 w-12 overflow-hidden rounded-lg border transition-all ${
                       i === idx ? "border-lavender ring-2 ring-orchid/40" : "border-lavender/30 opacity-70 hover:opacity-100"

@@ -1,11 +1,13 @@
 import Link from "next/link";
-import { site, getWaNumber } from "@/data/site";
+import { getWaNumber } from "@/data/site";
+import { getPublicSite } from "@/lib/public-site";
 import Reveal from "./Reveal";
 import SectionDivider from "./SectionDivider";
 import { WhatsAppIcon } from "./SocialIcons";
 
 // Shared closing band. Rendered at the end of every page.
-export default function CtaBand() {
+export default async function CtaBand() {
+  const site = await getPublicSite();
   const c = site.cta;
   const waHref = `https://wa.me/${getWaNumber()}?text=${encodeURIComponent(site.whatsappGreeting)}`;
   return (

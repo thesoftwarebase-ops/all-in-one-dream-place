@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { site } from "@/data/site";
+import { useLanguage } from "@/components/language/LanguageProvider";
 
 const PETALS = [
   "#E6CDE9",
@@ -18,6 +18,7 @@ const PETALS = [
 // Full-screen brand loader. Pure CSS animation (transform/opacity only),
 // unmounts after fade. Text comes from site.js.
 export default function SiteLoader() {
+  const { site } = useLanguage();
   const [leaving, setLeaving] = useState(false);
   const [gone, setGone] = useState(false);
   const pathname = usePathname();
@@ -75,6 +76,10 @@ export default function SiteLoader() {
 
   if (gone) return null;
 
+  // The animated dots below replace any trailing ellipsis in the copy,
+  // so the note never renders as "…...".
+  const note = site.loader.note.replace(/[.…]+$/, "");
+
   return (
     <div
       role="status"
@@ -105,7 +110,7 @@ export default function SiteLoader() {
         {site.tagline}
       </p>
       <p className="mt-4 text-sm font-medium tracking-wide text-ink/60">
-        {site.loader.note}
+        {note}
         <span className="loader-dot" style={{ animationDelay: "0ms" }}>.</span>
         <span className="loader-dot" style={{ animationDelay: "200ms" }}>.</span>
         <span className="loader-dot" style={{ animationDelay: "400ms" }}>.</span>

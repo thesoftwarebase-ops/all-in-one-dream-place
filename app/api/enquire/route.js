@@ -1,15 +1,18 @@
 import { saveEnquiry } from "@/lib/db";
 import { getEmailSettings } from "@/lib/email";
 import { enquiryWhatsAppUrl } from "@/lib/whatsapp";
-import { site, WA_NUMBER } from "@/data/site";
-
-const ERR = site.form.errors;
+import { WA_NUMBER } from "@/data/site";
+import { getPublicSite } from "@/lib/public-site";
 
 function bad(message, status = 400) {
   return Response.json({ ok: false, error: message }, { status });
 }
 
 export async function POST(request) {
+  // Validation copy and WhatsApp fallback follow the visitor's language
+  // cookie, so error messages match the rest of the page.
+  const site = await getPublicSite();
+  const ERR = site.form.errors;
   let body;
   try {
     body = await request.json();
@@ -51,7 +54,7 @@ export async function POST(request) {
   } catch (e) {
     console.error("enquiry db error:", e);
     return Response.json(
-      { ok: false, error: ERR.saveFail, whatsappUrl: enquiryWhatsAppUrl(WA_NUMBER, data) },
+      { ok: false, error: ERR.saveFail, whatsappUrl: enquiryWhatsAppUrl(WA_NUMBER, data, site) },
       { status: 503 }
     );
   }

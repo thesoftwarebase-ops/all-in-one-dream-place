@@ -1,18 +1,19 @@
 import "@fontsource/dancing-script/latin-700.css";
 import "@fontsource/cormorant-garamond/latin-600.css";
 import "@fontsource/cormorant-garamond/latin-700.css";
-import "@fontsource/hind-madurai/latin-400.css";
-import "@fontsource/hind-madurai/latin-500.css";
-import "@fontsource/hind-madurai/latin-600.css";
+import "@fontsource/hind-madurai/400.css";
+import "@fontsource/hind-madurai/500.css";
+import "@fontsource/hind-madurai/600.css";
+import "@fontsource/hind-madurai/700.css";
 import "./globals.css";
 
-import SiteLoader from "@/components/ui/SiteLoader";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import BusyOverlay from "@/components/ui/BusyOverlay";
 import MediaBaseProvider from "@/components/MediaBaseProvider";
 import { Suspense } from "react";
 import { Toaster } from "sonner";
-import { site } from "@/data/site";
+import { site, WA_NUMBER } from "@/data/site";
+import { uiTa } from "@/data/site-ta";
 import { getMediaBase } from "@/lib/media-base";
 
 export const metadata = {
@@ -38,9 +39,14 @@ export const metadata = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": ["LocalBusiness", "HomeGoodsStore"],
+  "@id": `${site.url}/#business`,
   name: site.name,
   slogan: site.tagline,
+  url: site.url,
+  telephone: `+${WA_NUMBER}`,
+  image: new URL(site.logo, site.url).toString(),
+  logo: new URL(site.logo, site.url).toString(),
   address: {
     "@type": "PostalAddress",
     streetAddress: site.addressParts.street,
@@ -49,9 +55,10 @@ const jsonLd = {
     addressRegion: site.addressParts.region,
     addressCountry: site.addressParts.country
   },
-  sameAs: [site.instagram],
-  url: site.url,
-  image: site.logo
+  areaServed: { "@type": "City", name: site.addressParts.locality },
+  sameAs: [site.instagram].filter(Boolean),
+  hasMap: site.mapsUrl,
+  openingHours: "Mo-Su 07:00-20:30"
 };
 
 const faqJsonLd = {
@@ -70,7 +77,7 @@ export default async function RootLayout({ children }) {
   // Delivery base comes from Dashboard -> Settings; refreshed client-side.
   const mediaBase = await getMediaBase();
   return (
-    <html lang={site.lang}>
+    <html lang={site.lang} suppressHydrationWarning>
       <body>
         <MediaBaseProvider initial={mediaBase}>
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safe(jsonLd) }} />
@@ -79,10 +86,10 @@ export default async function RootLayout({ children }) {
             href={`#${site.anchors.main}`}
             className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-plum focus:px-5 focus:py-2 focus:text-white"
           >
-            {site.a11y.skip}
+            <span className="skip-en">{site.a11y.skip}</span>
+            <span className="skip-ta">{uiTa["a11y.skip"]}</span>
           </a>
           <Suspense fallback={null}>
-            <SiteLoader />
             <SmoothScroll />
             <BusyOverlay />
           </Suspense>

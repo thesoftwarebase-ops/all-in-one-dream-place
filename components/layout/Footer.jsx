@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { site, services as seedServices, serviceHref, getWaNumber } from "@/data/site";
+import { services as seedServices, serviceHref, getWaNumber } from "@/data/site";
+import { getLang, getPublicSite } from "@/lib/public-site";
+import { pick } from "@/lib/i18n";
 import { InstagramIcon, WhatsAppIcon } from "../ui/SocialIcons";
 
 function ClockIcon() {
@@ -22,7 +24,8 @@ function Arrow() {
   );
 }
 
-export default function Footer({ services = seedServices }) {
+export default async function Footer({ services = seedServices }) {
+  const [site, lang] = await Promise.all([getPublicSite(), getLang()]);
   const waNumber = getWaNumber();
   const ft = site.footer;
   const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(site.whatsappGreeting)}`;
@@ -37,7 +40,7 @@ export default function Footer({ services = seedServices }) {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5">
           {/* Brand */}
           <div>
-            <Link href={site.homeHref} className="group inline-flex rounded-full ring-2 ring-gold ring-offset-2 ring-offset-paper transition-shadow hover:shadow-[0_0_24px_rgba(212,167,60,0.45)]" aria-label={`${site.name} — home`}>
+            <Link href={site.homeHref} className="group inline-flex rounded-full ring-2 ring-gold ring-offset-2 ring-offset-paper transition-shadow hover:shadow-[0_0_24px_rgba(212,167,60,0.45)]" aria-label={`${site.name} — ${site.a11y.home}`}>
               <img
                 src={site.logoSm}
                 alt={site.logoAlt}
@@ -111,7 +114,7 @@ export default function Footer({ services = seedServices }) {
                     className="group flex items-center gap-2 rounded-xl px-3 py-2 transition-all duration-300 hover:translate-x-1.5 hover:bg-lavender/15"
                   >
                     <span className="flex-1 text-[15px] font-medium leading-snug text-ink/75 transition-colors group-hover:text-ink">
-                      {s.title}
+                      {pick(lang, s.title, s.titleTa)}
                     </span>
                     <Arrow />
                   </Link>

@@ -3,13 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { site } from "@/data/site";
 import { mediaImage } from "@/lib/media";
 import { useMediaBase } from "@/components/MediaBaseProvider";
+import { useLanguage } from "@/components/language/LanguageProvider";
 
 // Full-bleed crossfading carousel. Motion is opacity + slow drift only
 // (GPU-composited). Autoplay pauses on hover, touch and hidden tabs.
 export default function Hero({ slides, note }) {
+  const { site, lang } = useLanguage();
   const base = useMediaBase();
   const list = slides?.length ? slides : site.hero.slides;
   // Tagline is one string in the CMS; colour the second phrase for contrast.
@@ -121,7 +122,11 @@ export default function Hero({ slides, note }) {
           setPaused(false);
         }}
       >
-        <h1 className="hero-entrance font-tagline text-5xl font-bold leading-[1.1] text-white sm:text-7xl">
+        <h1
+          className={`hero-entrance font-tagline font-bold leading-[1.1] text-white ${
+            lang === "ta" ? "text-4xl sm:text-6xl" : "text-5xl sm:text-7xl"
+          }`}
+        >
           {tagLead}
           {tagTail ? (
             <>

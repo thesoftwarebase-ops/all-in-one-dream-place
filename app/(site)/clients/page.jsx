@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { site } from "@/data/site";
 import { getServices, getContent } from "@/lib/content";
+import { getPublicSite } from "@/lib/public-site";
 import ServiceCard from "@/components/ui/ServiceCard";
 import Reveal from "@/components/ui/Reveal";
 import SectionDivider from "@/components/ui/SectionDivider";
@@ -12,13 +12,20 @@ import CtaBand from "@/components/ui/CtaBand";
 // client gallery lives. Compact mobile layout to match Services.
 export const revalidate = 60;
 
-export const metadata = {
-  title: site.clients.heading,
-  description: site.clients.intro
-};
+export async function generateMetadata() {
+  const site = await getPublicSite();
+  return {
+    title: site.clients.heading,
+    description: site.clients.intro
+  };
+}
 
 export default async function ClientsPage() {
-  const [services, content] = await Promise.all([getServices(), getContent("clients")]);
+  const [services, content, site] = await Promise.all([
+    getServices(),
+    getContent("clients"),
+    getPublicSite()
+  ]);
   if (content.visible === false) notFound();
 
   const t = site.clients;
@@ -35,7 +42,7 @@ export default async function ClientsPage() {
               <span aria-current="page" className="text-ink">{t.label}</span>
             </p>
           </nav>
-          <h1 id="clients-page-heading" className="mt-4 font-tagline text-4xl font-bold text-plum sm:mt-5 sm:text-6xl">
+          <h1 id="clients-page-heading" className="clients-heading mt-4 font-tagline text-4xl font-bold text-plum sm:mt-5 sm:text-6xl">
             {t.heading}
           </h1>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-ink/80 sm:mt-4 sm:text-lg">

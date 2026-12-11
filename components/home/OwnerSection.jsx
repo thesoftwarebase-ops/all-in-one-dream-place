@@ -1,15 +1,19 @@
 import Link from "next/link";
-import { site } from "@/data/site";
 import { mediaImage } from "@/lib/media";
 import { getMediaBase } from "@/lib/media-base";
+import { getContent } from "@/lib/content";
+import { getLang, getPublicSite } from "@/lib/public-site";
+import { pick } from "@/lib/i18n";
 import Reveal from "../ui/Reveal";
 import SectionDivider from "../ui/SectionDivider";
 
 // Home owner block (Dashboard -> Home -> Owner Section).
 // Framed portrait with a name plate on the left, story on the right.
 export default async function OwnerSection({ content }) {
+  const [site, lang, about] = await Promise.all([getPublicSite(), getLang(), getContent("about")]);
   const c = content || site.homeOwner;
   const cta = site.homeOwner.cta || null;
+  const role = pick(lang, about.ownerRole, about.ownerRoleTa);
   const base = await getMediaBase();
   return (
     <section aria-labelledby="owner-heading" className="relative overflow-hidden bg-white py-12 sm:py-24">
@@ -31,16 +35,18 @@ export default async function OwnerSection({ content }) {
               <div className="relative overflow-hidden rounded-[2rem] border-2 border-gold bg-plum-deep shadow-[0_30px_70px_-28px_rgba(51,11,69,0.6)]">
                 <img
                   src={mediaImage(c.image || site.homeOwner.image, base)}
-                  alt={`${site.name} — ${site.about.ownerRole}`}
+                  alt={`${site.name} — ${role}`}
                   width={600}
                   height={800}
+                  loading="lazy"
+                  decoding="async"
                   className="aspect-[3/4] w-full object-cover object-top"
                 />
                 <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-plum-deep/75 via-plum-deep/25 to-transparent" />
                 <figcaption className="absolute inset-x-4 bottom-4 rounded-xl border border-gold/50 bg-plum-deep/45 px-3 py-2 text-center backdrop-blur-sm">
                   <span className="block font-tagline text-xl font-bold leading-tight text-white">{site.name}</span>
                   <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.22em] text-lavender-soft">
-                    {site.about.ownerRole}
+                    {role}
                   </span>
                 </figcaption>
               </div>
@@ -53,7 +59,7 @@ export default async function OwnerSection({ content }) {
               {site.name}
             </p>
             <h2 id="owner-heading" className="mt-3 font-tagline text-4xl font-bold leading-tight text-plum sm:text-5xl">
-              {c.heading}
+              {pick(lang, c.heading, c.headingTa)}
             </h2>
             <div aria-hidden="true" className="mt-4 flex items-center gap-3 sm:mt-5">
               <span className="h-px w-14 bg-gradient-to-r from-lavender to-lavender/0" />
@@ -61,10 +67,10 @@ export default async function OwnerSection({ content }) {
               <span className="h-px flex-1 bg-gradient-to-r from-lavender/30 to-transparent" />
             </div>
             <p className="mt-4 text-[15px] leading-relaxed text-ink/80 first-letter:float-left first-letter:mr-1.5 first-letter:font-tagline first-letter:text-5xl first-letter:font-bold first-letter:leading-[0.85] first-letter:text-plum sm:mt-5 sm:text-lg">
-              {c.text}
+              {pick(lang, c.text, c.textTa)}
             </p>
             <p className="mt-4 font-tagline text-2xl font-bold text-plum/80 sm:mt-5">
-              — {site.about.ownerRole}, {site.name}
+              — {role}, {site.name}
             </p>
             {cta?.href ? (
               <Link

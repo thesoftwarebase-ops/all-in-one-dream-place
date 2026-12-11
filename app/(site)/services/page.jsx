@@ -1,6 +1,10 @@
 import Link from "next/link";
-import { site, getWaNumber } from "@/data/site";
+import { getWaNumber } from "@/data/site";
 import { getServices } from "@/lib/content";
+import { getLang, getPublicSite } from "@/lib/public-site";
+import { getMediaBase } from "@/lib/media-base";
+import { mediaImage } from "@/lib/media";
+import { servicesIndexSeo, safeJsonLd } from "@/lib/service-seo";
 import Reveal from "@/components/ui/Reveal";
 import SectionDivider from "@/components/ui/SectionDivider";
 import ServiceCard from "@/components/ui/ServiceCard";
@@ -9,19 +13,40 @@ import { WhatsAppIcon } from "@/components/ui/SocialIcons";
 
 export const revalidate = 60;
 
-export const metadata = {
-  title: site.sections.services.heading,
-  description: site.sections.services.intro
-};
+export async function generateMetadata() {
+  const [site, services, lang, base] = await Promise.all([
+    getPublicSite(),
+    getServices(),
+    getLang(),
+    getMediaBase()
+  ]);
+  return servicesIndexSeo(services, site, {
+    lang,
+    imageUrl: mediaImage(services[0]?.image || site.logo, base)
+  }).metadata;
+}
 
 export default async function ServicesPage() {
+  const [site, services, lang, base] = await Promise.all([
+    getPublicSite(),
+    getServices(),
+    getLang(),
+    getMediaBase()
+  ]);
   const t = site.sections.services;
   const cta = site.servicesPage;
-  const services = await getServices();
   const waHref = `https://wa.me/${getWaNumber()}?text=${encodeURIComponent(site.whatsappGreeting)}`;
+  const seo = servicesIndexSeo(services, site, {
+    lang,
+    imageUrl: mediaImage(services[0]?.image || site.logo, base)
+  });
 
   return (
     <div className="bg-paper pt-24 sm:pt-32">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(seo.jsonLd) }}
+      />
       {/* Compact mobile hero — products first, no dead space */}
       <section aria-labelledby="services-page-heading" className="mx-auto max-w-3xl px-4 text-center sm:px-6">
         <Reveal>

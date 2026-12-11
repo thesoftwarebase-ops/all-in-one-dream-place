@@ -1,10 +1,15 @@
 import Link from "next/link";
-import { site } from "@/data/site";
+import { getLang, getPublicSite } from "@/lib/public-site";
+import { pick } from "@/lib/i18n";
 import Reveal from "../ui/Reveal";
 import SectionDivider from "../ui/SectionDivider";
 
-export default function BrandIntro({ brand = site.brand }) {
-  const b = brand;
+export default async function BrandIntro({ brand }) {
+  const [site, lang] = await Promise.all([getPublicSite(), getLang()]);
+  const b = brand || site.brand;
+  const heading = pick(lang, b.heading, b.headingTa);
+  const text = pick(lang, b.text, b.textTa);
+  const ctaLabel = pick(lang, b.cta?.label, b.cta?.labelTa);
   return (
     <section aria-labelledby="brand-heading" className="bg-white pb-10 pt-10 sm:pb-28 sm:pt-24">
       <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
@@ -14,7 +19,7 @@ export default function BrandIntro({ brand = site.brand }) {
             {site.name}
           </p>
           <h2 id="brand-heading" className="mx-auto mt-3 max-w-2xl font-tagline text-4xl font-bold leading-tight text-plum sm:text-6xl">
-            {b.heading}
+            {heading}
           </h2>
           <div className="mx-auto mt-5 flex max-w-md items-center gap-3" aria-hidden="true">
             <span className="h-px flex-1 bg-gradient-to-r from-transparent to-lavender" />
@@ -22,7 +27,7 @@ export default function BrandIntro({ brand = site.brand }) {
             <span className="h-px flex-1 bg-gradient-to-l from-transparent to-lavender" />
           </div>
           <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-ink/80 sm:mt-5 sm:text-lg">
-            {b.text}
+            {text}
           </p>
           <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:mt-8 sm:flex-row">
             <Link
@@ -35,7 +40,7 @@ export default function BrandIntro({ brand = site.brand }) {
               href={b.cta.href}
               className="w-full rounded-full border border-lavender px-8 py-3.5 text-center text-base font-semibold text-plum transition-all hover:-translate-y-0.5 hover:border-orchid hover:bg-lavender/10 sm:w-auto"
             >
-              {b.cta.label}
+              {ctaLabel}
             </Link>
           </div>
         </Reveal>

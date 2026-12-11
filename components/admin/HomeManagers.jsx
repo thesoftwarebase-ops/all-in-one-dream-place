@@ -7,6 +7,7 @@ import { site } from "@/data/site";
 import { mediaImage } from "@/lib/media";
 import { useMediaBase } from "@/components/MediaBaseProvider";
 import { uploadImage, adminToken, authHeaders } from "./upload";
+import { TaField, taInputCls } from "./Bilingual";
 import { InstagramIcon } from "../ui/SocialIcons";
 
 const inputCls =
@@ -92,13 +93,33 @@ export function BrandManager() {
     <div className="mt-6 flex max-w-2xl flex-col gap-4 rounded-2xl border border-lavender/50 bg-white p-5 sm:p-6">
       <Field label={m.brandHeading}>
         <input value={value.heading || ""} onChange={(e) => setValue({ ...value, heading: e.target.value })} suppressHydrationWarning className={inputCls} />
+        <TaField
+          label={m.brandHeading}
+          value={value.headingTa || ""}
+          onChange={(e) => setValue({ ...value, headingTa: e.target.value })}
+          placeholder={site.dashboard.bilingual.placeholder}
+        />
       </Field>
       <Field label={m.brandText}>
         <textarea value={value.text || ""} onChange={(e) => setValue({ ...value, text: e.target.value })} rows={4} suppressHydrationWarning className={`${inputCls} resize-y max-h-44 overflow-y-auto`} />
+        <TaField
+          label={m.brandText}
+          textarea
+          rows={4}
+          value={value.textTa || ""}
+          onChange={(e) => setValue({ ...value, textTa: e.target.value })}
+          placeholder={site.dashboard.bilingual.placeholder}
+        />
       </Field>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field label={m.ctaLabel}>
           <input value={value.cta?.label || ""} onChange={(e) => setValue({ ...value, cta: { ...value.cta, label: e.target.value } })} suppressHydrationWarning className={inputCls} />
+          <TaField
+            label={m.ctaLabel}
+            value={value.cta?.labelTa || ""}
+            onChange={(e) => setValue({ ...value, cta: { ...value.cta, labelTa: e.target.value } })}
+            placeholder={site.dashboard.bilingual.placeholder}
+          />
         </Field>
         <Field label={m.ctaHref}>
           <input value={value.cta?.href || ""} onChange={(e) => setValue({ ...value, cta: { ...value.cta, href: e.target.value } })} suppressHydrationWarning className={inputCls} />
@@ -170,9 +191,23 @@ export function OwnerManager() {
       </div>
       <Field label={m.ownerHeadingLabel}>
         <input value={value.heading || ""} onChange={(e) => setValue({ ...value, heading: e.target.value })} suppressHydrationWarning className={inputCls} />
+        <TaField
+          label={m.ownerHeadingLabel}
+          value={value.headingTa || ""}
+          onChange={(e) => setValue({ ...value, headingTa: e.target.value })}
+          placeholder={site.dashboard.bilingual.placeholder}
+        />
       </Field>
       <Field label={m.ownerTextLabel}>
         <textarea value={value.text || ""} onChange={(e) => setValue({ ...value, text: e.target.value })} rows={5} suppressHydrationWarning className={`${inputCls} resize-y max-h-64 overflow-y-auto`} />
+        <TaField
+          label={m.ownerTextLabel}
+          textarea
+          rows={5}
+          value={value.textTa || ""}
+          onChange={(e) => setValue({ ...value, textTa: e.target.value })}
+          placeholder={site.dashboard.bilingual.placeholder}
+        />
       </Field>
       <button type="button" onClick={() => save()} disabled={saving} className={saveBtn}>
         {m.save}
@@ -212,6 +247,12 @@ export function StepsManager() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label={m.stepTitle}>
                 <input value={s.title || ""} onChange={(e) => set(i, { title: e.target.value })} suppressHydrationWarning className={inputCls} />
+                <TaField
+                  label={m.stepTitle}
+                  value={s.titleTa || ""}
+                  onChange={(e) => set(i, { titleTa: e.target.value })}
+                  placeholder={site.dashboard.bilingual.placeholder}
+                />
               </Field>
               <Field label={m.stepArt}>
                 <input value={s.art || ""} onChange={(e) => set(i, { art: e.target.value })} suppressHydrationWarning className={inputCls} />
@@ -219,26 +260,55 @@ export function StepsManager() {
             </div>
             <Field label={m.stepText}>
               <textarea value={s.text || ""} onChange={(e) => set(i, { text: e.target.value })} rows={2} suppressHydrationWarning className={`${inputCls} resize-y max-h-44 overflow-y-auto`} />
+              <TaField
+                label={m.stepText}
+                textarea
+                rows={2}
+                value={s.textTa || ""}
+                onChange={(e) => set(i, { textTa: e.target.value })}
+                placeholder={site.dashboard.bilingual.placeholder}
+              />
             </Field>
           <div>
             <Field label={m.stepPoints}>
               <span className="flex flex-col gap-2">
                 {(s.points || []).map((pt, j) => (
-                  <span key={j} className="flex items-center gap-2 rounded-xl bg-mist/60 p-1.5 pl-3">
-                    <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 bg-orchid" />
-                    <input
-                      value={pt}
-                      onChange={(e) =>
-                        set(i, { points: (s.points || []).map((x, k) => (k === j ? e.target.value : x)) })
-                      }
-                      suppressHydrationWarning
-                      className="w-full rounded-lg bg-transparent px-2 py-1.5 text-[15px] text-ink focus:outline-none focus:ring-2 focus:ring-orchid/40"
-                    />
+                  <span key={j} className="flex items-start gap-2 rounded-xl bg-mist/60 p-1.5 pl-3">
+                    <span aria-hidden="true" className="mt-3 h-1.5 w-1.5 shrink-0 rotate-45 bg-orchid" />
+                    <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+                      <input
+                        value={pt}
+                        onChange={(e) =>
+                          set(i, { points: (s.points || []).map((x, k) => (k === j ? e.target.value : x)) })
+                        }
+                        suppressHydrationWarning
+                        className="w-full rounded-lg bg-transparent px-2 py-1.5 text-[15px] text-ink focus:outline-none focus:ring-2 focus:ring-orchid/40"
+                      />
+                      <input
+                        value={(s.pointsTa || [])[j] || ""}
+                        onChange={(e) =>
+                          set(i, {
+                            pointsTa: (s.points || []).map((_, k) =>
+                              k === j ? e.target.value : (s.pointsTa || [])[k] || ""
+                            )
+                          })
+                        }
+                        suppressHydrationWarning
+                        aria-label={`${m.stepPoints} — ${site.dashboard.bilingual.label}`}
+                        placeholder={site.dashboard.bilingual.placeholder}
+                        className={taInputCls}
+                      />
+                    </span>
                     <button
                       type="button"
-                      onClick={() => set(i, { points: (s.points || []).filter((_, k) => k !== j) })}
+                      onClick={() =>
+                        set(i, {
+                          points: (s.points || []).filter((_, k) => k !== j),
+                          pointsTa: (s.pointsTa || []).filter((_, k) => k !== j)
+                        })
+                      }
                       aria-label={m.remove}
-                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-lg text-plum/60 transition-colors hover:bg-plum hover:text-white"
+                      className="mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-lg text-plum/60 transition-colors hover:bg-plum hover:text-white"
                     >
                       <span aria-hidden="true">×</span>
                     </button>
@@ -247,7 +317,12 @@ export function StepsManager() {
                 <span>
                   <button
                     type="button"
-                    onClick={() => set(i, { points: [...(s.points || []), ""] })}
+                    onClick={() =>
+                      set(i, {
+                        points: [...(s.points || []), ""],
+                        pointsTa: [...(s.pointsTa || []), ""]
+                      })
+                    }
                     className="mt-1 inline-flex items-center gap-2 rounded-full border border-dashed border-lavender/70 px-4 py-2 text-sm font-bold text-plum transition-all hover:-translate-y-0.5 hover:border-lavender hover:bg-lavender/10"
                   >
                     <span aria-hidden="true" className="text-lg font-bold leading-none text-orchid">+</span>
@@ -263,41 +338,63 @@ export function StepsManager() {
                 {(s.rich || []).map((seg, j) => {
                   const styleKey = seg.b ? "bold" : seg.c || "plain";
                   return (
-                    <span key={j} className="flex items-center gap-2 rounded-xl bg-mist/60 p-1.5 pl-3">
-                      <input
-                        value={seg.t || ""}
-                        onChange={(e) => {
-                          const rich = (s.rich || []).map((x, k) => (k === j ? { ...x, t: e.target.value } : x));
-                          set(i, { rich });
-                        }}
-                        suppressHydrationWarning
-                        className="w-full rounded-lg bg-transparent px-2 py-1.5 text-[15px] text-ink focus:outline-none focus:ring-2 focus:ring-orchid/40"
-                      />
-                      <select
-                        value={styleKey}
-                        suppressHydrationWarning
-                        onChange={(e) => {
-                          const v = e.target.value;
-                          const styled = v === "plain" ? {} : v === "bold" ? { b: true } : { c: v };
-                          const rich = (s.rich || []).map((x, k) =>
-                            k === j ? { t: x.t || "", ...styled } : x
-                          );
-                          set(i, { rich });
-                        }}
-                        aria-label={m.richStyle}
-                        className="w-24 shrink-0 rounded-lg border border-plum/30 bg-white px-2 py-2 text-sm font-bold text-ink focus:border-orchid focus:outline-none"
-                      >
-                        {Object.entries(m.richStyles).map(([v, label]) => (
-                          <option key={v} value={v}>
-                            {label}
-                          </option>
-                        ))}
-                      </select>
+                    <span key={j} className="flex items-start gap-2 rounded-xl bg-mist/60 p-1.5 pl-3">
+                      <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+                        <span className="flex items-center gap-2">
+                          <input
+                            value={seg.t || ""}
+                            onChange={(e) => {
+                              const rich = (s.rich || []).map((x, k) => (k === j ? { ...x, t: e.target.value } : x));
+                              set(i, { rich });
+                            }}
+                            suppressHydrationWarning
+                            className="w-full rounded-lg bg-transparent px-2 py-1.5 text-[15px] text-ink focus:outline-none focus:ring-2 focus:ring-orchid/40"
+                          />
+                          <select
+                            value={styleKey}
+                            suppressHydrationWarning
+                            onChange={(e) => {
+                              const v = e.target.value;
+                              const styled = v === "plain" ? {} : v === "bold" ? { b: true } : { c: v };
+                              const rich = (s.rich || []).map((x, k) =>
+                                k === j ? { t: x.t || "", ...styled } : x
+                              );
+                              set(i, { rich });
+                            }}
+                            aria-label={m.richStyle}
+                            className="w-24 shrink-0 rounded-lg border border-plum/30 bg-white px-2 py-2 text-sm font-bold text-ink focus:border-orchid focus:outline-none"
+                          >
+                            {Object.entries(m.richStyles).map(([v, label]) => (
+                              <option key={v} value={v}>
+                                {label}
+                              </option>
+                            ))}
+                          </select>
+                        </span>
+                        <input
+                          value={(s.richTa || [])[j]?.t || ""}
+                          onChange={(e) => {
+                            const richTa = (s.rich || []).map((_, k) => ({
+                              t: k === j ? e.target.value : (s.richTa || [])[k]?.t || ""
+                            }));
+                            set(i, { richTa });
+                          }}
+                          suppressHydrationWarning
+                          aria-label={`${m.richLabel} — ${site.dashboard.bilingual.label}`}
+                          placeholder={site.dashboard.bilingual.placeholder}
+                          className={taInputCls}
+                        />
+                      </span>
                       <button
                         type="button"
-                        onClick={() => set(i, { rich: (s.rich || []).filter((_, k) => k !== j) })}
+                        onClick={() =>
+                          set(i, {
+                            rich: (s.rich || []).filter((_, k) => k !== j),
+                            richTa: (s.richTa || []).filter((_, k) => k !== j)
+                          })
+                        }
                         aria-label={m.remove}
-                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-lg text-plum/60 transition-colors hover:bg-plum hover:text-white"
+                        className="mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-lg text-plum/60 transition-colors hover:bg-plum hover:text-white"
                       >
                         <span aria-hidden="true">×</span>
                       </button>
@@ -307,7 +404,12 @@ export function StepsManager() {
                 <span>
                   <button
                     type="button"
-                    onClick={() => set(i, { rich: [...(s.rich || []), { t: "" }] })}
+                    onClick={() =>
+                      set(i, {
+                        rich: [...(s.rich || []), { t: "" }],
+                        richTa: [...(s.richTa || []), { t: "" }]
+                      })
+                    }
                     className="mt-1 inline-flex items-center gap-2 rounded-full border border-dashed border-lavender/70 px-4 py-2 text-sm font-bold text-plum transition-all hover:-translate-y-0.5 hover:border-lavender hover:bg-lavender/10"
                   >
                     <span aria-hidden="true" className="text-lg font-bold leading-none text-orchid">+</span>
@@ -322,7 +424,12 @@ export function StepsManager() {
       ))}
       <button
         type="button"
-        onClick={() => setValue([...(value || []), { n: "", title: "", text: "", art: "", rich: null, points: [] }])}
+        onClick={() =>
+          setValue([
+            ...(value || []),
+            { n: "", title: "", titleTa: "", text: "", textTa: "", art: "", rich: null, richTa: [], points: [], pointsTa: [] }
+          ])
+        }
         className="flex items-center justify-center gap-3 rounded-3xl border-2 border-dashed border-lavender/60 bg-lavender/5 px-6 py-8 transition-all hover:-translate-y-0.5 hover:border-lavender hover:bg-lavender/10"
       >
         <span aria-hidden="true" className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-plum font-tagline text-3xl font-bold leading-none text-white shadow-[0_10px_24px_-8px_rgba(74,21,95,0.9)]">
@@ -573,10 +680,24 @@ export function FaqManager() {
         <div key={i} className="rounded-2xl border border-lavender/50 bg-white p-5">
           <Field label={m.qLabel}>
             <input value={f.q || ""} onChange={(e) => setValue(value.map((x, k) => (k === i ? { ...x, q: e.target.value } : x)))} suppressHydrationWarning className={inputCls} />
+            <TaField
+              label={m.qLabel}
+              value={f.qTa || ""}
+              onChange={(e) => setValue(value.map((x, k) => (k === i ? { ...x, qTa: e.target.value } : x)))}
+              placeholder={site.dashboard.bilingual.placeholder}
+            />
           </Field>
           <div className="mt-3">
             <Field label={m.aLabel}>
               <textarea value={f.a || ""} onChange={(e) => setValue(value.map((x, k) => (k === i ? { ...x, a: e.target.value } : x)))} rows={3} suppressHydrationWarning className={`${inputCls} resize-y max-h-44 overflow-y-auto`} />
+              <TaField
+                label={m.aLabel}
+                textarea
+                rows={3}
+                value={f.aTa || ""}
+                onChange={(e) => setValue(value.map((x, k) => (k === i ? { ...x, aTa: e.target.value } : x)))}
+                placeholder={site.dashboard.bilingual.placeholder}
+              />
             </Field>
           </div>
           <button type="button" onClick={() => setValue(value.filter((_, k) => k !== i))} className={`${dangerBtn} mt-3`}>
@@ -585,7 +706,7 @@ export function FaqManager() {
         </div>
       ))}
       <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={() => setValue([...(value || []), { q: "", a: "" }])} className={miniBtn}>
+        <button type="button" onClick={() => setValue([...(value || []), { q: "", a: "", qTa: "", aTa: "" }])} className={miniBtn}>
           {m.addQa}
         </button>
         <button type="button" onClick={() => save()} disabled={saving} className="rounded-full bg-plum px-6 py-2.5 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60">

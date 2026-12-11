@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { verifySession, bearerToken } from "@/lib/admin-auth";
-import { getContent, setContent, CONTENT_KEYS } from "@/lib/content";
+import { getContentForAdmin, setContent, CONTENT_KEYS } from "@/lib/content";
 import { site } from "@/data/site";
 
 async function authed(request) {
@@ -18,7 +18,7 @@ export async function GET(request) {
     return NextResponse.json({ ok: false, error: "Unknown content key." }, { status: 400 });
   }
   try {
-    return NextResponse.json({ ok: true, key, value: await getContent(key) });
+    return NextResponse.json({ ok: true, key, value: await getContentForAdmin(key) });
   } catch (e) {
     console.error("admin content read error:", e);
     return NextResponse.json({ ok: false, error: "Could not load content." }, { status: 500 });
